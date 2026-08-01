@@ -1,0 +1,164 @@
+import { useEffect, useRef, useState } from "react";
+import { testimonials, testimonialPhotos, picsum } from "../data/content";
+
+function ArrowIcon({ rotated }) {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      width="40"
+      height="40"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      style={rotated ? { transform: "rotate(180deg)" } : undefined}
+    >
+      <line x1="31" y1="31" x2="7" y2="7" />
+      <polyline points="7,30 7,7 30,7" />
+    </svg>
+  );
+}
+
+function Arrow({ direction, onClick, disabled }) {
+  const rotated = direction === "next";
+  const nudge = rotated ? "hover:translate-x-2 hover:translate-y-2" : "hover:-translate-x-2 hover:-translate-y-2";
+  return (
+    <button
+      type="button"
+      aria-label={direction === "next" ? "Next testimonial" : "Previous testimonial"}
+      onClick={onClick}
+      disabled={disabled}
+      className={`flex h-[69px] w-[72px] items-center justify-center text-white/70 transition-all duration-300 hover:text-crimson hover:opacity-100 ${nudge}`}
+    >
+      <ArrowIcon rotated={rotated} />
+    </button>
+  );
+}
+
+function PhotoColumn({ seeds, align, baseOffset, parallax }) {
+  return (
+    <div
+      className={`flex flex-col gap-[50px] ${align === "right" ? "items-end" : "items-start"}`}
+      style={{ transform: `translateY(${baseOffset + parallax}px)`, transition: "transform 60ms linear" }}
+    >
+      {seeds.map((seed) => (
+        <div key={seed} className="aspect-[5/10] w-[180px] overflow-hidden rounded-full bg-navy-tint">
+          <img src={picsum(seed, 360, 720)} alt="" loading="lazy" className="h-full w-full object-cover" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function Testimonials() {
+  const panelRef = useRef(null);
+  const [parallax, setParallax] = useState(0);
+
+  const [quoteIndex, setQuoteIndex] = useState(0);
+  const [isRolling, setIsRolling] = useState(false);
+  const [phase, setPhase] = useState("idle"); // idle | exit | enter
+  const [direction, setDirection] = useState("next");
+  const timers = useRef([]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const panel = panelRef.current;
+      if (!panel) return;
+      const rect = panel.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const raw = (vh - rect.top) / (vh + rect.height) - 0.5;
+      const offset = Math.max(-1, Math.min(1, raw * 2)) * 240;
+      setParallax(offset);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  const goTo = (dir) => {
+    if (isRolling) return;
+    setIsRolling(true);
+    setDirection(dir);
+    setPhase("exit");
+
+    timers.current.push(
+      setTimeout(() => {
+        setQuoteIndex((i) =>
+          dir === "next" ? (i + 1) % testimonials.length : (i - 1 + testimonials.length) % testimonials.length
+        );
+        setPhase("enter-start");
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => setPhase("enter"));
+        });
+
+        timers.current.push(
+          setTimeout(() => {
+            setPhase("idle");
+            setIsRolling(false);
+          }, 600)
+        );
+      }, 420)
+    );
+  };
+
+  const current = testimonials[quoteIndex];
+  const next = testimonials[(quoteIndex + 1) % testimonials.length];
+
+  const exitY = direction === "next" ? -70 : 70;
+  const enterY = -exitY;
+
+  let creditsStyle = { transform: "translateY(0)", opacity: 1, transition: "none" };
+  if (phase === "exit") {
+    creditsStyle = { transform: `translateY(${exitY}px)`, opacity: 0, transition: "all .42s cubic-bezier(.5,0,.75,0)" };
+  } else if (phase === "enter-start") {
+    creditsStyle = { transform: `translateY(${enterY}px)`, opacity: 0, transition: "none" };
+  } else if (phase === "enter") {
+    creditsStyle = { transform: "translateY(0)", opacity: 1, transition: "all .6s cubic-bezier(.16,.84,.24,1)" };
+  }
+
+  return (
+    <section ref={panelRef} className="relative h-[760px] overflow-hidden bg-navy-deep">
+      <img
+        src={picsum("bricel-testimonial-bg", 1920, 1080)}
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(100deg, rgba(0,48,79,.94), rgba(0,48,79,.88) 45%, rgba(0,48,79,.7) 75%, rgba(0,48,79,.62))",
+        }}
+      />
+
+      <div className="relative z-10 grid h-full grid-cols-[minmax(0,1fr)_104px_minmax(300px,38%)] items-center px-16">
+        <div className="max-w-[720px]">
+          <span className="block text-[86px] font-bold leading-none text-crimson">&ldquo;</span>
+          <div style={creditsStyle}>
+            <p className="text-quote font-bold text-white">{current.quote}</p>
+            <p className="mt-8 inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-label text-white/80">
+              {current.author}
+              <span className="rounded-full border border-white/30 px-4 py-1.5">{current.org}</span>
+            </p>
+          </div>
+          <p className="mt-6 text-quote font-bold text-white/28">{next.quote}</p>
+        </div>
+
+        <div className="flex flex-col items-center justify-center gap-4">
+          <Arrow direction="back" onClick={() => goTo("back")} disabled={isRolling} />
+          <Arrow direction="next" onClick={() => goTo("next")} disabled={isRolling} />
+        </div>
+
+        <div className="flex justify-center gap-[15px]">
+          <PhotoColumn seeds={testimonialPhotos.left} align="right" baseOffset={0} parallax={-parallax} />
+          <PhotoColumn seeds={testimonialPhotos.right} align="left" baseOffset={-330} parallax={parallax} />
+        </div>
+      </div>
+    </section>
+  );
+}
