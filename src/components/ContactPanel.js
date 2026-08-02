@@ -75,7 +75,7 @@ export default function ContactPanel({ visible, onMouseEnter, onMouseLeave }) {
         />
         <a
           href={contactPanelCopy.mapLink}
-          className="absolute left-[14px] top-[14px] inline-flex items-center gap-[10px] rounded-full bg-bone/94 px-[18px] py-[11px] text-[10px] font-semibold uppercase tracking-label text-navy"
+          className="absolute left-[14px] top-[14px] inline-flex items-center gap-[10px] rounded-full bg-bone/[94%] px-[18px] py-[11px] text-[10px] font-semibold uppercase tracking-label text-navy"
         >
           {contactPanelCopy.mapCta}
         </a>

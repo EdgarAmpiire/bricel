@@ -84,7 +84,7 @@ function BriefForm() {
             placeholder="Your name *"
             value={values.name}
             onChange={set("name")}
-            className={`${fieldClass} ${errors.name ? "border-crimson" : "border-navy/32 focus:border-navy"}`}
+            className={`${fieldClass} ${errors.name ? "border-crimson" : "border-navy/[32%] focus:border-navy"}`}
           />
           {errors.name && <span className="mt-1.5 block text-xs text-crimson">{errors.name}</span>}
         </div>
@@ -94,7 +94,7 @@ function BriefForm() {
             placeholder="Your email *"
             value={values.email}
             onChange={set("email")}
-            className={`${fieldClass} ${errors.email ? "border-crimson" : "border-navy/32 focus:border-navy"}`}
+            className={`${fieldClass} ${errors.email ? "border-crimson" : "border-navy/[32%] focus:border-navy"}`}
           />
           {errors.email && <span className="mt-1.5 block text-xs text-crimson">{errors.email}</span>}
         </div>
@@ -103,7 +103,7 @@ function BriefForm() {
           placeholder="Organisation"
           value={values.org}
           onChange={set("org")}
-          className={`${fieldClass} border-navy/32 focus:border-navy sm:col-span-2`}
+          className={`${fieldClass} border-navy/[32%] focus:border-navy sm:col-span-2`}
         />
         <div className="sm:col-span-2">
           <textarea
@@ -111,7 +111,7 @@ function BriefForm() {
             placeholder="Tell us about the project *"
             value={values.message}
             onChange={set("message")}
-            className={`${fieldClass} resize-y ${errors.message ? "border-crimson" : "border-navy/32 focus:border-navy"}`}
+            className={`${fieldClass} resize-y ${errors.message ? "border-crimson" : "border-navy/[32%] focus:border-navy"}`}
           />
           {errors.message && <span className="mt-1.5 block text-xs text-crimson">{errors.message}</span>}
         </div>
@@ -197,7 +197,7 @@ export default function Contact() {
         />
         <a
           href={mapBand.link}
-          className="absolute left-16 top-[34px] inline-flex items-center gap-[10px] rounded-full bg-bone/94 px-6 py-3.5 text-[11px] font-semibold uppercase tracking-label text-navy"
+          className="absolute left-16 top-[34px] inline-flex items-center gap-[10px] rounded-full bg-bone/[94%] px-6 py-3.5 text-[11px] font-semibold uppercase tracking-label text-navy"
         >
           {mapBand.cta}
         </a>

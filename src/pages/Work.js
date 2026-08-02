@@ -19,7 +19,6 @@ function WorkCard({ work, onOpen, onHover }) {
   const [hovered, setHovered] = useState(false);
   return (
     <div
-      style={{ gridColumn: `span ${work.span}` }}
       className="flex cursor-pointer flex-col gap-3.5"
       onClick={onOpen}
       onMouseEnter={() => {
@@ -31,7 +30,7 @@ function WorkCard({ work, onOpen, onHover }) {
         onHover(false);
       }}
     >
-      <span className="relative block overflow-hidden bg-placeholder" style={{ aspectRatio: work.ratio }}>
+      <span className="relative block overflow-hidden bg-placeholder" style={{ aspectRatio: "4 / 3" }}>
         <img
           src={picsum(work.seed, 1200, 1200)}
           alt={work.title}
@@ -57,7 +56,7 @@ function WorkCard({ work, onOpen, onHover }) {
         {work.cat === "film" && (
           <>
             <span
-              className="absolute left-1/2 top-1/2 flex h-[78px] w-[78px] items-center justify-center rounded-full bg-crimson/92 text-white"
+              className="absolute left-1/2 top-1/2 flex h-[78px] w-[78px] items-center justify-center rounded-full bg-crimson/[92%] text-white"
               style={{
                 marginLeft: "-39px",
                 marginTop: "-39px",
@@ -71,7 +70,7 @@ function WorkCard({ work, onOpen, onHover }) {
                 <path d="M8 5.5 L19 12 L8 18.5 Z" />
               </svg>
             </span>
-            <span className="absolute right-[14px] top-[14px] rounded-full bg-navy-deep/72 px-3.5 py-2 text-[10px] font-semibold tracking-label text-white backdrop-blur-[6px]">
+            <span className="absolute right-[14px] top-[14px] rounded-full bg-navy-deep/[72%] px-3.5 py-2 text-[10px] font-semibold tracking-label text-white backdrop-blur-[6px]">
               {work.meta}
             </span>
           </>
@@ -82,7 +81,7 @@ function WorkCard({ work, onOpen, onHover }) {
             <span className="text-[11px] font-semibold uppercase tracking-label text-sky">{work.client}</span>
             <span className="block text-xl font-bold leading-[1.2] tracking-[-0.025em] text-white">{work.title}</span>
             <span
-              className="block overflow-hidden text-sm leading-[1.55] text-bone/78"
+              className="block overflow-hidden text-sm leading-[1.55] text-bone/[78%]"
               style={{
                 maxHeight: hovered ? "160px" : "0px",
                 opacity: hovered ? 1 : 0,
@@ -154,7 +153,7 @@ function WorkSection({ section, isOpen, onToggle, onOpenLightbox, onCardHover })
         <div className="min-h-0">
           <div className="pb-[90px] pt-1.5">
             <p className="m-0 mb-[34px] max-w-[620px] text-base leading-[1.7] text-slate">{section.blurb}</p>
-            <div className="grid grid-flow-row-dense grid-cols-6 items-start gap-2">
+            <div className="grid grid-cols-3 items-start gap-2">
               {section.items.map((work) => (
                 <WorkCard
                   key={work.id}
@@ -197,14 +196,14 @@ function Lightbox({ index, list, onClose, onPrev, onNext }) {
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-navy-deep/94 p-11 backdrop-blur-[10px]"
+      className="fixed inset-0 z-[90] flex items-center justify-center bg-navy-deep/[94%] p-11 backdrop-blur-[10px]"
       role="dialog"
       aria-modal="true"
     >
       <button
         type="button"
         onClick={onClose}
-        className="absolute right-[34px] top-[30px] flex items-center gap-3 rounded-full border border-white/40 px-6 py-3.5 text-[11px] font-semibold uppercase tracking-label text-white transition-colors duration-[400ms] hover:bg-white/14"
+        className="absolute right-[34px] top-[30px] flex items-center gap-3 rounded-full border border-white/40 px-6 py-3.5 text-[11px] font-semibold uppercase tracking-label text-white transition-colors duration-[400ms] hover:bg-white/[14%]"
       >
         Close (Esc)
       </button>
@@ -212,7 +211,7 @@ function Lightbox({ index, list, onClose, onPrev, onNext }) {
         type="button"
         onClick={onPrev}
         aria-label="Previous"
-        className="absolute left-[26px] top-1/2 flex h-[58px] w-[58px] -translate-y-1/2 items-center justify-center rounded-full border border-white/35 text-white transition-colors duration-[400ms] hover:bg-white/14"
+        className="absolute left-[26px] top-1/2 flex h-[58px] w-[58px] -translate-y-1/2 items-center justify-center rounded-full border border-white/35 text-white transition-colors duration-[400ms] hover:bg-white/[14%]"
       >
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6">
           <path d="M14 5 L7 12 L14 19" />
@@ -222,7 +221,7 @@ function Lightbox({ index, list, onClose, onPrev, onNext }) {
         type="button"
         onClick={onNext}
         aria-label="Next"
-        className="absolute right-[26px] top-1/2 flex h-[58px] w-[58px] -translate-y-1/2 items-center justify-center rounded-full border border-white/35 text-white transition-colors duration-[400ms] hover:bg-white/14"
+        className="absolute right-[26px] top-1/2 flex h-[58px] w-[58px] -translate-y-1/2 items-center justify-center rounded-full border border-white/35 text-white transition-colors duration-[400ms] hover:bg-white/[14%]"
       >
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6">
           <path d="M10 5 L17 12 L10 19" />
@@ -233,7 +232,7 @@ function Lightbox({ index, list, onClose, onPrev, onNext }) {
         <span className="relative block overflow-hidden bg-[#001f34]" style={{ aspectRatio: "16 / 9", maxHeight: "70vh" }}>
           <img src={picsum(w.seed, 1600, 900)} alt={w.title} className="absolute inset-0 h-full w-full object-contain" />
           {w.cat === "film" && (
-            <span className="absolute left-1/2 top-1/2 flex h-[92px] w-[92px] items-center justify-center rounded-full bg-crimson/94 text-white" style={{ marginLeft: "-46px", marginTop: "-46px" }}>
+            <span className="absolute left-1/2 top-1/2 flex h-[92px] w-[92px] items-center justify-center rounded-full bg-crimson/[94%] text-white" style={{ marginLeft: "-46px", marginTop: "-46px" }}>
               <span className="absolute inset-0 animate-ping rounded-full border border-crimson/60" />
               <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
                 <path d="M8 5.5 L19 12 L8 18.5 Z" />
@@ -251,7 +250,7 @@ function Lightbox({ index, list, onClose, onPrev, onNext }) {
               {w.title}
             </h3>
             <span className="text-[15px] text-bone/60">{w.client}</span>
-            <span className="max-w-[640px] text-[15px] leading-[1.6] text-bone/72">{w.desc}</span>
+            <span className="max-w-[640px] text-[15px] leading-[1.6] text-bone/[72%]">{w.desc}</span>
           </div>
           <span className="text-xs font-semibold tracking-label text-bone/55">
             {String(index + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")}
@@ -326,7 +325,7 @@ export default function Work() {
         </div>
       </div>
 
-      <div className="sticky top-0 z-40 border-y border-navy/[.14] bg-mist/86 backdrop-blur-[14px]">
+      <div className="sticky top-0 z-40 border-y border-navy/[.14] bg-mist/[86%] backdrop-blur-[14px]">
         <div className="flex flex-wrap items-center justify-between gap-8 px-16 py-4">
           <div className="flex flex-wrap items-center gap-6">
             <span className="text-[11px] font-semibold uppercase tracking-eyebrow text-slate-fog">Jump to</span>
@@ -347,7 +346,7 @@ export default function Work() {
       <div className="relative px-16 pb-[120px] pt-11">
         <span
           aria-hidden="true"
-          className="pointer-events-none fixed z-[60] flex h-[104px] w-[104px] items-center justify-center rounded-full border border-white/40 bg-navy/42 text-xs font-semibold uppercase tracking-label text-white backdrop-blur-[9px]"
+          className="pointer-events-none fixed z-[60] flex h-[104px] w-[104px] items-center justify-center rounded-full border border-white/40 bg-navy/[42%] text-xs font-semibold uppercase tracking-label text-white backdrop-blur-[9px]"
           style={{
             left: cursor.x,
             top: cursor.y,

@@ -88,7 +88,7 @@ function TeaserRow({ teaser, index, hoveredIndex, onEnter, onLeave }) {
       to="/work"
       onMouseEnter={() => onEnter(index)}
       onMouseLeave={onLeave}
-      className="relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-7 border-t border-white/22 py-[34px]"
+      className="relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-7 border-t border-white/[22%] py-[34px]"
     >
       <span
         aria-hidden="true"

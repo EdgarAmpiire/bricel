@@ -32,7 +32,7 @@ function FeaturedCard({ project, flexGrow, onCardEnter, onCardLeave }) {
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 flex h-[150px] w-[150px] items-center justify-center rounded-full text-center text-[11px] font-semibold uppercase tracking-label text-white/92"
+          className="pointer-events-none absolute left-0 top-0 flex h-[150px] w-[150px] items-center justify-center rounded-full text-center text-[11px] font-semibold uppercase tracking-label text-white/[92%]"
           style={{
             left: cursor.x,
             top: cursor.y,

@@ -61,7 +61,7 @@ function StepRow({ step, index }) {
       <div
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className="relative grid grid-cols-[74px_minmax(0,1fr)] items-baseline gap-[22px] border-t border-white/16 py-[26px]"
+        className="relative grid grid-cols-[74px_minmax(0,1fr)] items-baseline gap-[22px] border-t border-white/[16%] py-[26px]"
       >
         <span
           aria-hidden="true"
@@ -79,7 +79,7 @@ function StepRow({ step, index }) {
           style={{ transform: hovered ? "translateX(18px)" : "translateX(0)" }}
         >
           <span className="text-[23px] font-semibold tracking-[-0.02em] text-white">{step.title}</span>
-          <span className="text-base leading-[1.65] text-bone/68">{step.body}</span>
+          <span className="text-base leading-[1.65] text-bone/[68%]">{step.body}</span>
         </div>
       </div>
     </Reveal>
@@ -104,7 +104,12 @@ function TeamCard({ member, index }) {
       { threshold: 0.1 }
     );
     observer.observe(node);
-    return () => observer.disconnect();
+    // Failsafe: guarantee the photo reveals even if the observer never fires.
+    const failsafe = setTimeout(() => setVisible(true), 2000);
+    return () => {
+      observer.disconnect();
+      clearTimeout(failsafe);
+    };
   }, []);
 
   return (

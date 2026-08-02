@@ -49,7 +49,7 @@ export default function SiteFooter({
             <span className="text-[30px] font-bold leading-none tracking-[-0.045em] text-white">bricel</span>
             <span className="mb-3 block h-[9px] w-[9px] rounded-full bg-crimson" aria-hidden="true" />
           </a>
-          <p className="m-0 max-w-[340px] text-xs font-semibold uppercase leading-[1.9] tracking-label text-bone/72">
+          <p className="m-0 max-w-[340px] text-xs font-semibold uppercase leading-[1.9] tracking-label text-bone/[72%]">
             {strapline}
           </p>
         </Reveal>
@@ -111,7 +111,7 @@ export default function SiteFooter({
         </Reveal>
       </div>
 
-      <div className="relative flex items-center justify-between gap-8 border-t border-white/14 px-16 py-[30px] text-[15px] text-bone/50">
+      <div className="relative flex items-center justify-between gap-8 border-t border-white/[14%] px-16 py-[30px] text-[15px] text-bone/50">
         <span>{copyright}</span>
         <span>{location}</span>
       </div>
