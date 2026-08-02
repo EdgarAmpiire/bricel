@@ -3,7 +3,11 @@ import { footer, socialLinks } from "../data/content";
 import ArcFillButton from "./primitives/ArcFillButton";
 import Reveal from "./primitives/Reveal";
 
-export default function SiteFooter() {
+export default function SiteFooter({
+  strapline = footer.strapline,
+  copyright = footer.copyright,
+  location = footer.location,
+}) {
   const ghostWrapRef = useRef(null);
   const [inView, setInView] = useState(false);
 
@@ -46,7 +50,7 @@ export default function SiteFooter() {
             <span className="mb-3 block h-[9px] w-[9px] rounded-full bg-crimson" aria-hidden="true" />
           </a>
           <p className="m-0 max-w-[340px] text-xs font-semibold uppercase leading-[1.9] tracking-label text-bone/72">
-            {footer.strapline}
+            {strapline}
           </p>
         </Reveal>
 
@@ -108,8 +112,8 @@ export default function SiteFooter() {
       </div>
 
       <div className="relative flex items-center justify-between gap-8 border-t border-white/14 px-16 py-[30px] text-[15px] text-bone/50">
-        <span>{footer.copyright}</span>
-        <span>{footer.location}</span>
+        <span>{copyright}</span>
+        <span>{location}</span>
       </div>
 
       <a

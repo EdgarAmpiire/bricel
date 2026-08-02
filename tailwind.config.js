@@ -9,7 +9,10 @@ module.exports = {
         sky: "#8DD8F8",
         bone: "#F5F7F8",
         mist: "#F0F2F3",
+        panel: "#E6EAEC",
+        placeholder: "#DBE6EE",
         slate: { DEFAULT: "#4B6579", light: "#6B8296", fog: "#7D8F9C" },
+        haze: "#A8B6C0",
       },
       fontFamily: { sans: ["'Plus Jakarta Sans'", "Helvetica", "sans-serif"] },
       fontSize: {
@@ -20,6 +23,7 @@ module.exports = {
         quote: ["clamp(28px,3.9vw,56px)", { lineHeight: "1.23", letterSpacing: "-0.04em" }],
         row: ["clamp(24px,3vw,42px)", { lineHeight: "1.06", letterSpacing: "-0.035em" }],
         card: ["clamp(19px,2.1vw,29px)", { lineHeight: "1.15", letterSpacing: "-0.025em" }],
+        pageTitle: ["clamp(56px,11vw,168px)", { lineHeight: "0.92", letterSpacing: "-0.05em" }],
       },
       letterSpacing: { label: "0.14em", eyebrow: "0.18em" },
       transitionTimingFunction: {

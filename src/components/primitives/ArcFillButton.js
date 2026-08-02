@@ -1,7 +1,8 @@
 const SIZES = {
-  lg: { padding: "28px 54px", fontSize: "15px", tracking: "0.16em", dot: 11 },
-  md: { padding: "24px 44px", fontSize: "13px", tracking: "0.16em", dot: 10 },
-  sm: { padding: "14px 26px", fontSize: "12px", tracking: "0.12em", dot: 0 },
+  lg: { padding: "28px 54px", fontSize: "15px", tracking: "0.16em", dot: 11, gap: "14px" },
+  md: { padding: "24px 44px", fontSize: "13px", tracking: "0.16em", dot: 10, gap: "14px" },
+  sm: { padding: "14px 26px", fontSize: "12px", tracking: "0.12em", dot: 0, gap: "14px" },
+  xs: { padding: "16px 28px", fontSize: "12px", tracking: "0.14em", dot: 8, gap: "12px" },
 };
 
 /**
@@ -19,21 +20,23 @@ export default function ArcFillButton({
   size = "lg",
   showDot = size !== "sm",
   className = "",
+  type,
 }) {
   const isWhite = variant === "white";
   const Tag = href ? "a" : "button";
-  const { padding, fontSize, tracking, dot: dotSize } = SIZES[size];
+  const { padding, fontSize, tracking, dot: dotSize, gap } = SIZES[size];
 
   return (
     <Tag
       href={href}
       onClick={onClick}
+      type={Tag === "button" ? type || "button" : undefined}
       className={`group relative inline-flex items-center overflow-hidden rounded-full border transition-[color,border-color] duration-[450ms] ease-out ${
         isWhite
           ? "border-white/45 text-white hover:border-white hover:text-navy-deep"
           : "border-navy/35 text-navy hover:border-navy hover:text-white"
       } ${className}`}
-      style={{ padding, fontSize, letterSpacing: tracking, gap: "14px", fontWeight: 600, textTransform: "uppercase" }}
+      style={{ padding, fontSize, letterSpacing: tracking, gap, fontWeight: 600, textTransform: "uppercase" }}
     >
       <span
         aria-hidden="true"

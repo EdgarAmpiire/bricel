@@ -10,6 +10,7 @@ export default function Reveal({
   children,
   as: Tag = "div",
   index = 0,
+  delayMs,
   className = "",
   threshold = 0.12,
   ...rest
@@ -41,7 +42,7 @@ export default function Reveal({
         opacity: visible ? 1 : 0,
         transform: visible ? "translateY(0)" : "translateY(26px)",
         transition: "opacity .8s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)",
-        transitionDelay: `${index * 90}ms`,
+        transitionDelay: `${delayMs ?? index * 90}ms`,
       }}
       {...rest}
     >
