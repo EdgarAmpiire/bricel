@@ -1,4 +1,5 @@
 // Static content for the Bricel homepage. Swap for a CMS later.
+// Copy, ordering and seeds mirror the "Bricel Homepage Live.html" reference exactly.
 
 export const nav = [
   { label: "Home", href: "/", active: true },
@@ -28,10 +29,27 @@ export const heroCopy = {
   subline: "We craft intelligent communication solutions for productivity",
 };
 
-export const workGrid = Array.from({ length: 12 }, (_, i) => ({
+const workGridItems = [
+  ["Health programme documentary", "Film"],
+  ["Annual report photography", "Photography"],
+  ["Brand identity system", "Branding"],
+  ["Community impact story", "Film"],
+  ["Corporate portraits", "Photography"],
+  ["Campaign print collateral", "Printing"],
+  ["Launch event coverage", "Events"],
+  ["Digital campaign assets", "Digital media"],
+  ["Website & platform design", "Web"],
+  ["Training documentation", "Training"],
+  ["Advocacy publicity", "Advocacy"],
+  ["Product & studio shoot", "Photography"],
+];
+
+export const workGrid = workGridItems.map(([title, tag], i) => ({
   id: i + 1,
+  title,
+  tag,
   seed: `bricel-w${i + 1}`,
-  href: `/work/project-${i + 1}`,
+  href: "/work",
 }));
 
 export const aboutStatement = {
@@ -47,73 +65,87 @@ export const aboutStatement = {
 };
 
 export const featuredProjects = [
-  { id: 1, seed: "bricel-f1", tag: "Photography & Filming", title: "KiBO Annual Report Film", href: "/work/kibo-annual-report" },
-  { id: 2, seed: "bricel-f2", tag: "Branding & Graphic Design", title: "Magnum Media Rebrand", href: "/work/magnum-media-rebrand" },
-  { id: 3, seed: "bricel-f3", tag: "Digital Marketing/Media", title: "Advocacy Campaign for Public Health", href: "/work/advocacy-public-health" },
-  { id: 4, seed: "bricel-f4", tag: "Web Design & Development", title: "NGO Impact Platform", href: "/work/ngo-impact-platform" },
+  { id: 1, seed: "bricel-f1", tag: "Photography & Filming", title: "Health programme documentary", href: "/work/health-programme-documentary" },
+  { id: 2, seed: "bricel-f2", tag: "Strategic Communication", title: "Annual report & impact story", href: "/work/annual-report-impact-story" },
+  { id: 3, seed: "bricel-f3", tag: "Branding & Graphic Design", title: "Brand identity system", href: "/work/brand-identity-system" },
+  { id: 4, seed: "bricel-f4", tag: "Printing & Advertising", title: "Launch campaign & print", href: "/work/launch-campaign-print" },
 ];
+
+export const servicesEyebrow = "What we offer";
+export const servicesHeading = "Why Our Studio";
+export const servicesCta = { label: "View all services", href: "/services" };
 
 export const services = [
   {
     number: "001",
     title: "Strategic Communication",
-    description: "Communication strategies that align your message with your organization's goals and audience.",
+    description: "Align your communication efforts to strengthen stakeholder engagement and achieve your organizational goals.",
     seed: "bricel-s1",
     href: "/services/strategic-communication",
   },
   {
     number: "002",
     title: "Photography & Filming",
-    description: "Professional photography and film production that captures your story with clarity and craft.",
+    description: "Capture authentic stories and create compelling visual content that resonates with audiences and showcases your impact.",
     seed: "bricel-s2",
     href: "/services/photography-filming",
   },
   {
     number: "003",
     title: "Branding & Graphic Design",
-    description: "Distinct visual identities and design systems built to carry your brand across every touchpoint.",
+    description: "Build a distinctive and professional identity that makes your organization stand out and builds trust and credibility.",
     seed: "bricel-s3",
     href: "/services/branding-graphic-design",
   },
   {
     number: "004",
-    title: "Digital Marketing/Media",
-    description: "Data-informed digital campaigns that grow reach, engagement and measurable impact.",
+    title: "Digital Marketing / Media",
+    description: "Grow your online presence and connect with the people who matter most to your business.",
     seed: "bricel-s4",
     href: "/services/digital-marketing-media",
   },
   {
     number: "005",
     title: "Web Design & Development",
-    description: "Fast, accessible websites and platforms engineered to support your communication goals.",
+    description: "Create user-friendly websites that communicate clearly and convert visitors into customers.",
     seed: "bricel-s5",
     href: "/services/web-design-development",
   },
   {
     number: "006",
     title: "Printing & Advertising",
-    description: "Print and outdoor advertising produced to a professional finish, from concept to delivery.",
+    description: "Bring your brand to life with high-quality print materials and creative advertising solutions.",
     seed: "bricel-s6",
     href: "/services/printing-advertising",
   },
-  {
-    number: "007",
-    title: "Advocacy & Publicity",
-    description: "Publicity and advocacy support that helps causes and campaigns reach the audiences that matter.",
-    seed: "bricel-s7",
-    href: "/services/advocacy-publicity",
-  },
-  {
-    number: "008",
-    title: "Training & Consulting",
-    description: "Hands-on training and consulting that builds lasting communication capacity in your team.",
-    seed: "bricel-s8",
-    href: "/services/training-consulting",
-  },
 ];
 
-export const servicesChipsRowOne = services.map((s) => ({ label: s.title, href: s.href }));
-export const servicesChipsRowTwo = [...services].reverse().map((s) => ({ label: s.title, href: s.href }));
+const capChipsBase = [
+  ["Strategic Communication", "strategic-communication"],
+  ["Photography", "photography-filming"],
+  ["Filming", "photography-filming"],
+  ["Branding", "branding-graphic-design"],
+  ["Graphic Design", "branding-graphic-design"],
+  ["Digital Media", "digital-marketing-media"],
+];
+
+const capChipsAltBase = [
+  ["Web Design", "web-design-development"],
+  ["Development", "web-design-development"],
+  ["Printing", "printing-advertising"],
+  ["Advertising", "printing-advertising"],
+  ["Advocacy & Publicity", "strategic-communication"],
+  ["Training", "training"],
+  ["Consulting", "consulting"],
+];
+
+export const servicesChipsRowOne = Array.from({ length: 4 })
+  .flatMap(() => capChipsBase)
+  .map(([label, slug]) => ({ label, href: `/services/${slug}` }));
+
+export const servicesChipsRowTwo = Array.from({ length: 4 })
+  .flatMap(() => capChipsAltBase)
+  .map(([label, slug]) => ({ label, href: `/services/${slug}` }));
 
 export const whyChooseUs = {
   eyebrow: "Why choose us",
@@ -122,44 +154,55 @@ export const whyChooseUs = {
   cards: [
     {
       title: "We Focus on Results",
-      body: "Every strategy and campaign we build is measured against real outcomes for your organization, not vanity metrics.",
+      body: "We don't simply produce content; we create communication solutions that help organizations build trust, inspire action, and achieve their goals.",
     },
     {
       title: "We Understand Development and Business",
-      body: "Our team brings fluency in both the development sector and the private sector, so our work speaks to both.",
+      body: "Our experience working with NGOs, businesses, institutions, and entrepreneurs enables us to create content that speaks to diverse audiences.",
     },
     {
       title: "We Tell Stories That Matter",
-      body: "We find the human story inside every brief and tell it with craft, so it lands with the people it's meant for.",
+      body: "From documenting community transformation to building corporate brands, we believe every story deserves to be told with excellence.",
     },
     {
       title: "We Partner for Long-Term Success",
-      body: "We build relationships, not one-off projects, working alongside clients as their needs grow and change.",
+      body: "We work closely with our clients, becoming trusted partners committed to helping them grow and succeed.",
     },
   ],
+  readMore: { label: "Read more", href: "/about-us" },
 };
+
+export const testimonialsEyebrow = "What people say";
 
 export const testimonials = [
   {
     quote: "We have worked with Bricel, they know their craft.",
     author: "Veronica",
     org: "KiBO",
-    seed: "bricel-t1",
+    avatarSeed: "bricel-av1",
   },
   {
     quote: "Bricel team are professionals and deliver value.",
     author: "Lawrence",
     org: "Magnum Media",
-    seed: "bricel-t2",
+    avatarSeed: "bricel-av2",
   },
 ];
 
 export const testimonialPhotos = {
-  left: ["bricel-tp1", "bricel-tp2", "bricel-tp3"],
-  right: ["bricel-tp4", "bricel-tp5", "bricel-tp6"],
+  up: ["bricel-pa1", "bricel-pa2", "bricel-pa3", "bricel-pa4"],
+  down: ["bricel-pb1", "bricel-pb2", "bricel-pb3", "bricel-pb4"],
 };
 
-export const clientLogos = services.map((s) => s.title);
+export const clientLogos = Array.from({ length: 2 }).flatMap(() => [
+  "KiBO",
+  "Magnum Media",
+  "Client logo",
+  "Client logo",
+  "Client logo",
+  "Client logo",
+  "Client logo",
+]);
 
 export const footer = {
   strapline: "We communicate with purpose and partner with our clients for the long term",

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { testimonials, testimonialPhotos, picsum } from "../data/content";
+import { testimonials, testimonialsEyebrow, testimonialPhotos, picsum } from "../data/content";
+import Reveal from "./primitives/Reveal";
 
 function ArrowIcon({ rotated }) {
   return (
@@ -22,26 +23,28 @@ function Arrow({ direction, onClick, disabled }) {
   const rotated = direction === "next";
   const nudge = rotated ? "hover:translate-x-2 hover:translate-y-2" : "hover:-translate-x-2 hover:-translate-y-2";
   return (
-    <button
-      type="button"
-      aria-label={direction === "next" ? "Next testimonial" : "Previous testimonial"}
-      onClick={onClick}
-      disabled={disabled}
-      className={`flex h-[69px] w-[72px] items-center justify-center text-white/70 transition-all duration-300 hover:text-crimson hover:opacity-100 ${nudge}`}
-    >
-      <ArrowIcon rotated={rotated} />
-    </button>
+    <span className="flex h-[69px] items-center">
+      <button
+        type="button"
+        aria-label={direction === "next" ? "Next testimonial" : "Previous testimonial"}
+        onClick={onClick}
+        disabled={disabled}
+        className={`flex items-center justify-center text-white/70 transition-all duration-300 hover:text-crimson hover:opacity-100 ${nudge}`}
+      >
+        <ArrowIcon rotated={rotated} />
+      </button>
+    </span>
   );
 }
 
 function PhotoColumn({ seeds, align, baseOffset, parallax }) {
   return (
     <div
-      className={`flex flex-col gap-[50px] ${align === "right" ? "items-end" : "items-start"}`}
+      className={`flex flex-col gap-[50px] ${align === "end" ? "items-end" : "items-start"}`}
       style={{ transform: `translateY(${baseOffset + parallax}px)`, transition: "transform 60ms linear" }}
     >
       {seeds.map((seed) => (
-        <div key={seed} className="aspect-[5/10] w-[180px] overflow-hidden rounded-full bg-navy-tint">
+        <div key={seed} className="aspect-[5/10] w-full max-w-[180px] overflow-hidden rounded-full bg-navy-tint">
           <img src={picsum(seed, 360, 720)} alt="" loading="lazy" className="h-full w-full object-cover" />
         </div>
       ))}
@@ -114,50 +117,77 @@ export default function Testimonials() {
 
   let creditsStyle = { transform: "translateY(0)", opacity: 1, transition: "none" };
   if (phase === "exit") {
-    creditsStyle = { transform: `translateY(${exitY}px)`, opacity: 0, transition: "all .42s cubic-bezier(.5,0,.75,0)" };
+    creditsStyle = { transform: `translateY(${exitY}px)`, opacity: 0, transition: "transform .42s cubic-bezier(.5,0,.75,0), opacity .42s ease" };
   } else if (phase === "enter-start") {
     creditsStyle = { transform: `translateY(${enterY}px)`, opacity: 0, transition: "none" };
   } else if (phase === "enter") {
-    creditsStyle = { transform: "translateY(0)", opacity: 1, transition: "all .6s cubic-bezier(.16,.84,.24,1)" };
+    creditsStyle = { transform: "translateY(0)", opacity: 1, transition: "transform .6s cubic-bezier(.16,.84,.24,1), opacity .6s ease" };
   }
 
   return (
     <section ref={panelRef} className="relative h-[760px] overflow-hidden bg-navy-deep">
       <img
-        src={picsum("bricel-testimonial-bg", 1920, 1080)}
+        src={picsum("bricel-testimonial", 1900, 1000)}
         alt=""
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div
-        className="absolute inset-0"
+      <span
+        className="absolute inset-0 pointer-events-none"
         style={{
           background:
             "linear-gradient(100deg, rgba(0,48,79,.94), rgba(0,48,79,.88) 45%, rgba(0,48,79,.7) 75%, rgba(0,48,79,.62))",
         }}
       />
 
-      <div className="relative z-10 grid h-full grid-cols-[minmax(0,1fr)_104px_minmax(300px,38%)] items-center px-16">
-        <div className="max-w-[720px]">
-          <span className="block text-[86px] font-bold leading-none text-crimson">&ldquo;</span>
-          <div style={creditsStyle}>
-            <p className="text-quote font-bold text-white">{current.quote}</p>
-            <p className="mt-8 inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-label text-white/80">
-              {current.author}
-              <span className="rounded-full border border-white/30 px-4 py-1.5">{current.org}</span>
-            </p>
+      <div className="relative grid grid-cols-[minmax(0,1fr)_104px_minmax(300px,38%)]">
+        <div className="flex flex-col gap-10 pl-16 pr-12 pt-24">
+          <Reveal index={0}>
+            <p className="text-xs font-semibold uppercase tracking-eyebrow text-bone/55">({testimonialsEyebrow})</p>
+          </Reveal>
+
+          <div className="flex items-start gap-[26px]" style={creditsStyle}>
+            <span className="text-[86px] font-bold text-crimson" style={{ lineHeight: 0.7 }}>
+              &ldquo;
+            </span>
+            <h2 className="m-0 min-h-[207px] text-quote font-bold text-white">{current.quote}</h2>
           </div>
-          <p className="mt-6 text-quote font-bold text-white/28">{next.quote}</p>
+
+          <div className="flex items-center gap-6" style={creditsStyle}>
+            <img
+              src={picsum(current.avatarSeed, 200, 200)}
+              alt={current.author}
+              className="h-[84px] w-[84px] rounded-full border border-white/35 object-cover"
+            />
+            <div className="flex flex-col gap-[10px]">
+              <span className="text-2xl font-bold tracking-[-0.02em] text-white">{current.author}</span>
+              <span className="self-start rounded-full border border-white/45 px-[18px] py-[7px] text-[11px] font-semibold uppercase tracking-label text-white">
+                {current.org}
+              </span>
+            </div>
+          </div>
         </div>
 
-        <div className="flex flex-col items-center justify-center gap-4">
+        <div className="flex flex-col items-start pt-[151px]">
           <Arrow direction="back" onClick={() => goTo("back")} disabled={isRolling} />
           <Arrow direction="next" onClick={() => goTo("next")} disabled={isRolling} />
         </div>
 
-        <div className="flex justify-center gap-[15px]">
-          <PhotoColumn seeds={testimonialPhotos.left} align="right" baseOffset={0} parallax={-parallax} />
-          <PhotoColumn seeds={testimonialPhotos.right} align="left" baseOffset={-330} parallax={parallax} />
+        <div className="relative grid grid-cols-2 gap-[15px]">
+          <PhotoColumn seeds={testimonialPhotos.up} align="end" baseOffset={-90} parallax={-parallax} />
+          <PhotoColumn seeds={testimonialPhotos.down} align="start" baseOffset={-330} parallax={parallax} />
         </div>
+      </div>
+
+      <div
+        className="pointer-events-none absolute bottom-0 left-16 right-[44%] flex items-start gap-[26px] opacity-[.28]"
+        aria-hidden="true"
+      >
+        <span className="text-[86px] font-bold text-crimson" style={{ lineHeight: 0.7 }}>
+          &ldquo;
+        </span>
+        <span className="overflow-hidden whitespace-nowrap text-[64px] font-bold leading-[1.08] tracking-[-0.04em] text-white">
+          {next.quote}
+        </span>
       </div>
     </section>
   );

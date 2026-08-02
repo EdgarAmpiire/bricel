@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { heroSlides, heroCopy, socialLinks, picsum } from "../data/content";
 import Marquee from "./primitives/Marquee";
+import Reveal from "./primitives/Reveal";
 import SiteHeader from "./SiteHeader";
 
 export default function Hero() {
@@ -51,7 +52,7 @@ export default function Hero() {
         </div>
 
         <div className="grid grid-cols-1 items-end gap-8 px-11 pb-12 md:grid-cols-2">
-          <div className="flex flex-wrap gap-3">
+          <Reveal index={1} className="flex flex-wrap gap-3">
             {socialLinks.map((s) => (
               <a
                 key={s.label}
@@ -61,13 +62,13 @@ export default function Hero() {
                 {s.label}
               </a>
             ))}
-          </div>
-          <div className="flex max-w-[520px] flex-col gap-3 justify-self-end text-left">
+          </Reveal>
+          <Reveal index={2} className="flex max-w-[520px] flex-col gap-3 justify-self-end text-left">
             <h2 className="m-0 text-[30px] font-bold leading-[1.2] tracking-[-0.025em] text-white">
               {heroCopy.headline}
             </h2>
             <p className="m-0 text-xs uppercase tracking-label text-bone/82">{heroCopy.subline}</p>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

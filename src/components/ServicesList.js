@@ -1,7 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { services, servicesChipsRowOne, servicesChipsRowTwo, picsum } from "../data/content";
+import {
+  services,
+  servicesEyebrow,
+  servicesHeading,
+  servicesCta,
+  servicesChipsRowOne,
+  servicesChipsRowTwo,
+  picsum,
+} from "../data/content";
 import Marquee from "./primitives/Marquee";
 import Reveal from "./primitives/Reveal";
+import ArcFillButton from "./primitives/ArcFillButton";
 
 function ServiceRow({ service, index }) {
   const [hovered, setHovered] = useState(false);
@@ -19,30 +28,30 @@ function ServiceRow({ service, index }) {
   }, []);
 
   return (
-    <Reveal index={index}>
+    <Reveal index={0}>
       <div
         className="relative border-t border-navy/[.16] py-11"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
-        <div
+        <img
           ref={photoRef}
-          className="pointer-events-none absolute left-0 top-1/2 h-[116px] w-[176px] overflow-hidden"
+          src={picsum(service.seed, 700, 440)}
+          alt={service.title}
+          className="pointer-events-none absolute left-0 top-1/2 h-[clamp(72px,7.6vw,116px)] w-[clamp(110px,12vw,176px)] object-cover"
           style={{
             transform: `translate(${hovered ? 20 : 0}px, -50%)`,
             clipPath: hovered ? "inset(0 0 0 0)" : "inset(0 100% 0 0)",
-            transition: "clip-path .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1)",
+            transition: "clip-path .85s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1)",
           }}
-        >
-          <img src={picsum(service.seed, 352, 232)} alt="" className="h-full w-full object-cover" />
-        </div>
+        />
 
         <a
           href={service.href}
           className="grid grid-cols-[62px_minmax(0,1fr)_minmax(240px,32%)] items-center gap-1.5"
         >
           <span
-            className="flex h-[38px] w-[62px] items-center justify-center rounded-full border border-navy/40 text-xs font-semibold text-navy"
+            className="flex h-[38px] w-[62px] items-center justify-center rounded-full border border-navy/40 text-xs tracking-[0.08em] text-navy"
             style={{
               transform: `translateX(${hovered ? shift : 0}px)`,
               transition: "transform .8s cubic-bezier(.2,.8,.2,1)",
@@ -51,17 +60,17 @@ function ServiceRow({ service, index }) {
             {service.number}
           </span>
           <span
-            className={`text-row font-bold transition-colors duration-500 ${
+            className={`text-row font-bold transition-colors duration-[400ms] ${
               hovered ? "text-crimson" : "text-navy"
             }`}
             style={{
               transform: `translateX(${hovered ? shift : 0}px)`,
-              transition: "transform .8s cubic-bezier(.2,.8,.2,1), color .5s",
+              transition: "transform .8s cubic-bezier(.2,.8,.2,1), color .4s ease",
             }}
           >
             {service.title}
           </span>
-          <p className="text-[17px] leading-[1.65] text-slate">{service.description}</p>
+          <p className="pl-[26px] text-[17px] leading-[1.65] text-slate">{service.description}</p>
         </a>
       </div>
     </Reveal>
@@ -72,17 +81,17 @@ function ChipRow({ chips, direction, hue }) {
   const [paused, setPaused] = useState(false);
 
   return (
-    <Marquee direction={direction} duration={46} paused={paused} gapClassName="gap-4" className="py-2">
+    <Marquee direction={direction} duration={46} paused={paused} gapClassName="gap-[14px]">
       {chips.map((chip, i) => (
         <a
           key={`${chip.label}-${i}`}
           href={chip.href}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className={`shrink-0 whitespace-nowrap rounded-full px-9 py-[19px] text-sm font-semibold uppercase tracking-label transition-colors duration-300 ${
+          className={`shrink-0 whitespace-nowrap rounded-full px-9 py-[19px] text-sm font-semibold uppercase tracking-label transition-colors duration-[350ms] ${
             hue === "outline"
-              ? "border border-navy text-navy hover:bg-navy hover:text-white"
-              : "bg-navy text-white hover:bg-crimson"
+              ? "border border-navy/35 text-navy hover:border-navy hover:bg-navy hover:text-white"
+              : "border border-navy bg-navy text-white hover:border-crimson hover:bg-crimson"
           }`}
         >
           {chip.label}
@@ -94,18 +103,33 @@ function ChipRow({ chips, direction, hue }) {
 
 export default function ServicesList() {
   return (
-    <section className="bg-mist px-16 py-[104px]">
-      <Reveal as="h2" className="text-section font-bold text-navy">
-        Why Our Studio
-      </Reveal>
-
-      <div className="mt-16">
-        {services.map((service, i) => (
-          <ServiceRow key={service.number} service={service} index={i} />
-        ))}
+    <section className="bg-mist pt-[112px]">
+      <div className="flex items-end justify-between gap-12 px-16 pb-11">
+        <div className="flex flex-col gap-5">
+          <Reveal index={0}>
+            <p className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
+              ({servicesEyebrow})
+            </p>
+          </Reveal>
+          <Reveal index={1} as="h2" className="m-0 text-section font-bold text-navy">
+            {servicesHeading}
+          </Reveal>
+        </div>
+        <Reveal index={1}>
+          <ArcFillButton href={servicesCta.href} size="md">
+            {servicesCta.label}
+          </ArcFillButton>
+        </Reveal>
       </div>
 
-      <div className="mt-16 space-y-6">
+      <div className="flex flex-col px-16 pb-24">
+        {services.map((service) => (
+          <ServiceRow key={service.number} service={service} />
+        ))}
+        <span className="border-t border-navy/[.16]" />
+      </div>
+
+      <div className="flex flex-col gap-[14px] overflow-hidden pb-[84px]">
         <ChipRow chips={servicesChipsRowOne} direction="marquee" hue="outline" />
         <ChipRow chips={servicesChipsRowTwo} direction="marqueeBack" hue="solid" />
       </div>

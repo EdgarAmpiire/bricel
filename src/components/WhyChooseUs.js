@@ -29,20 +29,22 @@ export default function WhyChooseUs() {
   const virtual = 1 + progress * (whyChooseUs.cards.length - 1);
 
   return (
-    <section className="bg-mist py-[104px]">
-      <div className="flex items-end justify-between px-16">
-        <div>
-          <Reveal>
+    <section className="bg-mist pb-[120px] pt-[112px]">
+      <div className="flex items-end justify-between gap-12 px-16 pb-16">
+        <div className="flex flex-col gap-5">
+          <Reveal index={0}>
             <p className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
               ({whyChooseUs.eyebrow})
             </p>
           </Reveal>
-          <Reveal index={1} as="h2" className="mt-4 text-section font-bold text-navy">
+          <Reveal index={1} as="h2" className="m-0 text-section font-bold text-navy">
             {whyChooseUs.heading}
           </Reveal>
         </div>
-        <Reveal index={2}>
-          <ArcFillButton href={whyChooseUs.cta.href} size="md">{whyChooseUs.cta.label}</ArcFillButton>
+        <Reveal index={1}>
+          <ArcFillButton href={whyChooseUs.cta.href} size="md">
+            {whyChooseUs.cta.label}
+          </ArcFillButton>
         </Reveal>
       </div>
 
@@ -50,22 +52,29 @@ export default function WhyChooseUs() {
         ref={rowRef}
         onScroll={handleScroll}
         onWheel={handleWheel}
-        className="scrollbar-hide mt-16 flex overflow-x-auto pl-16"
+        className="scrollbar-hide flex overflow-x-auto px-16"
       >
         {whyChooseUs.cards.map((card, i) => {
           const fill = Math.min(Math.max(virtual - i, 0), 1) * 100;
           return (
-            <div key={card.title} className="flex-[0_0_min(500px,78vw)] pr-16">
-              <h3 className="text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-navy">
+            <div key={card.title} className="flex flex-[0_0_min(500px,78vw)] flex-col gap-[34px] pr-16">
+              <h3 className="m-0 min-h-[118px] text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-navy">
                 {card.title}
               </h3>
-              <div className="relative my-7 h-px w-[calc(100%+4rem)] bg-navy/15">
-                <div
-                  className="absolute inset-y-0 left-0 bg-crimson transition-[width] duration-200 ease-linear"
+              <span className="relative block h-px w-[calc(100%+4rem)] bg-navy/[.18]">
+                <span
+                  className="absolute inset-y-0 left-0 block bg-crimson transition-[width] duration-[100ms] ease-linear"
                   style={{ width: `${fill}%` }}
                 />
-              </div>
-              <p className="text-[17px] leading-[1.65] text-slate">{card.body}</p>
+              </span>
+              <p className="m-0 min-h-[112px] text-[17px] leading-[1.65] text-slate">{card.body}</p>
+              <a
+                href={whyChooseUs.readMore.href}
+                className="inline-flex items-center gap-[10px] text-xs font-semibold uppercase tracking-label text-crimson transition-colors duration-300 hover:text-navy"
+              >
+                {whyChooseUs.readMore.label}
+                <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-crimson" aria-hidden="true" />
+              </a>
             </div>
           );
         })}
