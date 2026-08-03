@@ -6,11 +6,8 @@ import Work from './pages/Work';
 import Team from './pages/Team';
 import Contact from './pages/Contact';
 import ScrollToTop from './components/ScrollToTop';
-import useSmoothScroll from './hooks/useSmoothScroll';
 
 function App() {
-  useSmoothScroll();
-
   return (
     <BrowserRouter>
       <ScrollToTop />

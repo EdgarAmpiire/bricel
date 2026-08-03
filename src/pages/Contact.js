@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
 import SiteFooter from "../components/SiteFooter";
@@ -30,6 +30,64 @@ function EmailWordmark() {
         </span>
       </span>
     </a>
+  );
+}
+
+const isTouchDevice = () =>
+  typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+
+// Wheel-scrolling over the map zooms it by default, which hijacks the page
+// scroll. Gate map zoom behind Ctrl/Cmd (desktop only — touch panning isn't
+// affected) and show a brief hint when the user scrolls without it held.
+function GuardedMapFrame({ title, src, className }) {
+  const touch = isTouchDevice();
+  const [unlocked, setUnlocked] = useState(touch);
+  const [hintVisible, setHintVisible] = useState(false);
+  const hintTimer = useRef(null);
+
+  useEffect(() => () => clearTimeout(hintTimer.current), []);
+
+  const onKeyDown = (e) => {
+    if (e.key === "Control" || e.key === "Meta") setUnlocked(true);
+  };
+  const onKeyUp = (e) => {
+    if (e.key === "Control" || e.key === "Meta") setUnlocked(false);
+  };
+
+  const onMouseEnter = () => {
+    if (touch) return;
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup", onKeyUp);
+  };
+  const onMouseLeave = () => {
+    if (touch) return;
+    window.removeEventListener("keydown", onKeyDown);
+    window.removeEventListener("keyup", onKeyUp);
+    setUnlocked(false);
+    setHintVisible(false);
+    clearTimeout(hintTimer.current);
+  };
+
+  const onWheel = () => {
+    setHintVisible(true);
+    clearTimeout(hintTimer.current);
+    hintTimer.current = setTimeout(() => setHintVisible(false), 1200);
+  };
+
+  return (
+    <div className={className} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
+      <iframe title={title} src={src} className="absolute inset-0 h-full w-full border-0 grayscale contrast-[1.05]" />
+      {!touch && (
+        <div className="absolute inset-0" style={{ pointerEvents: unlocked ? "none" : "auto" }} onWheel={onWheel} />
+      )}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center bg-navy-deep/40 text-xs font-semibold uppercase tracking-label text-white transition-opacity duration-300"
+        style={{ opacity: hintVisible ? 1 : 0 }}
+      >
+        Press Ctrl + scroll to zoom the map
+      </span>
+    </div>
   );
 }
 
@@ -201,11 +259,7 @@ export default function Contact() {
         className="relative w-full overflow-hidden bg-placeholder"
         style={{ height: "clamp(320px,42vw,520px)" }}
       >
-        <iframe
-          title={mapBand.title}
-          src={mapBand.embed}
-          className="absolute inset-0 h-full w-full border-0 grayscale contrast-[1.05]"
-        />
+        <GuardedMapFrame title={mapBand.title} src={mapBand.embed} className="absolute inset-0 h-full w-full" />
         <a
           href={mapBand.link}
           className="absolute left-16 top-[34px] inline-flex items-center gap-[10px] rounded-full bg-bone/[94%] px-6 py-3.5 text-[11px] font-semibold uppercase tracking-label text-navy"
