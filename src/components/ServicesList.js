@@ -84,7 +84,7 @@ function ChipRow({ chips, direction, hue }) {
   const [paused, setPaused] = useState(false);
 
   return (
-    <Marquee direction={direction} duration={46} paused={paused} gapClassName="gap-[14px]">
+    <Marquee direction={direction} duration={184} paused={paused} gapClassName="gap-[14px]">
       {chips.map((chip, i) => (
         <a
           key={`${chip.label}-${i}`}
