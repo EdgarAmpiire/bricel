@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; padding:0; background:#F0F2F3; }
+  * { box-sizing:border-box; }
+  a { color:#00416A; text-decoration:none; }
+  a:hover { color:#D02053; }
+  @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @keyframes ping { 0% { transform:scale(1); opacity:.55; } 100% { transform:scale(1.9); opacity:0; } }
+</style>
+</helmet>
+
+<div style="width:100%; font-family:'Plus Jakarta Sans', Helvetica, sans-serif; background:#F0F2F3;">
+
+  <header style="position:relative; z-index:50; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; row-gap:18px; column-gap:24px; padding:26px 44px; background:#F0F2F3;">
+    <a href="index" style="display:flex; align-items:center; gap:9px;">
+      <img src="brand/bricel-wordmark.png" alt="Bricel" style="display:block; height:36px; width:auto;">
+    </a>
+    <nav style="grid-column:2; justify-self:center; display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:4px; padding:7px; border:1px solid rgba(0,65,106,0.22); border-radius:999px;">
+      <a href="index" style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#54718a; padding:13px 20px; border-radius:999px;" style-hover="background:rgba(0,65,106,0.08);">Home</a>
+      <a href="about-us" style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#54718a; padding:13px 20px; border-radius:999px;" style-hover="background:rgba(0,65,106,0.08);">About</a>
+      <a href="services" style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#54718a; padding:13px 20px; border-radius:999px;" style-hover="background:rgba(0,65,106,0.08);">Services</a>
+      <a href="work" style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#fff; background:#00416A; padding:13px 24px; border-radius:999px;">Work</a>
+      <a href="team" style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#54718a; padding:13px 20px; border-radius:999px;" style-hover="background:rgba(0,65,106,0.08);">Team</a>
+      <a href="contact" data-contact-trigger="1" style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#54718a; padding:13px 20px; border-radius:999px;" style-hover="background:rgba(0,65,106,0.08);">Contact</a>
+    </nav>
+    <a href="contact" data-liquid="1" style="grid-column:3; justify-self:end; position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:12px; border:1px solid rgba(0,65,106,0.35); border-radius:999px; padding:16px 28px; font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#00416A; transition:color .45s ease, border-color .45s ease;" style-hover="color:#fff; border-color:#00416A;">
+      <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#00416A; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+      <span style="position:relative;">Send us a brief</span>
+      <span style="position:relative; width:8px; height:8px; border-radius:999px; background:#D02053; display:block;"></span>
+    </a>
+
+    <div data-contact-panel="1" style="position:absolute; left:44px; right:44px; top:100%; z-index:60; display:grid; grid-template-columns:minmax(240px,0.85fr) minmax(0,1.1fr) minmax(0,1.1fr); gap:40px; padding:46px 48px; background:#E6EAEC; border:1px solid rgba(0,65,106,0.16); border-radius:26px; box-shadow:0 40px 90px -50px rgba(0,48,79,0.55); opacity:0; visibility:hidden; transform:translateY(-14px); transition:opacity .5s ease, transform .6s cubic-bezier(.16,.84,.24,1), visibility .5s;">
+      <div style="display:flex; flex-direction:column; gap:22px;">
+        <span style="font-size:17px; font-weight:700; letter-spacing:-0.025em; color:#00416A;">Contacts</span>
+        <a href="tel:+256753330288" style="font-size:14px; color:#4b6579;" style-hover="color:#D02053;">+256 753 330 288</a>
+        <span style="font-size:14px; line-height:1.6; color:#4b6579;">Plot 668 Kayondo Road,<br>P.O. Box 19, Ntinda — Kampala</span>
+        <a href="mailto:info@bricellimited.com" style="font-size:14px; color:#4b6579;" style-hover="color:#D02053;">info@bricellimited.com</a>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:4px;">
+          <a href="https://www.instagram.com/bricellimited" style="border:1px solid rgba(0,65,106,0.3); border-radius:999px; padding:10px 18px; font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#00416A; transition:background .4s ease, color .4s ease;" style-hover="background:#00416A; color:#fff;">Instagram</a>
+          <a href="https://www.facebook.com/bricellimited" style="border:1px solid rgba(0,65,106,0.3); border-radius:999px; padding:10px 18px; font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#00416A; transition:background .4s ease, color .4s ease;" style-hover="background:#00416A; color:#fff;">Facebook</a>
+          <a href="https://twitter.com/bricellimited" style="border:1px solid rgba(0,65,106,0.3); border-radius:999px; padding:10px 18px; font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#00416A; transition:background .4s ease, color .4s ease;" style-hover="background:#00416A; color:#fff;">Twitter</a>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <span style="font-size:17px; font-weight:700; letter-spacing:-0.025em; color:#00416A;">Get in touch</span>
+        <span style="font-size:13px; line-height:1.6; color:#7d8f9c;">Tell us what you need and we will reply within one working day.</span>
+        <input type="text" placeholder="Your name" style="width:100%; border:0; border-bottom:1px solid rgba(0,65,106,0.3); background:transparent; padding:12px 0; font-size:14px; color:#00416A;">
+        <input type="email" placeholder="Your email" style="width:100%; border:0; border-bottom:1px solid rgba(0,65,106,0.3); background:transparent; padding:12px 0; font-size:14px; color:#00416A;">
+        <textarea rows="2" placeholder="Your message" style="width:100%; border:0; border-bottom:1px solid rgba(0,65,106,0.3); background:transparent; padding:12px 0; font-size:14px; color:#00416A; resize:none;"></textarea>
+        <a href="contact" data-liquid="1" style="align-self:flex-start; position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:12px; border:1px solid rgba(0,65,106,0.35); border-radius:999px; padding:16px 30px; font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#00416A; margin-top:6px; transition:color .45s ease, border-color .45s ease;" style-hover="color:#fff; border-color:#00416A;">
+          <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#00416A; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+          <span style="position:relative;">Send message</span>
+          <span style="position:relative; width:8px; height:8px; border-radius:999px; background:#D02053; display:block;"></span>
+        </a>
+      </div>
+      <div style="position:relative; overflow:hidden; border-radius:18px; min-height:280px; background:#dbe6ee;">
+        <iframe title="Bricel office location" src="https://www.openstreetmap.org/export/embed.html?bbox=32.5820%2C0.3210%2C32.6520%2C0.3780&amp;layer=mapnik&amp;marker=0.3496%2C32.6170" style="position:absolute; inset:0; width:100%; height:100%; border:0; filter:grayscale(1) contrast(1.06);"></iframe>
+        <a href="https://www.openstreetmap.org/?mlat=0.3496&amp;mlon=32.6170#map=14/0.3496/32.6170" style="position:absolute; left:14px; top:14px; display:inline-flex; align-items:center; gap:10px; border-radius:999px; padding:11px 18px; background:rgba(245,247,248,0.94); font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#00416A;">Open in maps</a>
+      </div>
+    </div>
+  </header>
+
+  <div style="display:flex; flex-direction:column; align-items:center; gap:18px; padding:112px 44px 108px; text-align:center;">
+    <h1 data-mask="1" data-drift="0.045" style="margin:0; font-size:clamp(44px,9.02vw,121px); line-height:0.92; letter-spacing:-0.05em; font-weight:800; color:#00416A; text-transform:uppercase;">Our Work</h1>
+    <div data-mask="2" style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#7d8f9c;">
+      <span>(</span><a href="index" style="color:#7d8f9c;" style-hover="color:#D02053;">Home</a><span>–</span><span style="color:#00416A;">Work</span><span>)</span>
+    </div>
+  </div>
+
+  <div style="padding:0 64px;"><span style="display:block; height:1px; background:rgba(0,65,106,0.2);"></span></div>
+
+  <div style="display:grid; grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr); gap:80px; padding:96px 64px 84px; align-items:start;">
+    <div style="display:flex; flex-direction:column; gap:24px;">
+      <span data-mask="1" style="font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#7d8f9c;">(Some of our work)</span>
+      <h2 data-mask="2" style="margin:0; font-size:clamp(24px,2.79vw,41px); line-height:1.06; letter-spacing:-0.035em; font-weight:700; color:#00416A; text-wrap:pretty;">Films, frames and publications we made for people doing real work</h2>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:22px; padding-top:8px;">
+      <p data-reveal="2" style="margin:0; font-size:17px; line-height:1.7; color:#4b6579; text-wrap:pretty;">This is <strong style="color:#00416A; font-weight:600;">some of the work we have done</strong> — documentaries, event coverage, portraiture, annual reports and identity systems produced across Uganda for NGOs, government programmes and growing businesses. Browse by section below, or open any piece to view it full frame.</p>
+      <div data-reveal="3" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding-top:6px; border-top:1px solid rgba(0,65,106,0.18);">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+          <div style="display:flex; flex-direction:column; gap:6px; padding-top:22px;">
+            <span style="font-size:clamp(26px,2.79vw,36px); font-weight:800; letter-spacing:-0.04em; color:#00416A; line-height:1;">{{ s.n }}</span>
+            <span style="font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#7d8f9c;">{{ s.k }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div data-filterbar="1" style="position:sticky; top:0; z-index:40; background:rgba(240,242,243,0.86); backdrop-filter:blur(14px); border-top:1px solid rgba(0,65,106,0.14); border-bottom:1px solid rgba(0,65,106,0.14);">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; padding:16px 64px;">
+      <div style="display:flex; align-items:center; flex-wrap:wrap; gap:26px;">
+        <span style="font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#7d8f9c;">Jump to</span>
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+          <a href="#{{ f.id }}" style="display:inline-flex; align-items:baseline; gap:8px; font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#54718a; transition:color .4s ease;" style-hover="color:#D02053;">
+            <span>{{ f.label }}</span>
+          </a>
+        </sc-for>
+      </div>
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+      </div>
+    </div>
+  </div>
+
+  <div data-gridwrap="1" style="position:relative; padding:44px 64px 120px;">
+    <span data-cursor="1" style="position:fixed; left:0; top:0; z-index:60; display:flex; align-items:center; justify-content:center; width:104px; height:104px; margin:-52px 0 0 -52px; border-radius:999px; background:rgba(0,65,106,0.42); backdrop-filter:blur(9px); border:1px solid rgba(255,255,255,0.4); color:#fff; font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; opacity:0; transform:scale(0.4); transition:opacity .35s ease, transform .45s cubic-bezier(.16,.84,.24,1); pointer-events:none;">View</span>
+
+    <sc-for list="{{ sections }}" as="S" hint-placeholder-count="4">
+     <div id="{{ S.id }}" data-sec="1" style="scroll-margin-top:88px; border-top:1px solid rgba(0,65,106,0.22);">
+      <div data-sec-head="1" style="position:relative; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:32px; padding:30px 0; cursor:pointer;">
+        <span data-sec-shift="1" style="font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#7d8f9c; transition:transform .7s cubic-bezier(.16,.84,.24,1);">{{ S.num }}</span>
+        <span data-sec-shift="1" style="display:flex; align-items:baseline; gap:20px; min-width:0; transition:transform .7s cubic-bezier(.16,.84,.24,1);">
+          <span data-sec-title="1" style="font-size:clamp(22px,2.95vw,42px); line-height:1.04; letter-spacing:-0.04em; font-weight:800; text-transform:uppercase; color:#00416A; transition:color .5s ease;">{{ S.label }}</span>
+        </span>
+        <span data-sec-arrow="1" style="display:flex; align-items:center; justify-content:center; width:52px; height:52px; color:#D02053; transition:transform .7s cubic-bezier(.16,.84,.24,1);"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M7.5 16.5 L16 8"></path><path d="M8.4 8 L16 8 L16 15.6"></path></svg></span>
+      </div>
+      <div data-sec-body="1" style="overflow:hidden; height:0; transition:height 1s cubic-bezier(.16,.84,.24,1);">
+       <div style="padding:6px 0 90px;">
+        <p style="margin:0 0 34px; max-width:620px; font-size:15px; line-height:1.7; color:#4b6579; text-wrap:pretty;">{{ S.blurb }}</p>
+        <div data-grid="1" style="display:grid; grid-auto-flow:dense; align-items:start; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px;">
+      <sc-for list="{{ S.items }}" as="w" hint-placeholder-count="4">
+        <div data-card="1" onClick="{{ w.open }}" style="grid-column:span {{ w.span }}; margin-top:{{ w.offset }}; display:flex; flex-direction:column; gap:14px; cursor:pointer;">
+          <span data-card-media="1" style="position:relative; display:block; overflow:hidden; background:#dbe6ee; aspect-ratio:{{ w.ratio }};">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="{{ w.src }}" alt="{{ w.title }}" data-card-img="1" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.14); transition:transform .35s ease-out, filter .6s ease; will-change:transform;">
+            <span style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,48,79,0) 34%, rgba(0,32,53,0.86) 100%); pointer-events:none;"></span>
+            <span data-card-veil="1" style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,48,79,0.12) 0%, rgba(0,32,53,0.92) 78%); opacity:0; transition:opacity .6s ease; pointer-events:none;"></span>
+            <sc-if value="{{ w.isVideo }}" hint-placeholder-val="{{ true }}">
+              <span data-card-play="1" style="position:absolute; left:50%; top:50%; width:78px; height:78px; margin:-39px 0 0 -39px; display:flex; align-items:center; justify-content:center; border-radius:999px; background:rgba(208,32,83,0.92); color:#fff; transform:scale(0.9); opacity:0.94; transition:transform .6s cubic-bezier(.16,.84,.24,1);">
+                <span style="position:absolute; inset:0; border-radius:999px; border:1px solid rgba(208,32,83,0.6); animation:ping 2.4s ease-out infinite;"></span>
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5 L19 12 L8 18.5 Z"></path></svg>
+              </span>
+              <span style="position:absolute; right:14px; top:14px; border-radius:999px; padding:9px 14px; background:rgba(0,48,79,0.72); backdrop-filter:blur(6px); font-size:11px; font-weight:600; letter-spacing:0.14em; color:#fff;">{{ w.meta }}</span>
+            </sc-if>
+            <span data-card-copy="1" style="position:absolute; left:0; right:0; bottom:0; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:14px; padding:22px; transition:transform .7s cubic-bezier(.16,.84,.24,1); pointer-events:none;">
+              <span style="display:flex; flex-direction:column; gap:7px; min-width:0;">
+                <span style="font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#8DD8F8;">{{ w.client }}</span>
+                <span data-card-title="1" style="display:block; font-size:18px; line-height:1.2; font-weight:700; letter-spacing:-0.025em; color:#fff; text-wrap:pretty;">{{ w.title }}</span>
+                <span data-card-desc="1" style="display:block; overflow:hidden; max-height:0; opacity:0; font-size:13px; line-height:1.55; color:rgba(245,247,248,0.78); text-wrap:pretty; transition:max-height .7s cubic-bezier(.16,.84,.24,1), opacity .5s ease;">{{ w.desc }}</span>
+              </span>
+              <span data-card-arrow="1" style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:999px; background:rgba(245,247,248,0.14); color:#fff; flex:0 0 auto; transition:transform .6s cubic-bezier(.16,.84,.24,1), background .5s ease;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M7.5 16.5 L16 8"></path><path d="M8.4 8 L16 8 L16 15.6"></path></svg></span>
+            </span>
+          </span>
+        </div>
+      </sc-for>
+        </div>
+       </div>
+      </div>
+     </div>
+    </sc-for>
+    <span style="display:block; height:1px; background:rgba(0,65,106,0.22);"></span>
+  </div>
+
+  <div data-lightbox="1" style="position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:44px; background:rgba(0,32,53,0.94); backdrop-filter:blur(10px); opacity:0; visibility:hidden; transition:opacity .5s ease, visibility .5s;">
+    <button onClick="{{ close }}" style="position:absolute; right:34px; top:30px; display:flex; align-items:center; gap:12px; border:1px solid rgba(255,255,255,0.4); background:transparent; cursor:pointer; font-family:inherit; border-radius:999px; padding:14px 24px; font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#fff; transition:background .4s ease;" style-hover="background:rgba(255,255,255,0.14);">Close (Esc)</button>
+    <button onClick="{{ prev }}" style="position:absolute; left:26px; top:50%; width:58px; height:58px; margin-top:-29px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.35); background:transparent; cursor:pointer; border-radius:999px; color:#fff; transition:background .4s ease;" style-hover="background:rgba(255,255,255,0.14);"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 5 L7 12 L14 19"></path></svg></button>
+    <button onClick="{{ next }}" style="position:absolute; right:26px; top:50%; width:58px; height:58px; margin-top:-29px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.35); background:transparent; cursor:pointer; border-radius:999px; color:#fff; transition:background .4s ease;" style-hover="background:rgba(255,255,255,0.14);"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 5 L17 12 L10 19"></path></svg></button>
+
+    <div style="display:flex; flex-direction:column; gap:22px; width:min(1180px,100%); max-height:100%;">
+      <span data-lb-stage="1" style="position:relative; display:block; overflow:hidden; background:#001f34; aspect-ratio:16 / 9; max-height:70vh;">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lb-img="1" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain;">
+        <span data-lb-play="1" style="position:absolute; left:50%; top:50%; width:92px; height:92px; margin:-46px 0 0 -46px; display:none; align-items:center; justify-content:center; border-radius:999px; background:rgba(208,32,83,0.94); color:#fff;">
+          <span style="position:absolute; inset:0; border-radius:999px; border:1px solid rgba(208,32,83,0.6); animation:ping 2.4s ease-out infinite;"></span>
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5 L19 12 L8 18.5 Z"></path></svg>
+        </span>
+      </span>
+      <div style="display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:32px;">
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <span data-lb-kind="1" style="font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#8DD8F8;"></span>
+          <h3 data-lb-title="1" style="margin:0; font-size:clamp(20px,2.46vw,32px); line-height:1.1; letter-spacing:-0.035em; font-weight:800; color:#fff; text-transform:uppercase;"></h3>
+          <span data-lb-client="1" style="font-size:14px; color:rgba(245,247,248,0.6);"></span>
+          <span data-lb-desc="1" style="max-width:640px; font-size:14px; line-height:1.6; color:rgba(245,247,248,0.72); text-wrap:pretty;"></span>
+        </div>
+        <span data-lb-count="1" style="font-size:12px; font-weight:600; letter-spacing:0.16em; color:rgba(245,247,248,0.55);"></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#F5F7F8; padding:86px 0; overflow:hidden; display:flex;">
+    <div data-pausable="1" style="display:flex; width:max-content; flex:0 0 auto; gap:110px; white-space:nowrap; animation:marquee 52s linear infinite;">
+      <sc-for list="{{ logos }}" as="l" hint-placeholder-count="12">
+        <span style="font-size:26px; font-weight:700; letter-spacing:-0.03em; color:rgba(0,65,106,0.45); transition:color .4s ease;" style-hover="color:#00416A;">{{ l }}</span>
+      </sc-for>
+    </div>
+  </div>
+
+  <footer style="position:relative; width:100%; background:#00304f; overflow:hidden;">
+    <span style="position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:center; overflow:hidden; pointer-events:none;">
+      <span data-baseline="1" style="display:block; width:min(92vw,1500px); transform:translateY(48%); transition:transform 1.6s cubic-bezier(.16,.84,.24,1);">
+        <img src="brand/bricel-wordmark-white.png" alt="" style="display:block; width:100%; height:auto; opacity:0.07;">
+      </span>
+    </span>
+
+    <div style="position:relative; display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:56px 64px; padding:96px 64px 72px;">
+      <div style="display:flex; flex-direction:column; gap:30px; align-items:flex-start;">
+        <img data-reveal="1" src="brand/bricel-wordmark-white.png" alt="Bricel" style="display:block; height:40px; width:auto;">
+        <h2 data-mask="1" style="margin:0; max-width:22ch; font-size:clamp(22px,2.38vw,34px); line-height:1.1; letter-spacing:-0.035em; font-weight:700; color:#fff; text-wrap:pretty;">Let’s make something worth watching.</h2>
+        <a href="contact" data-liquid="1" data-reveal="3" style="position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:14px; border:1px solid rgba(255,255,255,0.45); border-radius:999px; padding:22px 40px; font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#fff; transition:color .45s ease, border-color .45s ease;" style-hover="color:#00304f; border-color:#fff;">
+          <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#fff; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+          <span style="position:relative;">Start a project</span>
+          <span style="position:relative; width:9px; height:9px; border-radius:999px; background:#D02053; display:block;"></span>
+        </a>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:36px 32px; padding-top:6px;">
+        <sc-for list="{{ footerCols }}" as="c" hint-placeholder-count="3">
+          <div data-reveal="2" style="display:flex; flex-direction:column; gap:18px;">
+            <span style="font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(245,247,248,0.7);">{{ c.title }}</span>
+            <div style="display:flex; flex-direction:column; gap:12px; align-items:flex-start;">
+              <sc-for list="{{ c.links }}" as="l" hint-placeholder-count="4">
+                <a href="{{ l.href }}" data-footlink="1" style="position:relative; font-size:14px; font-weight:500; color:rgba(245,247,248,0.78); transition:color .4s ease;" style-hover="color:#fff;">
+                  <span>{{ l.label }}</span>
+                  <span data-footlink-rule="1" style="position:absolute; left:0; right:0; bottom:-4px; height:1px; background:#D02053; transform:scaleX(0); transform-origin:left; transition:transform .5s cubic-bezier(.16,.84,.24,1);"></span>
+                </a>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px; padding:34px 64px 46px; border-top:1px solid rgba(255,255,255,0.14);">
+      <sc-for list="{{ footerFacts }}" as="d" hint-placeholder-count="4">
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <span style="font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(245,247,248,0.7);">{{ d.label }}</span>
+          <a href="{{ d.href }}" style="font-size:clamp(14px,1.02vw,17px); font-weight:600; letter-spacing:-0.015em; line-height:1.45; color:#fff; text-wrap:pretty;" style-hover="color:#8DD8F8;">{{ d.value }}</a>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="position:relative; display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; padding:26px 64px 5px; border-top:1px solid rgba(255,255,255,0.14);">
+      <div style="display:flex; align-items:center; gap:26px; flex-wrap:wrap;">
+        <span style="font-size:13px; color:rgba(245,247,248,0.62);">© 2026 Bricel Limited</span>
+        <span style="font-size:13px; color:rgba(245,247,248,0.62);">All rights reserved</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
+          <a href="{{ s.href }}" data-liquid="1" style="position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.35); border-radius:999px; padding:12px 22px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#fff; transition:color .45s ease, border-color .45s ease;" style-hover="color:#00304f; border-color:#fff;">
+            <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#fff; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+            <span style="position:relative;">{{ s.label }}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+
+  </footer>
+
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const KINDS = {
+  film: { label: "Film & Video", dot: "#D02053" },
+  photo: { label: "Photography", dot: "#8DD8F8" },
+  pub: { label: "Publications", dot: "#00416A" },
+  design: { label: "Graphic Design", dot: "#4b6579" }
+};
+
+const WORKS = [
+  { id: 1, cat: "film", desc: "A feature documentary following community health teams across three districts, from first light to last patient.", title: "Every Mile Counts", client: "Ministry of Health · Documentary", meta: "14:22", span: 4, ratio: "16 / 9", src: "https://picsum.photos/seed/bricel-w1/1800/1012" },
+  { id: 2, cat: "photo", desc: "Portrait series with smallholder farmers at the close of the season — shot on location in Mbale.", title: "Faces of the Harvest", client: "AgriGrow Uganda", span: 2, ratio: "4 / 5", src: "https://picsum.photos/seed/bricel-w2/1000/1250" },
+  { id: 3, cat: "photo", desc: "Site reconnaissance and progress photography documenting a six-month build in Ntinda.", title: "Ntinda Site Survey", client: "Bricel Field Archive", span: 2, ratio: "4 / 5", src: "https://picsum.photos/seed/bricel-w3/1000/1250" },
+  { id: 4, cat: "film", desc: "Short impact reel showing how one borehole changed the school day for 400 children.", title: "Clean Water, Closer", client: "WaterAid · Impact reel", meta: "3:08", span: 4, ratio: "16 / 9", src: "https://picsum.photos/seed/bricel-w4/1800/1012" },
+  { id: 5, cat: "pub", desc: "Full 92-page annual report — editorial design, data visualisation, photography and print supervision.", title: "Annual Report 2025", client: "Uganda Youth Fund", span: 2, ratio: "3 / 4", src: "https://picsum.photos/seed/bricel-w5/1000/1330" },
+  { id: 6, cat: "design", desc: "Complete identity system: logo, packaging, colour and type rules, rolled out across retail.", title: "Kilimo Identity System", client: "Kilimo Foods", span: 2, ratio: "1 / 1", src: "https://picsum.photos/seed/bricel-w6/1200/1200" },
+  { id: 7, cat: "film", desc: "A one-minute brand film about the city waking up, cut to an original score.", title: "Kampala at Six", client: "Stanbic · Brand film", meta: "1:45", span: 2, ratio: "1 / 1", src: "https://picsum.photos/seed/bricel-w7/1200/1200" },
+  { id: 8, cat: "photo", desc: "Full-day ceremony coverage — 1,200 frames delivered and colour graded within 48 hours.", title: "Graduation Day", client: "Makerere Alumni Assoc.", span: 4, ratio: "16 / 9", src: "https://picsum.photos/seed/bricel-w8/1800/1012" },
+  { id: 9, cat: "pub", desc: "A policy brief translated into clear spreads, charts and iconography for non-technical readers.", title: "Health Systems Brief", client: "UNICEF Uganda", span: 2, ratio: "3 / 4", src: "https://picsum.photos/seed/bricel-w9/1000/1330" },
+  { id: 10, cat: "film", desc: "Five-part field series recording pastoralist voices on climate, water and livelihood.", title: "Voices from Karamoja", client: "Oxfam · Field series", meta: "22:10", span: 3, ratio: "3 / 2", src: "https://picsum.photos/seed/bricel-w10/1500/1000" },
+  { id: 11, cat: "photo", desc: "Studio and environmental portraiture for leadership pages, profiles and press use.", title: "Portrait Sessions", client: "Bricel Studio", span: 3, ratio: "3 / 2", src: "https://picsum.photos/seed/bricel-w11/1500/1000" },
+  { id: 12, cat: "design", desc: "Campaign toolkit spanning outdoor, print, social templates and in-store activation.", title: "Launch Campaign Kit", client: "Ruby Telecom", span: 2, ratio: "4 / 5", src: "https://picsum.photos/seed/bricel-w12/1000/1250" },
+  { id: 13, cat: "design", desc: "A run of twelve infographics turning national water data into shareable visuals.", title: "Infographic Series", client: "Ministry of Water", span: 2, ratio: "4 / 5", src: "https://picsum.photos/seed/bricel-w13/1000/1250" },
+  { id: 14, cat: "pub", desc: "Corporate profile design and photography for a logistics firm entering new markets.", title: "Corporate Profile", client: "Nile Logistics", span: 2, ratio: "4 / 5", src: "https://picsum.photos/seed/bricel-w14/1000/1250" },
+  { id: 15, cat: "film", desc: "Interview-led series with founders on building businesses in Uganda.", title: "Founders' Table", client: "Enterprise Uganda · Series", meta: "8:36", span: 4, ratio: "16 / 9", src: "https://picsum.photos/seed/bricel-w15/1800/1012" },
+  { id: 16, cat: "photo", desc: "Documentary night photography across the festival's food and craft stalls.", title: "Night Market", client: "Kampala City Festival", span: 2, ratio: "4 / 5", src: "https://picsum.photos/seed/bricel-w16/1000/1250" }
+];
+
+const DRIFT = () => ({ span: 2, ratio: "4 / 3", offset: "0px" });
+
+class Component extends DCLogic {
+  state = { open: -1 };
+
+  _order() {
+    return Object.keys(KINDS).flatMap(k => WORKS.filter(w => w.cat === k));
+  }
+
+  renderVals() {
+    const order = this._order();
+    const shape = DRIFT;
+    const blurbs = {
+      film: "Documentaries, brand films, event reels and drone work — scripted, shot and finished in house.",
+      photo: "Assignment and studio photography: portraiture, events, field documentation and product.",
+      pub: "Annual reports, briefs and corporate profiles — editorial design through to print supervision.",
+      design: "Identity systems, campaign toolkits and infographics that keep a brand consistent everywhere."
+    };
+    const sections = Object.keys(KINDS).map((k, si) => {
+      const items = WORKS.filter(w => w.cat === k);
+      return {
+        id: k,
+        num: String(si + 1).padStart(2, "0"),
+        label: KINDS[k].label,
+        dot: KINDS[k].dot,
+        blurb: blurbs[k],
+        count: items.length,
+        items: items.map((w, i) => ({
+          ...shape(i, w),
+          src: w.src,
+          title: w.title,
+          client: w.client,
+          desc: w.desc,
+          meta: w.meta,
+          isVideo: w.cat === "film",
+          open: () => this.setState({ open: order.indexOf(w) })
+        }))
+      };
+    });
+    return {
+      sections,
+      stats: [{ n: "180+", k: "Films delivered" }, { n: "40k", k: "Frames archived" }, { n: "12", k: "Years shooting" }],
+      filters: Object.keys(KINDS).map(k => ({
+        id: k,
+        label: KINDS[k].label,
+        count: WORKS.filter(w => w.cat === k).length
+      })),
+      close: () => this.setState({ open: -1 }),
+      prev: () => this.setState(s => ({ open: (s.open - 1 + order.length) % order.length })),
+      next: () => this.setState(s => ({ open: (s.open + 1) % order.length })),
+      footerCols: [
+        { title: "Pages", links: [
+          { label: "Home", href: "index" },
+          { label: "About us", href: "about-us" },
+          { label: "Our work", href: "work" },
+          { label: "Our team", href: "team" },
+          { label: "Contact", href: "contact" }
+        ] },
+        { title: "Services", links: [
+          { label: "Strategic communication", href: "services" },
+          { label: "Photography & filming", href: "services" },
+          { label: "Branding & graphic design", href: "services" },
+          { label: "Digital marketing", href: "services" },
+          { label: "Web & printing", href: "services" }
+        ] },
+        { title: "Elsewhere", links: [
+          { label: "Instagram", href: "https://www.instagram.com/bricellimited" },
+          { label: "Facebook", href: "https://www.facebook.com/bricellimited" },
+          { label: "Twitter", href: "https://twitter.com/bricellimited" },
+          { label: "YouTube", href: "https://www.youtube.com/@bricellimited" },
+          { label: "LinkedIn", href: "https://www.linkedin.com/company/bricellimited" }
+        ] }
+      ],
+      footerFacts: [
+        { label: "Email", value: "info@bricellimited.com", href: "mailto:info@bricellimited.com" },
+        { label: "Phone", value: "+256 753 330 288", href: "tel:+256753330288" },
+        { label: "Studio", value: "Plot 668 Kayondo Road, Ntinda — Kampala", href: "https://www.openstreetmap.org/?mlat=0.3496&mlon=32.6170#map=14/0.3496/32.6170" },
+        { label: "Hours", value: "Mon – Fri, 8am – 5pm EAT", href: "contact" }
+      ]
+,
+      socials: [
+        { label: "Twitter", href: "https://twitter.com/bricellimited" },
+        { label: "Instagram", href: "https://www.instagram.com/bricellimited" },
+        { label: "YouTube", href: "https://www.youtube.com/@bricellimited" }
+      ],
+      logos: [...Array(2)].flatMap(() => [
+        "Documentary", "Event Coverage", "Portraiture", "Annual Reports", "Brand Identity", "Drone Films"
+      ])
+    };
+  }
+
+  _initSections() {
+    const secs = Array.from(document.querySelectorAll("[data-sec]"));
+    const inner = s => s.querySelector("[data-sec-body]").firstElementChild;
+    const paint = (s, on) => {
+      const title = s.querySelector("[data-sec-title]");
+      const arrow = s.querySelector("[data-sec-arrow]");
+      const shifts = Array.from(s.querySelectorAll("[data-sec-shift]"));
+      if (title) title.style.color = on ? "#D02053" : "#00416A";
+      if (arrow) arrow.style.transform = on ? "rotate(90deg)" : "rotate(0deg)";
+      shifts.forEach(el => { el.style.transform = on ? "translateX(16px)" : "translateX(0)"; });
+    };
+    const close = s => {
+      s.dataset.open = "";
+      s.querySelector("[data-sec-body]").style.height = "0px";
+      paint(s, false);
+    };
+    const size = s => {
+      if (!s.dataset.open) return;
+      s.querySelector("[data-sec-body]").style.height = inner(s).offsetHeight + "px";
+    };
+    const open = s => {
+      secs.forEach(o => { if (o !== s) close(o); });
+      s.dataset.open = "1";
+      paint(s, true);
+      size(s);
+      setTimeout(() => size(s), 420);
+      setTimeout(() => size(s), 1200);
+    };
+    this._openSection = id => {
+      const s = secs.find(x => x.id === id);
+      if (s && !s.dataset.open) open(s);
+    };
+    this._sizeOpen = () => secs.forEach(size);
+    secs.forEach(s => {
+      const head = s.querySelector("[data-sec-head]");
+      head.addEventListener("click", () => { s.dataset.open ? close(s) : open(s); });
+      head.addEventListener("mouseenter", () => { if (!s.dataset.open) paint(s, true); });
+      head.addEventListener("mouseleave", () => { if (!s.dataset.open) paint(s, false); });
+    });
+    if (secs.length) open(secs[0]);
+    window.addEventListener("resize", this._sizeOpen);
+    document.querySelectorAll("a[href^='#']").forEach(a => {
+      a.addEventListener("click", () => {
+        const id = a.getAttribute("href").slice(1);
+        this._openSection(id);
+        setTimeout(() => this._sizeOpen(), 60);
+      });
+    });
+    document.querySelectorAll("img[data-src]").forEach(img => img.addEventListener("load", () => this._sizeOpen()));
+  }
+
+
+  _initContactPanel() {
+    const panel = document.querySelector("[data-contact-panel]");
+    const trigger = document.querySelector("[data-contact-trigger]");
+    if (!panel || !trigger) return;
+    let t;
+    const show = () => {
+      clearTimeout(t);
+      panel.style.opacity = "1";
+      panel.style.visibility = "visible";
+      panel.style.transform = "translateY(0)";
+    };
+    const hide = () => {
+      t = setTimeout(() => {
+        panel.style.opacity = "0";
+        panel.style.visibility = "hidden";
+        panel.style.transform = "translateY(-14px)";
+      }, 260);
+    };
+    trigger.addEventListener("mouseenter", show);
+    trigger.addEventListener("mouseleave", hide);
+    panel.addEventListener("mouseenter", show);
+    panel.addEventListener("mouseleave", hide);
+  }
+
+  componentDidMount() {
+    this._initContactPanel();
+    this._initReveals();
+    this._initSections();
+    this._initMasks();
+    this._initGlobalHovers();
+    this._enterCards(true);
+    this._paintLightbox();
+
+    this._onKey = e => {
+      if (this.state.open < 0) return;
+      if (e.key === "Escape") this.setState({ open: -1 });
+      const n = this._order().length;
+      if (e.key === "ArrowRight") this.setState(s => ({ open: (s.open + 1) % n }));
+      if (e.key === "ArrowLeft") this.setState(s => ({ open: (s.open - 1 + n) % n }));
+    };
+    window.addEventListener("keydown", this._onKey);
+
+    const cursor = document.querySelector("[data-cursor]");
+    const wrap = document.querySelector("[data-gridwrap]");
+    if (cursor && wrap) {
+      this._onMove = e => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+        const over = e.target.closest && e.target.closest("[data-card]") && this.state.open < 0;
+        cursor.style.opacity = over ? "1" : "0";
+        cursor.style.transform = over ? "scale(1)" : "scale(0.4)";
+      };
+      window.addEventListener("mousemove", this._onMove, { passive: true });
+    }
+
+    this._px = Array.from(document.querySelectorAll("[data-parallax],[data-drift]"));
+    const COLK = [0, 0, 0];
+    this._onScroll = () => {
+      const vh = window.innerHeight;
+      this._px.forEach(el => {
+        const r = el.getBoundingClientRect();
+        const mid = r.top + r.height / 2 - vh / 2;
+        const k = parseFloat(el.getAttribute("data-parallax") || el.getAttribute("data-drift"));
+        el.style.transform = "translate3d(0," + (-mid * k).toFixed(1) + "px,0)";
+      });
+      document.querySelectorAll("[data-card]").forEach((card, i) => {
+        const media = card.querySelector("[data-card-media]");
+        if (!media) return;
+        const r = card.getBoundingClientRect();
+        if (r.bottom < -400 || r.top > vh + 400) return;
+        const mid = r.top + r.height / 2 - vh / 2;
+        const shift = (-mid * COLK[i % 3]).toFixed(1);
+        media.style.transform = "translate3d(0," + shift + "px,0)";
+        const img = media.querySelector("[data-card-img]");
+        if (img) {
+          img._inner = (mid * 0.035).toFixed(1);
+          img.style.transform = "scale(" + (img.dataset.hovering ? 1.2 : 1.14) + ") translate3d(0," + img._inner + "px,0)";
+        }
+      });
+    };
+    const raw = this._onScroll;
+    let ticking = false;
+    this._onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { raw(); ticking = false; });
+    };
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+    window.addEventListener("resize", this._onScroll);
+    raw();
+    this._loadImgs();
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    this._paintLightbox();
+    this._loadImgs();
+  }
+
+  _loadImgs() {
+    const go = () => document.querySelectorAll("img[data-src]").forEach(img => {
+      const src = img.getAttribute("data-src");
+      if (src && src.indexOf("{{") === -1 && img.src !== src) img.src = src;
+    });
+    go();
+    setTimeout(go, 250);
+  }
+
+  _paintLightbox() {
+    const lb = document.querySelector("[data-lightbox]");
+    if (!lb) return;
+    const list = this._order();
+    const i = this.state.open;
+    const on = i >= 0 && i < list.length;
+    lb.style.opacity = on ? "1" : "0";
+    lb.style.visibility = on ? "visible" : "hidden";
+    document.body.style.overflow = on ? "hidden" : "";
+    if (!on) return;
+    const w = list[i];
+    const img = lb.querySelector("[data-lb-img]");
+    if (img) { img.setAttribute("data-src", w.src); img.src = w.src; img.alt = w.title; }
+    const set = (sel, txt) => { const el = lb.querySelector(sel); if (el) el.textContent = txt; };
+    set("[data-lb-kind]", KINDS[w.cat].label + (w.meta ? " · " + w.meta : ""));
+    set("[data-lb-title]", w.title);
+    set("[data-lb-client]", w.client);
+    set("[data-lb-desc]", w.desc || "");
+    set("[data-lb-count]", String(i + 1).padStart(2, "0") + " / " + String(list.length).padStart(2, "0"));
+    const play = lb.querySelector("[data-lb-play]");
+    if (play) play.style.display = w.cat === "film" ? "flex" : "none";
+  }
+
+  _enterCards(first) {
+    const cards = Array.from(document.querySelectorAll("[data-card]"));
+    cards.forEach((c, i) => {
+      c.style.opacity = "0";
+      c.style.transform = "translateY(28px)";
+      c.style.transition = "opacity .7s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1)";
+      c.style.transitionDelay = Math.min(i, 10) * (first ? 70 : 40) + "ms";
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      cards.forEach(c => { c.style.opacity = "1"; c.style.transform = "translateY(0)"; });
+    }));
+    setTimeout(() => cards.forEach(c => { c.style.opacity = "1"; c.style.transform = "translateY(0)"; }), 1800);
+  }
+
+  _bindCards() {}
+
+  _initGlobalHovers() {
+    const hov = (e, on) => {
+      const card = e.target.closest && e.target.closest("[data-card]");
+      if (!card) return;
+      const img = card.querySelector("[data-card-img]");
+      const veil = card.querySelector("[data-card-veil]");
+      const desc = card.querySelector("[data-card-desc]");
+      const arrow = card.querySelector("[data-card-arrow]");
+      const play = card.querySelector("[data-card-play]");
+      if (img) {
+        if (on) img.dataset.hovering = "1"; else delete img.dataset.hovering;
+        img.style.transform = "scale(" + (on ? 1.2 : 1.14) + ") translate3d(0," + (img._inner || 0) + "px,0)";
+      }
+      if (veil) veil.style.opacity = on ? "1" : "0";
+      if (desc) {
+        desc.style.maxHeight = on ? Math.min(desc.scrollHeight + 10, 160) + "px" : "0px";
+        desc.style.opacity = on ? "1" : "0";
+        desc.style.marginTop = on ? "3px" : "0px";
+      }
+      if (arrow) {
+        arrow.style.transform = on ? "translate(4px,-4px)" : "translate(0,0)";
+        arrow.style.background = on ? "#D02053" : "rgba(245,247,248,0.14)";
+      }
+      if (play) play.style.transform = on ? "scale(1.12)" : "scale(0.9)";
+    };
+    document.addEventListener("mouseover", e => hov(e, true));
+    document.addEventListener("mouseout", e => hov(e, false));
+
+    const liquid = (e, on) => {
+      const btn = e.target.closest && e.target.closest("[data-liquid]");
+      if (!btn) return;
+      const fill = btn.querySelector("[data-liquid-fill]");
+      if (fill) fill.style.transform = on ? "translateY(0)" : "translateY(102%)";
+    };
+    document.addEventListener("mouseover", e => liquid(e, true));
+    document.addEventListener("mouseout", e => liquid(e, false));
+
+    document.querySelectorAll("[data-touch]").forEach(el => {
+      const track = el.querySelector("[data-touch-track]");
+      const at = el.querySelector("[data-touch-at]");
+      el.addEventListener("mouseenter", () => {
+        if (track) track.style.transform = "translateY(-50%)";
+        if (at) at.style.transform = "scale(1.12)";
+      });
+      el.addEventListener("mouseleave", () => {
+        if (track) track.style.transform = "translateY(0px)";
+        if (at) at.style.transform = "scale(1)";
+      });
+    });
+
+    document.querySelectorAll("[data-pausable]").forEach(strip => {
+      strip.addEventListener("mouseenter", () => { strip.style.animationPlayState = "paused"; });
+      strip.addEventListener("mouseleave", () => { strip.style.animationPlayState = "running"; });
+    });
+
+    const footlink = (e, on) => {
+      const a = e.target.closest && e.target.closest("[data-footlink]");
+      if (!a) return;
+      const rule = a.querySelector("[data-footlink-rule]");
+      if (rule) rule.style.transform = on ? "scaleX(1)" : "scaleX(0)";
+    };
+    document.addEventListener("mouseover", e => footlink(e, true));
+    document.addEventListener("mouseout", e => footlink(e, false));
+
+    const base = document.querySelector("[data-baseline]");
+    if (base) {
+      const bio = new IntersectionObserver(es => es.forEach(e => {
+        base.style.transform = e.isIntersecting ? "translateY(22%)" : "translateY(48%)";
+      }), { threshold: 0.2 });
+      bio.observe(base.parentElement);
+    }
+  }
+
+  _initReveals() {
+    const reveals = Array.from(document.querySelectorAll("[data-reveal]"));
+    reveals.forEach(el => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(26px)";
+      el.style.transition = "opacity .8s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)";
+      el.style.transitionDelay = (parseInt(el.getAttribute("data-reveal"), 10) - 1) * 90 + "ms";
+    });
+    const show = el => { el.style.opacity = "1"; el.style.transform = "translateY(0)"; };
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+    }), { threshold: 0 });
+    reveals.forEach(el => io.observe(el));
+    this._sweep = () => {
+      const limit = window.innerHeight * 0.94;
+      reveals.forEach(el => { if (el.getBoundingClientRect().top < limit) show(el); });
+    };
+    window.addEventListener("scroll", this._sweep, { passive: true });
+    this._sweep();
+    setTimeout(() => reveals.forEach(show), 6000);
+  }
+
+  _initMasks() {
+    const masks = Array.from(document.querySelectorAll("[data-mask]"));
+    masks.forEach(el => {
+      const disp = getComputedStyle(el).display;
+      if (disp.indexOf("flex") > -1 || disp.indexOf("grid") > -1) {
+        el.style.overflow = "hidden";
+        el.style.transform = "translateY(110%)";
+        el.style.transition = "transform 1.15s cubic-bezier(.16,.84,.24,1)";
+        el.style.transitionDelay = (parseInt(el.getAttribute("data-mask"), 10) - 1) * 110 + "ms";
+        el._maskInner = el;
+        return;
+      }
+      const outer = document.createElement("span");
+      outer.style.display = "block";
+      outer.style.overflow = "hidden";
+      outer.style.paddingBottom = "0.22em";
+      const inner = document.createElement("span");
+      inner.style.display = "block";
+      inner.style.transform = "translateY(110%)";
+      inner.style.transition = "transform 1.15s cubic-bezier(.16,.84,.24,1)";
+      inner.style.transitionDelay = (parseInt(el.getAttribute("data-mask"), 10) - 1) * 110 + "ms";
+      while (el.firstChild) inner.appendChild(el.firstChild);
+      outer.appendChild(inner);
+      el.appendChild(outer);
+      el._maskInner = inner;
+    });
+    const showMask = el => { if (el._maskInner) el._maskInner.style.transform = "translateY(0)"; };
+    const mio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { showMask(e.target); mio.unobserve(e.target); }
+    }), { threshold: 0 });
+    masks.forEach(el => mio.observe(el));
+    this._maskSweep = () => {
+      const limit = window.innerHeight * 0.96;
+      masks.forEach(el => { if (el.getBoundingClientRect().top < limit) showMask(el); });
+    };
+    window.addEventListener("scroll", this._maskSweep, { passive: true });
+    this._maskSweep();
+    setTimeout(() => masks.forEach(showMask), 6000);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("scroll", this._onScroll);
+    window.removeEventListener("scroll", this._sweep);
+    window.removeEventListener("scroll", this._maskSweep);
+    window.removeEventListener("keydown", this._onKey);
+    window.removeEventListener("mousemove", this._onMove);
+    document.body.style.overflow = "";
+  }
+}
+
+</script>
+</body>
+</html>

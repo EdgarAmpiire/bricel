@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; padding:0; background:#F0F2F3; }
+  * { box-sizing:border-box; }
+  a { color:#00416A; text-decoration:none; }
+  a:hover { color:#D02053; }
+  input, textarea { font-family:'Plus Jakarta Sans', Helvetica, sans-serif; }
+  input::placeholder, textarea::placeholder { color:#8496a3; }
+  input:focus, textarea:focus { outline:none; border-color:#00416A; }
+  @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+</style>
+</helmet>
+
+<div style="width:100%; font-family:'Plus Jakarta Sans', Helvetica, sans-serif; background:#F0F2F3;">
+
+  <header style="position:relative; z-index:50; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; row-gap:18px; column-gap:24px; padding:26px 44px; background:#F0F2F3;">
+    <a href="index" style="display:flex; align-items:center; gap:9px;"><img src="brand/bricel-wordmark.png" alt="Bricel" style="display:block; height:36px; width:auto;"></a>
+    <nav style="grid-column:2; justify-self:center; display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:4px; padding:7px; border:1px solid rgba(0,65,106,0.22); border-radius:999px;">
+      <a href="index" style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#54718a; padding:13px 20px; border-radius:999px;" style-hover="background:rgba(0,65,106,0.08);">Home</a>
+      <a href="about-us" style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#54718a; padding:13px 20px; border-radius:999px;" style-hover="background:rgba(0,65,106,0.08);">About</a>
+      <a href="services" style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#54718a; padding:13px 20px; border-radius:999px;" style-hover="background:rgba(0,65,106,0.08);">Services</a>
+      <a href="work" style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#54718a; padding:13px 20px; border-radius:999px;" style-hover="background:rgba(0,65,106,0.08);">Work</a>
+      <a href="team" style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#fff; background:#00416A; padding:13px 24px; border-radius:999px;">Team</a>
+      <a href="contact" data-contact-trigger="1" style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#54718a; padding:13px 20px; border-radius:999px;" style-hover="background:rgba(0,65,106,0.08);">Contact</a>
+    </nav>
+    <a href="contact" data-liquid="1" style="grid-column:3; justify-self:end; position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:12px; border:1px solid rgba(0,65,106,0.35); border-radius:999px; padding:16px 28px; font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#00416A; transition:color .45s ease, border-color .45s ease;" style-hover="color:#fff; border-color:#00416A;">
+      <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#00416A; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+      <span style="position:relative;">Send us a brief</span>
+      <span style="position:relative; width:8px; height:8px; border-radius:999px; background:#D02053; display:block;"></span>
+    </a>
+
+    <div data-contact-panel="1" style="position:absolute; left:44px; right:44px; top:100%; z-index:60; display:grid; grid-template-columns:minmax(240px,0.85fr) minmax(0,1.1fr) minmax(0,1.1fr); gap:40px; padding:46px 48px; background:#E6EAEC; border:1px solid rgba(0,65,106,0.16); border-radius:26px; box-shadow:0 40px 90px -50px rgba(0,48,79,0.55); opacity:0; visibility:hidden; transform:translateY(-14px); transition:opacity .5s ease, transform .6s cubic-bezier(.16,.84,.24,1), visibility .5s;">
+      <div style="display:flex; flex-direction:column; gap:22px;">
+        <span style="font-size:17px; font-weight:700; letter-spacing:-0.025em; color:#00416A;">Contacts</span>
+        <a href="tel:+256753330288" style="font-size:14px; color:#4b6579;" style-hover="color:#D02053;">+256 753 330 288</a>
+        <span style="font-size:14px; line-height:1.6; color:#4b6579;">Plot 668 Kayondo Road,<br>P.O. Box 19, Ntinda — Kampala</span>
+        <a href="mailto:info@bricellimited.com" style="font-size:14px; color:#4b6579;" style-hover="color:#D02053;">info@bricellimited.com</a>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:4px;">
+          <a href="https://www.instagram.com/bricellimited" style="border:1px solid rgba(0,65,106,0.3); border-radius:999px; padding:10px 18px; font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#00416A; transition:background .4s ease, color .4s ease;" style-hover="background:#00416A; color:#fff;">Instagram</a>
+          <a href="https://www.facebook.com/bricellimited" style="border:1px solid rgba(0,65,106,0.3); border-radius:999px; padding:10px 18px; font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#00416A; transition:background .4s ease, color .4s ease;" style-hover="background:#00416A; color:#fff;">Facebook</a>
+          <a href="https://twitter.com/bricellimited" style="border:1px solid rgba(0,65,106,0.3); border-radius:999px; padding:10px 18px; font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#00416A; transition:background .4s ease, color .4s ease;" style-hover="background:#00416A; color:#fff;">Twitter</a>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <span style="font-size:17px; font-weight:700; letter-spacing:-0.025em; color:#00416A;">Get in touch</span>
+        <span style="font-size:13px; line-height:1.6; color:#7d8f9c;">Tell us what you need and we will reply within one working day.</span>
+        <input type="text" placeholder="Your name" style="width:100%; border:0; border-bottom:1px solid rgba(0,65,106,0.3); background:transparent; padding:12px 0; font-size:14px; color:#00416A;">
+        <input type="email" placeholder="Your email" style="width:100%; border:0; border-bottom:1px solid rgba(0,65,106,0.3); background:transparent; padding:12px 0; font-size:14px; color:#00416A;">
+        <textarea rows="2" placeholder="Your message" style="width:100%; border:0; border-bottom:1px solid rgba(0,65,106,0.3); background:transparent; padding:12px 0; font-size:14px; color:#00416A; resize:none;"></textarea>
+        <a href="contact" data-liquid="1" style="align-self:flex-start; position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:12px; border:1px solid rgba(0,65,106,0.35); border-radius:999px; padding:16px 30px; font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#00416A; margin-top:6px; transition:color .45s ease, border-color .45s ease;" style-hover="color:#fff; border-color:#00416A;">
+          <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#00416A; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+          <span style="position:relative;">Send message</span>
+          <span style="position:relative; width:8px; height:8px; border-radius:999px; background:#D02053; display:block;"></span>
+        </a>
+      </div>
+      <div style="position:relative; overflow:hidden; border-radius:18px; min-height:280px; background:#dbe6ee;">
+        <iframe title="Bricel office location" src="https://www.openstreetmap.org/export/embed.html?bbox=32.5820%2C0.3210%2C32.6520%2C0.3780&amp;layer=mapnik&amp;marker=0.3496%2C32.6170" style="position:absolute; inset:0; width:100%; height:100%; border:0; filter:grayscale(1) contrast(1.06);"></iframe>
+        <a href="https://www.openstreetmap.org/?mlat=0.3496&amp;mlon=32.6170#map=14/0.3496/32.6170" style="position:absolute; left:14px; top:14px; display:inline-flex; align-items:center; gap:10px; border-radius:999px; padding:11px 18px; background:rgba(245,247,248,0.94); font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#00416A;">Open in maps</a>
+      </div>
+    </div>
+  </header>
+
+  <div style="display:flex; flex-direction:column; align-items:center; gap:18px; padding:112px 44px 108px; text-align:center;">
+    <h1 data-mask="1" data-drift="0.045" style="margin:0; font-size:clamp(44px,9.02vw,121px); line-height:0.92; letter-spacing:-0.05em; font-weight:800; color:#00416A; text-transform:uppercase;">Our Team</h1>
+    <div data-mask="2" style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#7d8f9c;">
+      <span>(</span><a href="index" style="color:#7d8f9c;" style-hover="color:#D02053;">Home</a><span>–</span><span style="color:#00416A;">Team</span><span>)</span>
+    </div>
+  </div>
+
+  <div style="padding:0 64px;"><span style="display:block; height:1px; background:rgba(0,65,106,0.2);"></span></div>
+
+  <div style="display:grid; grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr); gap:80px; padding:96px 64px 84px; align-items:start;">
+    <div style="display:flex; flex-direction:column; gap:24px;">
+      <span data-mask="1" style="font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#7d8f9c;">(The people)</span>
+      <h2 data-mask="2" style="margin:0; font-size:clamp(24px,2.79vw,41px); line-height:1.06; letter-spacing:-0.035em; font-weight:700; color:#00416A; text-wrap:pretty;">A small in-house team that shoots, designs, writes and ships</h2>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:22px; padding-top:8px;">
+      <p data-reveal="2" style="margin:0; font-size:17px; line-height:1.7; color:#4b6579; text-wrap:pretty;">No handing your project down a chain of freelancers. The same people who sit in the briefing are the ones behind the camera, on the edit and at the printer — which is why work leaves here on time and on message.</p>
+      <div data-reveal="3" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding-top:6px; border-top:1px solid rgba(0,65,106,0.18);">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+          <div style="display:flex; flex-direction:column; gap:6px; padding-top:22px;">
+            <span style="font-size:clamp(26px,2.79vw,36px); font-weight:800; letter-spacing:-0.04em; color:#00416A; line-height:1;">{{ s.n }}</span>
+            <span style="font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#7d8f9c;">{{ s.k }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div data-roster="1" style="position:relative; padding:20px 64px 110px;">
+    <span data-follow="1" style="position:fixed; left:0; top:0; z-index:30; display:block; width:240px; height:300px; margin:-150px 0 0 -120px; overflow:hidden; background:#dbe6ee; opacity:0; transform:scale(0.86); transition:opacity .45s ease, transform .6s cubic-bezier(.16,.84,.24,1); pointer-events:none;">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-follow-img="1" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+    </span>
+
+    <sc-for list="{{ team }}" as="t" hint-placeholder-count="6">
+      <div data-person="1" data-src="{{ t.src }}" style="border-top:1px solid rgba(0,65,106,0.22); display:grid; grid-template-columns:auto minmax(0,1fr) minmax(0,0.85fr) auto; align-items:center; column-gap:36px; padding:30px 0; cursor:pointer;">
+        <span data-person-shift="1" style="font-size:11px; font-weight:600; letter-spacing:0.16em; color:#a8b6c0; transition:transform .7s cubic-bezier(.16,.84,.24,1);">{{ t.num }}</span>
+        <span data-person-shift="1" data-person-name="1" style="font-size:clamp(20px,2.62vw,37px); line-height:1.04; letter-spacing:-0.04em; font-weight:800; text-transform:uppercase; color:#00416A; transition:color .5s ease, transform .7s cubic-bezier(.16,.84,.24,1);">{{ t.name }}</span>
+        <span data-person-role="1" style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#7d8f9c; transition:color .5s ease;">{{ t.role }}</span>
+        <span data-person-arrow="1" style="display:flex; align-items:center; justify-content:center; width:44px; height:44px; color:#D02053; opacity:0; transform:translateX(-10px); transition:opacity .5s ease, transform .6s cubic-bezier(.16,.84,.24,1);"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M7.5 16.5 L16 8"></path><path d="M8.4 8 L16 8 L16 15.6"></path></svg></span>
+      </div>
+    </sc-for>
+    <span style="display:block; height:1px; background:rgba(0,65,106,0.22);"></span>
+  </div>
+
+  <div style="background:#F5F7F8; padding:86px 0; overflow:hidden; display:flex;">
+    <div data-pausable="1" style="display:flex; width:max-content; flex:0 0 auto; gap:110px; white-space:nowrap; animation:marquee 52s linear infinite;">
+      <sc-for list="{{ skills }}" as="l" hint-placeholder-count="12">
+        <span style="font-size:26px; font-weight:700; letter-spacing:-0.03em; color:rgba(0,65,106,0.45); transition:color .4s ease;" style-hover="color:#00416A;">{{ l }}</span>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:72px; padding:110px 64px 40px; align-items:start;">
+    <div style="display:flex; flex-direction:column; gap:22px; position:sticky; top:40px;">
+      <span data-mask="1" style="font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#7d8f9c;">(Join us)</span>
+      <h2 data-mask="2" style="margin:0; font-size:clamp(26px,3.28vw,48px); line-height:1.02; letter-spacing:-0.04em; font-weight:800; color:#00416A; text-transform:uppercase;">Open Roles</h2>
+      <p data-reveal="3" style="margin:0; max-width:400px; font-size:16px; line-height:1.7; color:#4b6579; text-wrap:pretty;">We hire for attitude and train for craft. Send a reel, a portfolio, or three frames you are proud of.</p>
+      <a href="mailto:info@bricellimited.com" data-reveal="4" data-liquid="1" style="position:relative; overflow:hidden; align-self:flex-start; display:inline-flex; align-items:center; gap:14px; border:1px solid rgba(0,65,106,0.35); border-radius:999px; padding:20px 36px; font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#00416A; margin-top:8px; transition:color .45s ease, border-color .45s ease;" style-hover="color:#fff; border-color:#00416A;">
+        <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#00416A; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+        <span style="position:relative;">Send an application</span>
+        <span style="position:relative; width:8px; height:8px; border-radius:999px; background:#D02053; display:block;"></span>
+      </a>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <sc-for list="{{ roles }}" as="r" hint-placeholder-count="4">
+        <a href="mailto:info@bricellimited.com" data-role="1" style="display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:28px; padding:30px 0; border-top:1px solid rgba(0,65,106,0.18); transition:padding-left .6s cubic-bezier(.16,.84,.24,1);">
+          <span style="display:flex; flex-direction:column; gap:9px; min-width:0;">
+            <span data-role-title="1" style="font-size:clamp(18px,1.8vw,26px); line-height:1.15; font-weight:700; letter-spacing:-0.03em; color:#00416A; transition:color .5s ease;">{{ r.title }}</span>
+            <span style="font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#7d8f9c;">{{ r.meta }}</span>
+          </span>
+          <span data-role-arrow="1" style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; color:#D02053; transition:transform .6s cubic-bezier(.16,.84,.24,1);"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M7.5 16.5 L16 8"></path><path d="M8.4 8 L16 8 L16 15.6"></path></svg></span>
+        </a>
+      </sc-for>
+      <span style="display:block; height:1px; background:rgba(0,65,106,0.18);"></span>
+    </div>
+  </div>
+
+  <div style="height:5px;"></div>
+
+  <footer style="position:relative; width:100%; background:#00304f; overflow:hidden;">
+    <span style="position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:center; overflow:hidden; pointer-events:none;">
+      <span data-baseline="1" style="display:block; width:min(92vw,1500px); transform:translateY(48%); transition:transform 1.6s cubic-bezier(.16,.84,.24,1);">
+        <img src="brand/bricel-wordmark-white.png" alt="" style="display:block; width:100%; height:auto; opacity:0.07;">
+      </span>
+    </span>
+
+    <div style="position:relative; display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:56px 64px; padding:96px 64px 72px;">
+      <div style="display:flex; flex-direction:column; gap:30px; align-items:flex-start;">
+        <img data-reveal="1" src="brand/bricel-wordmark-white.png" alt="Bricel" style="display:block; height:40px; width:auto;">
+        <h2 data-mask="1" style="margin:0; max-width:22ch; font-size:clamp(22px,2.38vw,34px); line-height:1.1; letter-spacing:-0.035em; font-weight:700; color:#fff; text-wrap:pretty;">Let’s make something worth watching.</h2>
+        <a href="contact" data-liquid="1" data-reveal="3" style="position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:14px; border:1px solid rgba(255,255,255,0.45); border-radius:999px; padding:22px 40px; font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#fff; transition:color .45s ease, border-color .45s ease;" style-hover="color:#00304f; border-color:#fff;">
+          <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#fff; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+          <span style="position:relative;">Start a project</span>
+          <span style="position:relative; width:9px; height:9px; border-radius:999px; background:#D02053; display:block;"></span>
+        </a>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:36px 32px; padding-top:6px;">
+        <sc-for list="{{ footerCols }}" as="c" hint-placeholder-count="3">
+          <div data-reveal="2" style="display:flex; flex-direction:column; gap:18px;">
+            <span style="font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(245,247,248,0.7);">{{ c.title }}</span>
+            <div style="display:flex; flex-direction:column; gap:12px; align-items:flex-start;">
+              <sc-for list="{{ c.links }}" as="l" hint-placeholder-count="4">
+                <a href="{{ l.href }}" data-footlink="1" style="position:relative; font-size:14px; font-weight:500; color:rgba(245,247,248,0.78); transition:color .4s ease;" style-hover="color:#fff;">
+                  <span>{{ l.label }}</span>
+                  <span data-footlink-rule="1" style="position:absolute; left:0; right:0; bottom:-4px; height:1px; background:#D02053; transform:scaleX(0); transform-origin:left; transition:transform .5s cubic-bezier(.16,.84,.24,1);"></span>
+                </a>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px; padding:34px 64px 46px; border-top:1px solid rgba(255,255,255,0.14);">
+      <sc-for list="{{ footerFacts }}" as="d" hint-placeholder-count="4">
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <span style="font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(245,247,248,0.7);">{{ d.label }}</span>
+          <a href="{{ d.href }}" style="font-size:clamp(14px,1.02vw,17px); font-weight:600; letter-spacing:-0.015em; line-height:1.45; color:#fff; text-wrap:pretty;" style-hover="color:#8DD8F8;">{{ d.value }}</a>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="position:relative; display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; padding:26px 64px 5px; border-top:1px solid rgba(255,255,255,0.14);">
+      <div style="display:flex; align-items:center; gap:26px; flex-wrap:wrap;">
+        <span style="font-size:13px; color:rgba(245,247,248,0.62);">© 2026 Bricel Limited</span>
+        <span style="font-size:13px; color:rgba(245,247,248,0.62);">All rights reserved</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
+          <a href="{{ s.href }}" data-liquid="1" style="position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.35); border-radius:999px; padding:12px 22px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#fff; transition:color .45s ease, border-color .45s ease;" style-hover="color:#00304f; border-color:#fff;">
+            <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#fff; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+            <span style="position:relative;">{{ s.label }}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const team = [
+      { name: "Team member", role: "Founder & Lead", src: "https://picsum.photos/seed/bricel-t1/800/1000" },
+      { name: "Team member", role: "Creative Director", src: "https://picsum.photos/seed/bricel-t2/800/1000" },
+      { name: "Team member", role: "Head of Production", src: "https://picsum.photos/seed/bricel-t3/800/1000" },
+      { name: "Team member", role: "Communications Lead", src: "https://picsum.photos/seed/bricel-t4/800/1000" },
+      { name: "Team member", role: "Photographer / Editor", src: "https://picsum.photos/seed/bricel-t5/800/1000" },
+      { name: "Team member", role: "Designer", src: "https://picsum.photos/seed/bricel-t6/800/1000" },
+      { name: "Team member", role: "Print & Advertising", src: "https://picsum.photos/seed/bricel-t7/800/1000" }
+    ];
+    return {
+      team: team.map((t, i) => ({ ...t, num: String(i + 1).padStart(2, "0") })),
+      stats: [{ n: "12", k: "Years in Kampala" }, { n: "7", k: "In-house crew" }, { n: "6", k: "Disciplines covered" }],
+      roles: [
+        { title: "Videographer / Editor", meta: "Full time · Ntinda, Kampala" },
+        { title: "Graphic Designer", meta: "Full time · Ntinda, Kampala" },
+        { title: "Communications Officer", meta: "Full time · Ntinda, Kampala" },
+        { title: "Production Intern", meta: "3 months · Rolling intake" }
+      ],
+      skills: [...Array(2)].flatMap(() => [
+        "Direction", "Cinematography", "Editing", "Photography", "Design", "Copywriting"
+      ]),
+      socials: [
+        { label: "Instagram", href: "https://www.instagram.com/bricellimited" },
+        { label: "Facebook", href: "https://www.facebook.com/bricellimited" },
+        { label: "Twitter", href: "https://twitter.com/bricellimited" }
+      ],
+      footerCols: [
+        { title: "Pages", links: [
+          { label: "Home", href: "index" },
+          { label: "About us", href: "about-us" },
+          { label: "Our work", href: "work" },
+          { label: "Our team", href: "team" },
+          { label: "Contact", href: "contact" }
+        ] },
+        { title: "Services", links: [
+          { label: "Strategic communication", href: "services" },
+          { label: "Photography & filming", href: "services" },
+          { label: "Branding & graphic design", href: "services" },
+          { label: "Digital marketing", href: "services" },
+          { label: "Web & printing", href: "services" }
+        ] },
+        { title: "Elsewhere", links: [
+          { label: "Instagram", href: "https://www.instagram.com/bricellimited" },
+          { label: "Facebook", href: "https://www.facebook.com/bricellimited" },
+          { label: "Twitter", href: "https://twitter.com/bricellimited" },
+          { label: "YouTube", href: "https://www.youtube.com/@bricellimited" },
+          { label: "LinkedIn", href: "https://www.linkedin.com/company/bricellimited" }
+        ] }
+      ],
+      footerFacts: [
+        { label: "Email", value: "info@bricellimited.com", href: "mailto:info@bricellimited.com" },
+        { label: "Phone", value: "+256 753 330 288", href: "tel:+256753330288" },
+        { label: "Studio", value: "Plot 668 Kayondo Road, Ntinda — Kampala", href: "https://www.openstreetmap.org/?mlat=0.3496&mlon=32.6170#map=14/0.3496/32.6170" },
+        { label: "Hours", value: "Mon – Fri, 8am – 5pm EAT", href: "contact" }
+      ]
+    };
+  }
+
+  componentDidMount() {
+    this._initContactPanel();
+    this._initReveals();
+    this._initMasks();
+    this._initRoster();
+
+    const liquid = (e, on) => {
+      const btn = e.target.closest && e.target.closest("[data-liquid]");
+      if (!btn) return;
+      const fill = btn.querySelector("[data-liquid-fill]");
+      if (fill) fill.style.transform = on ? "translateY(0)" : "translateY(102%)";
+    };
+    document.addEventListener("mouseover", e => liquid(e, true));
+    document.addEventListener("mouseout", e => liquid(e, false));
+
+    const roleHov = (e, on) => {
+      const row = e.target.closest && e.target.closest("[data-role]");
+      if (!row) return;
+      const title = row.querySelector("[data-role-title]");
+      const arrow = row.querySelector("[data-role-arrow]");
+      row.style.paddingLeft = on ? "16px" : "0px";
+      if (title) title.style.color = on ? "#D02053" : "#00416A";
+      if (arrow) arrow.style.transform = on ? "translate(4px,-4px)" : "translate(0,0)";
+    };
+    document.addEventListener("mouseover", e => roleHov(e, true));
+    document.addEventListener("mouseout", e => roleHov(e, false));
+
+    document.querySelectorAll("[data-touch]").forEach(el => {
+      const track = el.querySelector("[data-touch-track]");
+      const at = el.querySelector("[data-touch-at]");
+      el.addEventListener("mouseenter", () => {
+        if (track) track.style.transform = "translateY(-50%)";
+        if (at) at.style.transform = "scale(1.12)";
+      });
+      el.addEventListener("mouseleave", () => {
+        if (track) track.style.transform = "translateY(0px)";
+        if (at) at.style.transform = "scale(1)";
+      });
+    });
+
+    document.querySelectorAll("[data-pausable]").forEach(strip => {
+      strip.addEventListener("mouseenter", () => { strip.style.animationPlayState = "paused"; });
+      strip.addEventListener("mouseleave", () => { strip.style.animationPlayState = "running"; });
+    });
+
+    const footlink = (e, on) => {
+      const a = e.target.closest && e.target.closest("[data-footlink]");
+      if (!a) return;
+      const rule = a.querySelector("[data-footlink-rule]");
+      if (rule) rule.style.transform = on ? "scaleX(1)" : "scaleX(0)";
+    };
+    document.addEventListener("mouseover", e => footlink(e, true));
+    document.addEventListener("mouseout", e => footlink(e, false));
+
+    const base = document.querySelector("[data-baseline]");
+    if (base) {
+      const bio = new IntersectionObserver(es => es.forEach(e => {
+        base.style.transform = e.isIntersecting ? "translateY(22%)" : "translateY(48%)";
+      }), { threshold: 0.2 });
+      bio.observe(base.parentElement);
+    }
+
+    this._px = Array.from(document.querySelectorAll("[data-parallax],[data-drift]"));
+    this._onScroll = () => {
+      const vh = window.innerHeight;
+      this._px.forEach(el => {
+        const r = el.getBoundingClientRect();
+        const mid = r.top + r.height / 2 - vh / 2;
+        const k = parseFloat(el.getAttribute("data-parallax") || el.getAttribute("data-drift"));
+        el.style.transform = "translate3d(0," + (-mid * k).toFixed(1) + "px,0)";
+      });
+    };
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+    this._onScroll();
+  }
+
+  _initRoster() {
+    const follow = document.querySelector("[data-follow]");
+    const img = document.querySelector("[data-follow-img]");
+    const rows = Array.from(document.querySelectorAll("[data-person]"));
+    if (!follow || !rows.length) return;
+
+    const paint = (row, on) => {
+      const name = row.querySelector("[data-person-name]");
+      const role = row.querySelector("[data-person-role]");
+      const arrow = row.querySelector("[data-person-arrow]");
+      row.querySelectorAll("[data-person-shift]").forEach(el => {
+        el.style.transform = on ? "translateX(16px)" : "translateX(0)";
+      });
+      if (name) name.style.color = on ? "#D02053" : "#00416A";
+      if (role) role.style.color = on ? "#00416A" : "#7d8f9c";
+      if (arrow) {
+        arrow.style.opacity = on ? "1" : "0";
+        arrow.style.transform = on ? "translateX(0)" : "translateX(-10px)";
+      }
+    };
+
+    rows.forEach(row => {
+      row.addEventListener("mouseenter", () => {
+        paint(row, true);
+        const src = row.getAttribute("data-src");
+        if (img && src && src.indexOf("{{") === -1) img.src = src;
+        follow.style.opacity = "1";
+        follow.style.transform = "scale(1)";
+      });
+      row.addEventListener("mouseleave", () => {
+        paint(row, false);
+        follow.style.opacity = "0";
+        follow.style.transform = "scale(0.86)";
+      });
+    });
+
+    this._onMove = e => {
+      follow.style.left = e.clientX + "px";
+      follow.style.top = e.clientY + "px";
+    };
+    window.addEventListener("mousemove", this._onMove, { passive: true });
+  }
+
+  _initContactPanel() {
+    const panel = document.querySelector("[data-contact-panel]");
+    const trigger = document.querySelector("[data-contact-trigger]");
+    if (!panel || !trigger) return;
+    let t;
+    const show = () => {
+      clearTimeout(t);
+      panel.style.opacity = "1";
+      panel.style.visibility = "visible";
+      panel.style.transform = "translateY(0)";
+    };
+    const hide = () => {
+      t = setTimeout(() => {
+        panel.style.opacity = "0";
+        panel.style.visibility = "hidden";
+        panel.style.transform = "translateY(-14px)";
+      }, 260);
+    };
+    trigger.addEventListener("mouseenter", show);
+    trigger.addEventListener("mouseleave", hide);
+    panel.addEventListener("mouseenter", show);
+    panel.addEventListener("mouseleave", hide);
+  }
+
+  _initReveals() {
+    const reveals = Array.from(document.querySelectorAll("[data-reveal]"));
+    reveals.forEach(el => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(26px)";
+      el.style.transition = "opacity .8s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)";
+      el.style.transitionDelay = (parseInt(el.getAttribute("data-reveal"), 10) - 1) * 90 + "ms";
+    });
+    const show = el => { el.style.opacity = "1"; el.style.transform = "translateY(0)"; };
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+    }), { threshold: 0 });
+    reveals.forEach(el => io.observe(el));
+    this._sweep = () => {
+      const limit = window.innerHeight * 0.94;
+      reveals.forEach(el => { if (el.getBoundingClientRect().top < limit) show(el); });
+    };
+    window.addEventListener("scroll", this._sweep, { passive: true });
+    this._sweep();
+    setTimeout(() => reveals.forEach(show), 6000);
+  }
+
+  _initMasks() {
+    const masks = Array.from(document.querySelectorAll("[data-mask]"));
+    masks.forEach(el => {
+      const disp = getComputedStyle(el).display;
+      if (disp.indexOf("flex") > -1 || disp.indexOf("grid") > -1) {
+        el.style.overflow = "hidden";
+        el.style.transform = "translateY(110%)";
+        el.style.transition = "transform 1.15s cubic-bezier(.16,.84,.24,1)";
+        el.style.transitionDelay = (parseInt(el.getAttribute("data-mask"), 10) - 1) * 110 + "ms";
+        el._maskInner = el;
+        return;
+      }
+      const outer = document.createElement("span");
+      outer.style.display = "block";
+      outer.style.overflow = "hidden";
+      outer.style.paddingBottom = "0.22em";
+      const inner = document.createElement("span");
+      inner.style.display = "block";
+      inner.style.transform = "translateY(110%)";
+      inner.style.transition = "transform 1.15s cubic-bezier(.16,.84,.24,1)";
+      inner.style.transitionDelay = (parseInt(el.getAttribute("data-mask"), 10) - 1) * 110 + "ms";
+      while (el.firstChild) inner.appendChild(el.firstChild);
+      outer.appendChild(inner);
+      el.appendChild(outer);
+      el._maskInner = inner;
+    });
+    const showMask = el => { if (el._maskInner) el._maskInner.style.transform = "translateY(0)"; };
+    const mio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { showMask(e.target); mio.unobserve(e.target); }
+    }), { threshold: 0 });
+    masks.forEach(el => mio.observe(el));
+    this._maskSweep = () => {
+      const limit = window.innerHeight * 0.96;
+      masks.forEach(el => { if (el.getBoundingClientRect().top < limit) showMask(el); });
+    };
+    window.addEventListener("scroll", this._maskSweep, { passive: true });
+    this._maskSweep();
+    setTimeout(() => masks.forEach(showMask), 6000);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("scroll", this._onScroll);
+    window.removeEventListener("scroll", this._sweep);
+    window.removeEventListener("scroll", this._maskSweep);
+    window.removeEventListener("mousemove", this._onMove);
+  }
+}
+
+</script>
+</body>
+</html>

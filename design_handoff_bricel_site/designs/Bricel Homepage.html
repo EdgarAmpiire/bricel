@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; padding:0; background:#e9edf0; }
+  * { box-sizing:border-box; }
+  a { color:#00416A; text-decoration:none; }
+  a:hover { color:#D02053; }
+  @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @keyframes bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(8px); } }
+  @keyframes dash { from { transform:translateY(-100%); } to { transform:translateY(100%); } }
+  @keyframes marqueeBack { from { transform:translateX(-50%); } to { transform:translateX(0); } }
+  [data-hscroll]::-webkit-scrollbar { width:0; height:0; display:none; }
+</style>
+</helmet>
+
+<section style="display:flex; flex-direction:column; gap:28px; padding:56px 48px 40px; font-family:'Plus Jakarta Sans', Helvetica, sans-serif;">
+  <div style="display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;">
+    <span style="font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#D02053;">Turn 2</span>
+    <h1 style="margin:0; font-size:26px; font-weight:600; letter-spacing:-0.02em; color:#00416A;">Full-screen hero with background carousel</h1>
+    <p style="margin:0; font-size:14px; color:#5b7488; max-width:520px;">Option <a href="#2a">2a</a> — pill nav, oversized two-tone wordmark, auto-advancing image carousel behind.</p>
+  </div>
+
+  <div id="2a" style="display:flex; flex-direction:column; gap:14px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:999px; background:#00416A; color:#fff; font-size:13px;">2a</span>
+      <div>
+        <div style="font-size:15px; font-weight:600; color:#00416A;">Statement hero · carousel</div>
+        <div style="font-size:13px; color:#6b8296;">Slides crossfade with a slow zoom, auto-advancing every 5s</div>
+      </div>
+    </div>
+
+    <div style="width:1440px; height:900px; position:relative; overflow:hidden; background:#00304f; box-shadow:0 30px 70px -30px rgba(0,65,106,0.45);">
+      <div data-carousel="1" style="position:absolute; inset:0;">
+        <sc-for list="{{ slides }}" as="s" hint-placeholder-count="4">
+          <div data-slide="{{ $index }}" style="position:absolute; inset:0; opacity:0; transition:opacity 1.4s cubic-bezier(.4,0,.2,1);">
+            <div data-slide-img="1" style="position:absolute; inset:0; background:repeating-linear-gradient(135deg,#0a3455 0 12px,#0d3e63 12px 24px); transition:transform 6s linear;"></div>
+            <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,48,79,0.62) 0%, rgba(0,48,79,0.42) 45%, rgba(0,48,79,0.88) 100%);"></div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="position:relative; height:100%; display:flex; flex-direction:column;">
+        <header style="display:flex; align-items:center; justify-content:space-between; padding:26px 44px; gap:24px;">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <span style="font-size:26px; font-weight:700; letter-spacing:-0.045em; color:#fff; line-height:1;">bricel</span>
+            <span style="width:9px; height:9px; border-radius:999px; background:#D02053; display:block; margin-bottom:12px;"></span>
+          </div>
+          <nav style="display:flex; align-items:center; gap:4px; padding:7px; border:1px solid rgba(255,255,255,0.28); border-radius:999px; backdrop-filter:blur(6px); background:rgba(0,48,79,0.28);">
+            <a href="#2a" style="font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#00416A; background:#fff; padding:13px 24px; border-radius:999px;">Home</a>
+            <a href="#2a" style="font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.86); padding:13px 20px; border-radius:999px;" style-hover="background:rgba(255,255,255,0.14);">About</a>
+            <a href="#2a" style="font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.86); padding:13px 20px; border-radius:999px;" style-hover="background:rgba(255,255,255,0.14);">Services</a>
+            <a href="#2a" style="font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.86); padding:13px 20px; border-radius:999px;" style-hover="background:rgba(255,255,255,0.14);">Work</a>
+            <a href="#2a" style="font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.86); padding:13px 20px; border-radius:999px;" style-hover="background:rgba(255,255,255,0.14);">Team</a>
+            <a href="#2a" style="font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.86); padding:13px 20px; border-radius:999px;" style-hover="background:rgba(255,255,255,0.14);">Contact</a>
+          </nav>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <a href="contact" data-liquid="1" style="position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:12px; border:1px solid rgba(255,255,255,0.45); border-radius:999px; padding:16px 28px; font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#fff; backdrop-filter:blur(6px); background:rgba(0,48,79,0.28); transition:color .45s ease, border-color .45s ease;" style-hover="color:#00304f; border-color:#fff;">
+              <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#fff; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+              <span style="position:relative;">Send us a brief</span>
+              <span style="position:relative; width:8px; height:8px; border-radius:999px; background:#D02053; display:block;"></span>
+            </a>
+          </div>
+        </header>
+
+        <div style="flex:1; display:flex; align-items:center; overflow:hidden;">
+          <div style="display:flex; white-space:nowrap; animation:marquee 120s linear infinite;">
+            <sc-for list="{{ heroWords }}" as="w" hint-placeholder-count="6">
+              <span style="font-size:166px; line-height:1; letter-spacing:-0.05em; font-weight:800; color:#fff; padding-right:96px;">creative studio</span>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:32px; padding:0 44px 48px;">
+          <div data-reveal="2" style="display:flex; gap:12px; flex-wrap:wrap;">
+            <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
+              <a href="#2a" style="font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#fff; border:1px solid rgba(255,255,255,0.4); border-radius:999px; padding:11px 22px;" style-hover="background:#fff; color:#00416A;">{{ s }}</a>
+            </sc-for>
+          </div>
+          <div data-reveal="3" style="display:flex; flex-direction:column; gap:12px; text-align:right; justify-self:end; max-width:520px;">
+            <h2 style="margin: 0; font-size: 26px; line-height: 1.2; letter-spacing: -0.025em; font-weight: 700; color: #fff; text-wrap: pretty; text-align: left">Helping Organizations and Businesses Communicate, Influence and Grow</h2>
+            <p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,247,248,0.82); text-align: left">We craft intelligent communication solutions for productivity</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="2b" style="display:flex; flex-direction:column; gap:14px; margin-top:26px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:999px; background:#00416A; color:#fff; font-size:13px;">2b</span>
+      <div>
+        <div style="font-size:15px; font-weight:600; color:#00416A;">Work grid — full screen</div>
+        <div style="font-size:13px; color:#6b8296;">4 × 3 mosaic, full colour, hover slowly zooms the frame</div>
+      </div>
+    </div>
+
+    <div style="width:1440px; height:900px; background:#00304f; box-shadow:0 30px 70px -30px rgba(0,65,106,0.45); display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(3,1fr); gap:2px;">
+      <sc-for list="{{ workGrid }}" as="w" hint-placeholder-count="12">
+        <a href="#2b" data-reveal="1" style="position:relative; overflow:hidden; display:block; background:#0a3455;">
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="{{ w.src }}" alt="{{ w.title }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1); transition:transform 1.1s cubic-bezier(.2,.7,.2,1);" style-hover="transform:scale(1.07);">
+        </a>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="2c" style="display:flex; flex-direction:column; gap:14px; margin-top:26px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:999px; background:#00416A; color:#fff; font-size:13px;">2c</span>
+      <div>
+        <div style="font-size:15px; font-weight:600; color:#00416A;">About statement + featured projects</div>
+        <div style="font-size:13px; color:#6b8296;">Hover a project: it grows to roughly double width, the other three squeeze to half</div>
+      </div>
+    </div>
+
+    <div style="width:1440px; background:#F0F2F3; box-shadow:0 30px 70px -30px rgba(0,65,106,0.3); display:flex; flex-direction:column; padding-top:118px;">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:38px; padding:0 96px 104px; text-align:center;">
+        <span data-reveal="1" style="font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#7d8f9c;">(About Bricel)</span>
+        <h2 data-reveal="2" style="margin:0; max-width:1120px; font-size:45px; line-height:1.14; letter-spacing:-0.035em; font-weight:700; color:#00416A; text-wrap:pretty;">Bricel Enterprise Ltd is a <span style="color:#D02053;">media and communication</span> company dedicated to helping organizations, businesses, institutions and individuals communicate with <span style="color:#D02053;">purpose and impact</span>.</h2>
+        <a href="#2c" data-reveal="4" data-liquid="1" style="position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:14px; border:1px solid rgba(0,65,106,0.35); border-radius:999px; padding:28px 54px; font-size:14px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#00416A; transition:color .45s ease, border-color .45s ease;" style-hover="color:#fff; border-color:#00416A;">
+          <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#00416A; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+          <span style="position:relative;">More about company</span>
+          <span style="position:relative; width:11px; height:11px; border-radius:999px; background:#D02053; display:block;"></span>
+        </a>
+      </div>
+
+      <div data-expand-row="1" style="display:flex; gap:3px; padding:0 0 78px; overflow:hidden;">
+        <sc-for list="{{ featured }}" as="f" hint-placeholder-count="4">
+          <a href="{{ f.href }}" data-expand="1" style="position:relative; flex:1 1 0%; min-width:0; display:flex; flex-direction:column; gap:18px; cursor:pointer; transition:flex-grow 1.2s cubic-bezier(.16,.84,.24,1);">
+            <span data-more-zone="1" style="position:relative; display:block; height:520px; overflow:hidden; background:#dbe6ee; cursor:none;">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="{{ f.src }}" alt="{{ f.title }}" style="position:absolute; top:0; left:50%; width:900px; max-width:none; margin-left:-450px; height:100%; object-fit:cover;">
+            <span data-more="1" style="position:absolute; top:0; left:0; width:150px; height:150px; border-radius:999px; background:linear-gradient(150deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.08) 45%, rgba(141,216,248,0.14) 100%); backdrop-filter:blur(12px) saturate(160%); -webkit-backdrop-filter:blur(12px) saturate(160%); border:1px solid rgba(255,255,255,0.34); box-shadow:0 18px 40px -18px rgba(0,48,79,0.4), inset 0 1px 1px rgba(255,255,255,0.5); color:rgba(255,255,255,0.92); text-shadow:0 1px 8px rgba(0,48,79,0.45); display:flex; align-items:center; justify-content:center; text-align:center; font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; opacity:0; transform:translate(-50%,-50%) scale(.5); transition:opacity .4s ease, transform .6s cubic-bezier(.2,.9,.25,1); pointer-events:none;">Show more</span>
+            </span>
+            <span style="display:flex; flex-direction:column; justify-content:flex-start; gap:7px; padding:0 26px; min-height:112px; pointer-events:none;">
+              <span style="font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:#D02053;">{{ f.tag }}</span>
+              <span style="font-size:25px; font-weight:700; line-height:1.15; letter-spacing:-0.025em; color:#00416A; text-wrap:pretty; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">{{ f.title }}</span>
+            </span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div id="2d" style="display:flex; flex-direction:column; gap:14px; margin-top:26px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:999px; background:#00416A; color:#fff; font-size:13px;">2d</span>
+      <div>
+        <div style="font-size:15px; font-weight:600; color:#00416A;">Why Our Studio — indexed services</div>
+        <div style="font-size:13px; color:#6b8296;">Hover a row: its photo unfolds from the left as number and title slide right; the chip marquees below are links that pause on hover</div>
+      </div>
+    </div>
+
+    <div style="width:1440px; background:#F0F2F3; box-shadow:0 30px 70px -30px rgba(0,65,106,0.3); padding:112px 0 0;">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:48px; padding:0 64px 44px;">
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <span data-reveal="1" style="font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#7d8f9c;">(What we offer)</span>
+          <h2 data-reveal="2" style="margin:0; font-size:62px; line-height:0.98; letter-spacing:-0.04em; font-weight:700; color:#00416A;">Why Our Studio</h2>
+        </div>
+        <a href="#2d" data-reveal="2" data-liquid="1" style="position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:14px; border:1px solid rgba(0,65,106,0.35); border-radius:999px; padding:24px 44px; font-size:13px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#00416A; transition:color .45s ease, border-color .45s ease;" style-hover="color:#fff; border-color:#00416A;">
+          <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#00416A; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+          <span style="position:relative;">View all services</span>
+          <span style="position:relative; width:10px; height:10px; border-radius:999px; background:#D02053; display:block;"></span>
+        </a>
+      </div>
+
+      <div style="display:flex; flex-direction:column; padding:0 64px 96px;">
+        <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+          <a href="{{ s.href }}" data-service-row="1" data-reveal="1" style="position:relative; display:grid; grid-template-columns:62px 1fr 400px; align-items:center; column-gap:6px; padding:44px 0; border-top:1px solid rgba(0,65,106,0.16);">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="{{ s.img }}" alt="{{ s.title }}" data-row-photo="1" style="position:absolute; left:0; top:50%; width:176px; height:116px; object-fit:cover; opacity:1; clip-path:inset(0 100% 0 0); transform:translate(0,-50%); transition:clip-path .85s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); pointer-events:none;">
+            <span data-row-shift="1" style="display:inline-flex; align-items:center; justify-content:center; width:62px; height:38px; border:1px solid rgba(0,65,106,0.4); border-radius:999px; font-size:12px; letter-spacing:0.08em; color:#00416A; transition:transform .8s cubic-bezier(.2,.8,.2,1);">{{ s.num }}</span>
+            <span data-row-shift="1" data-row-title="1" style="font-size:33px; font-weight:700; line-height:1.06; letter-spacing:-0.035em; color:#00416A; transition:transform .8s cubic-bezier(.2,.8,.2,1), color .4s ease;">{{ s.title }}</span>
+            <span style="font-size:16px; line-height:1.65; color:#4b6579; padding-left:26px;">{{ s.body }}</span>
+          </a>
+        </sc-for>
+        <span style="border-top:1px solid rgba(0,65,106,0.16);"></span>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:14px; padding:0 0 84px; overflow:hidden;">
+        <div style="display:flex; width:max-content; flex:0 0 auto; gap:14px; white-space:nowrap; animation:marquee 46s linear infinite;">
+          <sc-for list="{{ capChips }}" as="c" hint-placeholder-count="18">
+            <a href="{{ c.href }}" data-chip="1" style="border:1px solid rgba(0,65,106,0.35); border-radius:999px; padding:19px 36px; font-size:13px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#00416A; transition:background .35s ease, color .35s ease, border-color .35s ease;" style-hover="background:#00416A; color:#fff; border-color:#00416A;">{{ c.label }}</a>
+          </sc-for>
+        </div>
+        <div style="display:flex; width:max-content; flex:0 0 auto; gap:14px; white-space:nowrap; animation:marqueeBack 46s linear infinite;">
+          <sc-for list="{{ capChipsAlt }}" as="c" hint-placeholder-count="18">
+            <a href="{{ c.href }}" data-chip="1" style="background:#00416A; border:1px solid #00416A; border-radius:999px; padding:19px 36px; font-size:13px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#fff; transition:background .35s ease, color .35s ease;" style-hover="background:#D02053; border-color:#D02053; color:#fff;">{{ c.label }}</a>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="2e" style="display:flex; flex-direction:column; gap:14px; margin-top:26px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:999px; background:#00416A; color:#fff; font-size:13px;">2e</span>
+      <div>
+        <div style="font-size:15px; font-weight:600; color:#00416A;">Why choose us — horizontal scroller</div>
+        <div style="font-size:13px; color:#6b8296;">Wheel over the cards or swipe sideways; the rule starts faint and fills to the right as you scroll forward, draining again on the way back</div>
+      </div>
+    </div>
+
+    <div style="width:1440px; background:#F0F2F3; box-shadow:0 30px 70px -30px rgba(0,65,106,0.3); padding:112px 0 120px;">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:48px; padding:0 64px 64px;">
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <span data-reveal="1" style="font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#7d8f9c;">(Why choose us)</span>
+          <h2 data-reveal="2" style="margin:0; font-size:62px; line-height:0.98; letter-spacing:-0.04em; font-weight:700; color:#00416A;">Our Difference</h2>
+        </div>
+        <a href="about-us" data-reveal="2" data-liquid="1" style="position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:14px; border:1px solid rgba(0,65,106,0.35); border-radius:999px; padding:24px 44px; font-size:13px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#00416A; transition:color .45s ease, border-color .45s ease;" style-hover="color:#fff; border-color:#00416A;">
+          <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#00416A; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+          <span style="position:relative;">More about us</span>
+          <span style="position:relative; width:10px; height:10px; border-radius:999px; background:#D02053; display:block;"></span>
+        </a>
+      </div>
+
+      <div data-hscroll="1" style="display:flex; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; padding:0 64px;">
+        <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="4">
+          <div data-hcard="1" style="flex:0 0 500px; padding-right:64px; display:flex; flex-direction:column; gap:34px; transition:opacity .45s ease;">
+            <h3 style="margin:0; font-size:29px; line-height:1.12; letter-spacing:-0.03em; font-weight:700; color:#00416A; min-height:118px; text-wrap:pretty;">{{ r.title }}</h3>
+            <span data-hrule="1" style="display:block; position:relative; height:1px; width:calc(100% + 64px); background:rgba(0,65,106,0.18);"><span data-hfill="1" style="display:block; position:absolute; left:0; top:0; height:100%; width:0%; background:#D02053; transition:width .1s linear;"></span></span>
+            <p style="margin:0; font-size:16px; line-height:1.65; color:#4b6579; min-height:112px;">{{ r.body }}</p>
+            <a href="about-us" style="display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#D02053;" style-hover="color:#00416A;">Read more <span style="width:7px; height:7px; border-radius:999px; background:#D02053; display:block;"></span></a>
+          </div>
+        </sc-for>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="2f" style="display:flex; flex-direction:column; gap:14px; margin-top:26px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:999px; background:#00416A; color:#fff; font-size:13px;">2f</span>
+      <div>
+        <div style="font-size:15px; font-weight:600; color:#00416A;">What people say + client logos</div>
+        <div style="font-size:13px; color:#6b8296;">Arrows swap the review; the next quote ghosts in below. Logos are placeholders</div>
+      </div>
+    </div>
+
+    <div style="width:1440px; box-shadow:0 30px 70px -30px rgba(0,65,106,0.45);">
+      <div style="position:relative; background:#00304f; overflow:hidden; height:760px;">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://picsum.photos/seed/bricel-testimonial/1900/1000" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+        <span style="position:absolute; inset:0; background:linear-gradient(100deg, rgba(0,48,79,0.94) 0%, rgba(0,48,79,0.88) 45%, rgba(0,48,79,0.7) 75%, rgba(0,48,79,0.62) 100%); pointer-events:none;"></span>
+        
+
+        <div style="position:relative; display:grid; grid-template-columns:1fr 104px 38%;">
+        <div style="padding:96px 48px 0 64px; display:flex; flex-direction:column; gap:40px;">
+          <span data-reveal="1" style="font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(245,247,248,0.55);">(What people say)</span>
+          <div data-quote-stage="1" style="display:flex; gap:26px; align-items:flex-start;">
+            <span style="font-size:62px; line-height:0.7; font-weight:700; color:#D02053;">“</span>
+            <h2 style="margin:0; font-size:44px; line-height:1.23; letter-spacing:-0.04em; font-weight:700; color:#fff; text-wrap:pretty; min-height:207px;">{{ quote }}</h2>
+          </div>
+          <div data-quote-stage="1" style="display:flex; align-items:center; gap:24px;">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-avatar="1" alt="" style="width:84px; height:84px; border-radius:999px; object-fit:cover; border:1px solid rgba(255,255,255,0.35);">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <span style="font-size:20px; font-weight:700; letter-spacing:-0.02em; color:#fff;">{{ author }}</span>
+              <span style="align-self:flex-start; border:1px solid rgba(255,255,255,0.45); border-radius:999px; padding:7px 18px; font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#fff;">{{ org }}</span>
+            </div>
+          </div>
+        </div>
+        <div style="padding:151px 0 0 0; display:flex; flex-direction:column; align-items:flex-start;">
+          <span style="height:69px; display:flex; align-items:center;">
+            <span data-quote-nav="prev" style="color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0.7; transform:translate(0,0); transition:opacity .35s ease, transform .5s cubic-bezier(.2,.8,.2,1);" style-hover="color:#D02053; opacity:1; transform:translate(-8px,-8px);"><svg viewBox="0 0 40 40" width="72" height="72" fill="none" stroke="currentColor" stroke-width="1.6" style="display:block; transform:rotate(0deg);"><line x1="31" y1="31" x2="7" y2="7"></line><polyline points="7,30 7,7 30,7"></polyline></svg></span>
+          </span>
+          <span style="height:69px; display:flex; align-items:center;">
+            <span data-quote-nav="next" style="color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0.7; transform:translate(0,0); transition:opacity .35s ease, transform .5s cubic-bezier(.2,.8,.2,1);" style-hover="color:#D02053; opacity:1; transform:translate(8px,8px);"><svg viewBox="0 0 40 40" width="72" height="72" fill="none" stroke="currentColor" stroke-width="1.6" style="display:block; transform:rotate(180deg);"><line x1="31" y1="31" x2="7" y2="7"></line><polyline points="7,30 7,7 30,7"></polyline></svg></span>
+          </span>
+        </div>
+        <div style="position:relative; display:grid; grid-template-columns:1fr 1fr; gap:15px; padding-right:0;">
+          <div data-pillcol="up" style="display:flex; flex-direction:column; gap:50px; margin-top:-90px; will-change:transform;">
+            <sc-for list="{{ pillsA }}" as="p" hint-placeholder-count="3">
+              <span style="display:block; position:relative; width:180px; align-self:flex-end; aspect-ratio:5 / 10; border-radius:999px; overflow:hidden; background:#0a3455;">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="{{ p }}" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+              </span>
+            </sc-for>
+          </div>
+          <div data-pillcol="down" style="display:flex; flex-direction:column; gap:50px; margin-top:-330px; will-change:transform;">
+            <sc-for list="{{ pillsB }}" as="p" hint-placeholder-count="3">
+              <span style="display:block; position:relative; width:180px; align-self:flex-start; aspect-ratio:5 / 10; border-radius:999px; overflow:hidden; background:#0a3455;">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="{{ p }}" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+              </span>
+            </sc-for>
+          </div>
+        </div>
+        </div>
+
+        <div style="position:absolute; left:64px; right:44%; bottom:0; display:flex; gap:26px; align-items:flex-start; opacity:0.28; pointer-events:none;">
+          <span style="font-size:62px; line-height:0.7; font-weight:700; color:#D02053;">“</span>
+          <span style="font-size:50px; line-height:1.08; letter-spacing:-0.04em; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden;">{{ nextQuote }}</span>
+        </div>
+      </div>
+
+      <div style="background:#F0F2F3; padding:86px 0; overflow:hidden;">
+        <div style="display:flex; width:max-content; flex:0 0 auto; align-items:center; gap:110px; white-space:nowrap; animation:marquee 52s linear infinite;">
+          <sc-for list="{{ clientLogos }}" as="c" hint-placeholder-count="14">
+            <span style="font-size:26px; font-weight:700; letter-spacing:-0.02em; color:#00416A; opacity:0.45;">{{ c }}</span>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="2g" style="display:flex; flex-direction:column; gap:14px; margin-top:26px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:999px; background:#00416A; color:#fff; font-size:13px;">2g</span>
+      <div>
+        <div style="font-size:15px; font-weight:600; color:#00416A;">Footer</div>
+        <div style="font-size:13px; color:#6b8296;">Oversized contact call, ghost wordmark behind, social pills and back-to-top rail</div>
+      </div>
+    </div>
+
+    <div style="position:relative; width:1440px; background:#00304f; overflow:hidden; padding:104px 0 0;">
+      <span style="position:absolute; left:0; right:0; bottom:-42px; height:420px; overflow:hidden; display:flex; justify-content:center; pointer-events:none;"><span data-ghost-word="1" style="display:block; font-size:403px; line-height:0.74; font-weight:800; letter-spacing:-0.05em; color:rgba(255,255,255,0.045); white-space:nowrap; transform:translateY(100%); transition:transform 1.4s cubic-bezier(.16,.84,.24,1);">bricel</span></span>
+
+      <div style="position:relative; padding:0 64px;">
+        <div data-reveal="1" style="display:flex; align-items:flex-start; gap:56px;">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <span style="font-size:26px; font-weight:700; letter-spacing:-0.045em; color:#fff; line-height:1;">bricel</span>
+            <span style="width:9px; height:9px; border-radius:999px; background:#D02053; display:block; margin-bottom:12px;"></span>
+          </div>
+          <p style="margin:0; max-width:340px; font-size:12px; font-weight:600; line-height:1.9; letter-spacing:0.14em; text-transform:uppercase; color:rgba(245,247,248,0.72);">We communicate with purpose and partner with our clients for the long term</p>
+        </div>
+
+        <a href="mailto:info@bricellimited.com" data-reveal="2" data-touch="1" style="position:relative; display:inline-flex; align-items:stretch; gap:26px; margin:44px 0 0; font-size:95px; line-height:1.06; letter-spacing:-0.05em; font-weight:800; color:#fff;">
+          <span style="display:block; overflow:hidden; height:140px;">
+            <span data-touch-track="1" style="display:block; transition:transform .85s cubic-bezier(.16,.84,.24,1);">
+              <span style="display:block; height:140px; line-height:140px; white-space:nowrap;">GET IN TOUCH</span>
+              <span style="display:block; height:140px; line-height:140px; white-space:nowrap; color:#8DD8F8;">GET IN TOUCH</span>
+            </span>
+          </span>
+          <span data-touch-at="1" style="color:#D02053; display:flex; align-items:center; justify-content:center; height:140px; line-height:1; padding:0 6px; transition:transform .9s cubic-bezier(.16,.84,.24,1);"></span>
+        </a>
+
+        <div data-reveal="3" style="display:flex; align-items:center; justify-content:space-between; gap:48px; margin-top:46px; padding-bottom:64px;">
+          <div style="display:flex; align-items:center; gap:74px;">
+            <a href="mailto:info@bricellimited.com" style="font-size:32px; font-weight:600; letter-spacing:-0.03em; color:rgba(245,247,248,0.5);" style-hover="color:#fff;">info@bricellimited.com</a>
+            <a href="tel:+256753330288" style="font-size:32px; font-weight:600; letter-spacing:-0.03em; color:rgba(245,247,248,0.5);" style-hover="color:#fff;">+256 753 330 288</a>
+          </div>
+          <div style="display:flex; gap:12px;">
+            <sc-for list="{{ footerSocials }}" as="s" hint-placeholder-count="3">
+              <a href="{{ s.href }}" data-liquid="1" style="position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.45); border-radius:999px; padding:14px 26px; font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#fff; transition:color .45s ease, border-color .45s ease;" style-hover="color:#00304f; border-color:#fff;">
+                <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#fff; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+                <span style="position:relative;">{{ s.label }}</span>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:relative; border-top:1px solid rgba(255,255,255,0.14); padding:30px 64px; display:flex; align-items:center; justify-content:space-between; gap:32px;">
+        <span style="font-size:14px; color:rgba(245,247,248,0.5);">Copyright © 2026 Bricel Enterprise Ltd. All Rights Reserved</span>
+        <span style="font-size:14px; color:rgba(245,247,248,0.5);">Ntinda, Kampala · Uganda</span>
+      </div>
+
+      <a href="#2a" style="position:absolute; right:0; bottom:112px; display:flex; align-items:center; gap:12px; writing-mode:vertical-rl; padding:18px 22px; font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#D02053;" style-hover="color:#fff;">Back to top <span style="font-size:14px;">↑</span></a>
+    </div>
+  </div>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { q: 0 };
+  renderVals() {
+    const quotes = [
+      { text: "We have worked with Bricel, they know their craft.", author: "Veronica", org: "KiBO" },
+      { text: "Bricel team are professionals and deliver value.", author: "Lawrence", org: "Magnum Media" }
+    ];
+    const i = this.state.q % quotes.length;
+    const nx = (i + 1) % quotes.length;
+    const clients = ["Strategic Communication","Photography & Filming","Branding & Graphic Design","Digital Marketing/Media","Web Design & Development","Printing & Advertising","Advocacy & Publicity","Training & Consulting"];
+    return {
+      dotsGrid: [1,2,3,4,5,6,7,8,9],
+      footerSocials: [
+        { label: "Twitter", href: "https://twitter.com" },
+        { label: "Instagram", href: "https://instagram.com" },
+        { label: "YouTube", href: "https://youtube.com" }
+      ],
+      heroWords: [1,2,3,4,5,6],
+      quote: quotes[i].text,
+      author: quotes[i].author,
+      org: quotes[i].org,
+      nextQuote: quotes[nx].text,
+      pillsA: [1,2,3,4].map(n => "https://picsum.photos/seed/bricel-pa" + n + "/600/900"),
+      pillsB: [1,2,3,4].map(n => "https://picsum.photos/seed/bricel-pb" + n + "/600/900"),
+      clientLogos: [...Array(2)].flatMap(() => ["KiBO", "Magnum Media", "Client logo", "Client logo", "Client logo", "Client logo", "Client logo"]),
+      reasons: [
+        { title: "We Focus on Results", body: "We don't simply produce content; we create communication solutions that help organizations build trust, inspire action, and achieve their goals." },
+        { title: "We Understand Development and Business", body: "Our experience working with NGOs, businesses, institutions, and entrepreneurs enables us to create content that speaks to diverse audiences." },
+        { title: "We Tell Stories That Matter", body: "From documenting community transformation to building corporate brands, we believe every story deserves to be told with excellence." },
+        { title: "We Partner for Long-Term Success", body: "We work closely with our clients, becoming trusted partners committed to helping them grow and succeed." }
+      ],
+      services: [
+        ["Strategic Communication", "Align your communication efforts to strengthen stakeholder engagement and achieve your organizational goals.", "strategic-communication"],
+        ["Photography & Filming", "Capture authentic stories and create compelling visual content that resonates with audiences and showcases your impact.", "photography-filming"],
+        ["Branding & Graphic Design", "Build a distinctive and professional identity that makes your organization stand out and builds trust and credibility.", "branding-graphic-design"],
+        ["Digital Marketing / Media", "Grow your online presence and connect with the people who matter most to your business.", "digital-marketing-media"],
+        ["Web Design & Development", "Create user-friendly websites that communicate clearly and convert visitors into customers.", "web-design-development"],
+        ["Printing & Advertising", "Bring your brand to life with high-quality print materials and creative advertising solutions.", "printing-advertising"]
+      ].map(([title, body, slug], i) => ({
+        title, body,
+        num: "00" + (i + 1),
+        href: "services/" + slug,
+        img: "https://picsum.photos/seed/bricel-s" + (i + 1) + "/700/440"
+      })),
+      capChips: [...Array(4)].flatMap(() => [
+        ["Strategic Communication","strategic-communication"],["Photography","photography-filming"],["Filming","photography-filming"],
+        ["Branding","branding-graphic-design"],["Graphic Design","branding-graphic-design"],["Digital Media","digital-marketing-media"]
+      ]).map(([label, slug]) => ({ label, href: "services/" + slug })),
+      capChipsAlt: [...Array(4)].flatMap(() => [
+        ["Web Design","web-design-development"],["Development","web-design-development"],["Printing","printing-advertising"],
+        ["Advertising","printing-advertising"],["Advocacy & Publicity","strategic-communication"],["Training","training"],["Consulting","consulting"]
+      ]).map(([label, slug]) => ({ label, href: "services/" + slug })),
+      featured: [
+        { title: "Health programme documentary", tag: "Photography & Filming", href: "work/health-programme-documentary", src: "https://picsum.photos/seed/bricel-f1/1800/1120" },
+        { title: "Annual report & impact story", tag: "Strategic Communication", href: "work/annual-report-impact-story", src: "https://picsum.photos/seed/bricel-f2/1800/1120" },
+        { title: "Brand identity system", tag: "Branding & Graphic Design", href: "work/brand-identity-system", src: "https://picsum.photos/seed/bricel-f3/1800/1120" },
+        { title: "Launch campaign & print", tag: "Printing & Advertising", href: "work/launch-campaign-print", src: "https://picsum.photos/seed/bricel-f4/1800/1120" }
+      ],
+      workGrid: [
+        ["Health programme documentary", "Film"],
+        ["Annual report photography", "Photography"],
+        ["Brand identity system", "Branding"],
+        ["Community impact story", "Film"],
+        ["Corporate portraits", "Photography"],
+        ["Campaign print collateral", "Printing"],
+        ["Launch event coverage", "Events"],
+        ["Digital campaign assets", "Digital media"],
+        ["Website & platform design", "Web"],
+        ["Training documentation", "Training"],
+        ["Advocacy publicity", "Advocacy"],
+        ["Product & studio shoot", "Photography"]
+      ].map(([title, tag], i) => ({
+        title, tag,
+        src: "https://picsum.photos/seed/bricel-w" + (i + 1) + "/900/700"
+      })),
+      footerCols: [
+        { title: "Pages", links: [
+          { label: "Home", href: "index" },
+          { label: "About us", href: "about-us" },
+          { label: "Our work", href: "work" },
+          { label: "Our team", href: "team" },
+          { label: "Contact", href: "contact" }
+        ] },
+        { title: "Services", links: [
+          { label: "Strategic communication", href: "services" },
+          { label: "Photography & filming", href: "services" },
+          { label: "Branding & graphic design", href: "services" },
+          { label: "Digital marketing", href: "services" },
+          { label: "Web & printing", href: "services" }
+        ] },
+        { title: "Elsewhere", links: [
+          { label: "Instagram", href: "https://www.instagram.com/bricellimited" },
+          { label: "Facebook", href: "https://www.facebook.com/bricellimited" },
+          { label: "Twitter", href: "https://twitter.com/bricellimited" },
+          { label: "YouTube", href: "https://www.youtube.com/@bricellimited" },
+          { label: "LinkedIn", href: "https://www.linkedin.com/company/bricellimited" }
+        ] }
+      ],
+      footerFacts: [
+        { label: "Email", value: "info@bricellimited.com", href: "mailto:info@bricellimited.com" },
+        { label: "Phone", value: "+256 753 330 288", href: "tel:+256753330288" },
+        { label: "Studio", value: "Plot 668 Kayondo Road, Ntinda — Kampala", href: "https://www.openstreetmap.org/?mlat=0.3496&mlon=32.6170#map=14/0.3496/32.6170" },
+        { label: "Hours", value: "Mon – Fri, 8am – 5pm EAT", href: "contact" }
+      ]
+,
+      socials: ["Twitter", "Instagram", "YouTube"],
+      slides: [
+        { label: "Field documentary" },
+        { label: "Portrait session" },
+        { label: "Brand & print" },
+        { label: "Event coverage" }
+      ],
+      marqueeItems: [...clients, ...clients],
+      capabilities: ["Strategic Communication", "Photography & Filming", "Branding & Design", "Digital Marketing/Media"],
+      proofPoints: [
+        { n: 1, text: "Build a credible and memorable brand." },
+        { n: 2, text: "Tell stories that inspire and influence." },
+        { n: 3, text: "Reach and engage the right audiences." }
+      ],
+      pillars: [
+        { tag: "Communicate", title: "Media", body: "Bringing your ideas to life with influence and reach — film, photography, design and digital." },
+        { tag: "Learn", title: "Training", body: "Practical skills for strategic positioning and innovative solutions." },
+        { tag: "Advise", title: "Consulting", body: "Maximize your opportunities with expert insights and tailored strategies." }
+      ]
+    };
+  }
+  componentDidMount() {
+    const root = this.el || document;
+    const reveals = Array.from(document.querySelectorAll("[data-reveal]"));
+    reveals.forEach(el => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(26px)";
+      el.style.transition = "opacity .8s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)";
+      el.style.transitionDelay = (parseInt(el.getAttribute("data-reveal"), 10) - 1) * 90 + "ms";
+    });
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = "1";
+          e.target.style.transform = "translateY(0)";
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    this._initCarousel();
+    this._initExpandRows();
+    this._initHScroll();
+    const footlink = (e, on) => {
+      const a = e.target.closest && e.target.closest("[data-footlink]");
+      if (!a) return;
+      const rule = a.querySelector("[data-footlink-rule]");
+      if (rule) rule.style.transform = on ? "scaleX(1)" : "scaleX(0)";
+    };
+    document.addEventListener("mouseover", e => footlink(e, true));
+    document.addEventListener("mouseout", e => footlink(e, false));
+
+    const base = document.querySelector("[data-baseline]");
+    if (base) {
+      const bio = new IntersectionObserver(es => es.forEach(e => {
+        base.style.transform = e.isIntersecting ? "translateY(22%)" : "translateY(48%)";
+      }), { threshold: 0.2 });
+      bio.observe(base.parentElement);
+    }
+    this._initQuotes();
+    this._hydrateImages();
+
+    this._px = Array.from(document.querySelectorAll("[data-parallax]"));
+    this._onScroll = () => {
+      const vh = window.innerHeight;
+      this._px.forEach(el => {
+        const r = el.getBoundingClientRect();
+        const mid = r.top + r.height / 2 - vh / 2;
+        el.style.transform = "translate3d(0," + (-mid * parseFloat(el.getAttribute("data-parallax"))).toFixed(1) + "px,0)";
+      });
+    };
+    this._pillCols = Array.from(document.querySelectorAll("[data-pillcol]"));
+    this._onPills = () => {
+      const vh = window.innerHeight;
+      this._pillCols.forEach(col => {
+        const host = col.parentElement;
+        const r = host.getBoundingClientRect();
+        let p = (vh - r.top) / (vh + r.height);
+        p = Math.max(0, Math.min(1, p));
+        const range = 240;
+        const dir = col.getAttribute("data-pillcol") === "up" ? -1 : 1;
+        col.style.transform = "translate3d(0," + (dir * (p - 0.5) * 2 * range).toFixed(1) + "px,0)";
+      });
+    };
+    window.addEventListener("scroll", this._onPills, { passive: true });
+    this._onPills();
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+    this._onScroll();
+  }
+  _initQuotes() {
+    const avatars = ["https://picsum.photos/seed/bricel-av1/200/200", "https://picsum.photos/seed/bricel-av2/200/200"];
+    const paintAvatar = () => {
+      const el = document.querySelector("[data-avatar]");
+      if (el) el.src = avatars[this.state.q % avatars.length];
+    };
+    paintAvatar();
+    this._paintAvatar = paintAvatar;
+    const stages = Array.from(document.querySelectorAll("[data-quote-stage]"));
+    document.querySelectorAll("[data-quote-nav]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (this._rolling) return;
+        this._rolling = true;
+        const dir = btn.getAttribute("data-quote-nav") === "next" ? 1 : -1;
+        stages.forEach(el => {
+          el.style.transition = "transform .42s cubic-bezier(.5,0,.75,0), opacity .42s ease";
+          el.style.transform = "translateY(" + (dir * -70) + "px)";
+          el.style.opacity = "0";
+        });
+        setTimeout(() => {
+          this.setState(s => ({ q: (s.q + dir + 200) % 200 }), () => {
+            paintAvatar();
+            stages.forEach(el => {
+              el.style.transition = "none";
+              el.style.transform = "translateY(" + (dir * 70) + "px)";
+              el.style.opacity = "0";
+              void el.offsetHeight;
+              getComputedStyle(el).transform;
+            });
+            setTimeout(() => {
+              stages.forEach(el => {
+                el.style.transition = "transform .6s cubic-bezier(.16,.84,.24,1), opacity .6s ease";
+                el.style.transform = "translateY(0)";
+                el.style.opacity = "1";
+              });
+              setTimeout(() => { this._rolling = false; }, 620);
+            }, 20);
+          });
+        }, 430);
+      });
+    });
+  }
+  componentDidUpdate() { if (this._paintAvatar) this._paintAvatar(); }
+  _initHScroll() {
+    document.querySelectorAll("[data-hscroll]").forEach(row => {
+      const cards = Array.from(row.querySelectorAll("[data-hcard]"));
+      const fills = Array.from(row.querySelectorAll("[data-hfill]"));
+      const paint = () => {
+        const max = row.scrollWidth - row.clientWidth;
+        const p = max > 0 ? row.scrollLeft / max : 0;
+        fills.forEach((f, i) => {
+          const v = i === 0 ? 1 : Math.max(0, Math.min(1, p * (fills.length - 1) - (i - 1)));
+          f.style.width = (v * 100).toFixed(2) + "%";
+        });
+        cards.forEach(c => { c.style.opacity = "1"; });
+      };
+      row.addEventListener("scroll", paint, { passive: true });
+      row.addEventListener("wheel", e => {
+        const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        const max = row.scrollWidth - row.clientWidth;
+        const next = row.scrollLeft + d;
+        if (next > 0 && next < max) e.preventDefault();
+        row.scrollLeft = next;
+      }, { passive: false });
+      paint();
+      setTimeout(paint, 400);
+    });
+  }
+  _hydrateImages() {
+    const load = () => document.querySelectorAll("img[data-src]").forEach(img => {
+      const src = img.getAttribute("data-src");
+      if (src && src.indexOf("{{") === -1 && img.src !== src) img.src = src;
+    });
+    load();
+    setTimeout(load, 300);
+  }
+  _initExpandRows() {
+    document.querySelectorAll("[data-expand-row]").forEach(row => {
+      const items = Array.from(row.querySelectorAll("[data-expand]"));
+      const reset = () => items.forEach(it => { it.style.flexGrow = "1"; });
+      items.forEach(it => {
+        const badge = it.querySelector("[data-more]");
+        it.addEventListener("mouseenter", () => {
+          items.forEach(o => { o.style.flexGrow = o === it ? "2.4" : "0.55"; });
+        });
+        const zone = it.querySelector("[data-more-zone]") || it;
+        zone.addEventListener("mouseenter", () => {
+          if (badge) { badge.style.opacity = "0.82"; badge.style.transform = "translate(-50%,-50%) scale(1)"; }
+        });
+        zone.addEventListener("mouseleave", () => {
+          if (badge) { badge.style.opacity = "0"; badge.style.transform = "translate(-50%,-50%) scale(.5)"; }
+        });
+        zone.addEventListener("mousemove", e => {
+          if (!badge) return;
+          const r = zone.getBoundingClientRect();
+          badge.style.left = (e.clientX - r.left) + "px";
+          badge.style.top = (e.clientY - r.top) + "px";
+        });
+        it.addEventListener("mouseleave", () => {
+          reset();
+          if (badge) { badge.style.opacity = "0"; badge.style.transform = "translate(-50%,-50%) scale(.5)"; }
+        });
+      });
+      row.addEventListener("mouseleave", reset);
+    });
+    document.querySelectorAll("[data-service-row]").forEach(row => {
+      const photo = row.querySelector("[data-row-photo]");
+      const shifts = Array.from(row.querySelectorAll("[data-row-shift]"));
+      const title = row.querySelector("[data-row-title]");
+      row.addEventListener("mouseenter", () => {
+        if (photo) { photo.style.clipPath = "inset(0 0 0 0)"; photo.style.transform = "translate(20px,-50%)"; }
+        shifts.forEach(el => { el.style.transform = "translateX(202px)"; });
+        if (title) title.style.color = "#D02053";
+      });
+      row.addEventListener("mouseleave", () => {
+        if (photo) { photo.style.clipPath = "inset(0 100% 0 0)"; photo.style.transform = "translate(0,-50%)"; }
+        shifts.forEach(el => { el.style.transform = "translateX(0)"; });
+        if (title) title.style.color = "#00416A";
+      });
+    });
+    document.querySelectorAll("[data-touch]").forEach(el => {
+      const track = el.querySelector("[data-touch-track]");
+      const at = el.querySelector("[data-touch-at]");
+      el.addEventListener("mouseenter", () => {
+        if (track) track.style.transform = "translateY(-140px)";
+        if (at) at.style.transform = "scale(1.12)";
+      });
+      el.addEventListener("mouseleave", () => {
+        if (track) track.style.transform = "translateY(0px)";
+        if (at) at.style.transform = "scale(1)";
+      });
+    });
+    document.querySelectorAll("[data-chip]").forEach(chip => {
+      const strip = chip.parentElement;
+      chip.addEventListener("mouseenter", () => { strip.style.animationPlayState = "paused"; });
+      chip.addEventListener("mouseleave", () => { strip.style.animationPlayState = "running"; });
+    });
+    document.querySelectorAll("[data-liquid]").forEach(btn => {
+      const fill = btn.querySelector("[data-liquid-fill]");
+      if (!fill) return;
+      btn.addEventListener("mouseenter", () => { fill.style.transform = "translateY(0)"; });
+      btn.addEventListener("mouseleave", () => { fill.style.transform = "translateY(102%)"; });
+    });
+  }
+  _initCarousel() {
+    const wrap = document.querySelector("[data-carousel]");
+    if (!wrap) return;
+    const slides = Array.from(wrap.querySelectorAll("[data-slide]"));
+    const dots = Array.from(document.querySelectorAll("[data-dot]"));
+    const counter = document.querySelector("[data-counter]");
+    if (!slides.length) return;
+const photos = [
+      "https://picsum.photos/seed/bricel-field/1600/1000",
+      "https://picsum.photos/seed/bricel-portrait/1600/1000",
+      "https://picsum.photos/seed/bricel-print/1600/1000",
+      "https://picsum.photos/seed/bricel-event/1600/1000"
+    ];
+    slides.forEach((s, i) => {
+      const img = s.querySelector("[data-slide-img]");
+      if (img) {
+        img.style.backgroundImage = "url('" + photos[i % photos.length] + "')";
+        img.style.backgroundSize = "cover";
+        img.style.backgroundPosition = "center";
+      }
+    });
+    let i = 0;
+    const show = n => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        const on = k === i;
+        s.style.opacity = on ? "1" : "0";
+        const img = s.querySelector("[data-slide-img]");
+        if (img) img.style.transform = on ? "scale(1.09)" : "scale(1)";
+      });
+      dots.forEach((d, k) => { d.style.background = k === i ? "#D02053" : "rgba(255,255,255,0.3)"; });
+      if (counter) counter.textContent = "0" + (i + 1) + " / 0" + slides.length;
+    };
+    show(0);
+    let timer = setInterval(() => show(i + 1), 5000);
+    const jump = n => { clearInterval(timer); show(n); timer = setInterval(() => show(i + 1), 5000); };
+    dots.forEach((d, k) => d.addEventListener("click", () => jump(k)));
+    const prev = document.querySelector('[data-nav="prev"]');
+    const next = document.querySelector('[data-nav="next"]');
+    if (prev) prev.addEventListener("click", () => jump(i - 1));
+    if (next) next.addEventListener("click", () => jump(i + 1));
+    this._carouselTimer = () => clearInterval(timer);
+  }
+  componentWillUnmount() {
+    window.removeEventListener("scroll", this._onScroll);
+    window.removeEventListener("scroll", this._onPills);
+    if (this._carouselTimer) this._carouselTimer();
+  }
+}
+
+</script>
+</body>
+</html><footer style="position:relative; width:100%; background:#00304f; overflow:hidden;">
+    <span style="position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:center; overflow:hidden; pointer-events:none;">
+      <span data-baseline="1" style="display:block; width:min(92vw,1500px); transform:translateY(48%); transition:transform 1.6s cubic-bezier(.16,.84,.24,1);">
+        <img src="brand/bricel-wordmark-white.png" alt="" style="display:block; width:100%; height:auto; opacity:0.07;">
+      </span>
+    </span>
+
+    <div style="position:relative; display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:56px 64px; padding:96px 64px 72px;">
+      <div style="display:flex; flex-direction:column; gap:30px; align-items:flex-start;">
+        <img data-reveal="1" src="brand/bricel-wordmark-white.png" alt="Bricel" style="display:block; height:40px; width:auto;">
+        <h2 data-mask="1" style="margin:0; max-width:22ch; font-size:clamp(22px,2.38vw,34px); line-height:1.1; letter-spacing:-0.035em; font-weight:700; color:#fff; text-wrap:pretty;">Let’s make something worth watching.</h2>
+        <a href="contact" data-liquid="1" data-reveal="3" style="position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:14px; border:1px solid rgba(255,255,255,0.45); border-radius:999px; padding:22px 40px; font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#fff; transition:color .45s ease, border-color .45s ease;" style-hover="color:#00304f; border-color:#fff;">
+          <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#fff; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+          <span style="position:relative;">Start a project</span>
+          <span style="position:relative; width:9px; height:9px; border-radius:999px; background:#D02053; display:block;"></span>
+        </a>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:36px 32px; padding-top:6px;">
+        <sc-for list="{{ footerCols }}" as="c" hint-placeholder-count="3">
+          <div data-reveal="2" style="display:flex; flex-direction:column; gap:18px;">
+            <span style="font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(245,247,248,0.7);">{{ c.title }}</span>
+            <div style="display:flex; flex-direction:column; gap:12px; align-items:flex-start;">
+              <sc-for list="{{ c.links }}" as="l" hint-placeholder-count="4">
+                <a href="{{ l.href }}" data-footlink="1" style="position:relative; font-size:14px; font-weight:500; color:rgba(245,247,248,0.78); transition:color .4s ease;" style-hover="color:#fff;">
+                  <span>{{ l.label }}</span>
+                  <span data-footlink-rule="1" style="position:absolute; left:0; right:0; bottom:-4px; height:1px; background:#D02053; transform:scaleX(0); transform-origin:left; transition:transform .5s cubic-bezier(.16,.84,.24,1);"></span>
+                </a>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px; padding:34px 64px 46px; border-top:1px solid rgba(255,255,255,0.14);">
+      <sc-for list="{{ footerFacts }}" as="d" hint-placeholder-count="4">
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <span style="font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(245,247,248,0.7);">{{ d.label }}</span>
+          <a href="{{ d.href }}" style="font-size:clamp(14px,1.02vw,17px); font-weight:600; letter-spacing:-0.015em; line-height:1.45; color:#fff; text-wrap:pretty;" style-hover="color:#8DD8F8;">{{ d.value }}</a>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="position:relative; display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; padding:26px 64px 5px; border-top:1px solid rgba(255,255,255,0.14);">
+      <div style="display:flex; align-items:center; gap:26px; flex-wrap:wrap;">
+        <span style="font-size:13px; color:rgba(245,247,248,0.62);">© 2026 Bricel Limited</span>
+        <span style="font-size:13px; color:rgba(245,247,248,0.62);">All rights reserved</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
+          <a href="{{ s.href }}" data-liquid="1" style="position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.35); border-radius:999px; padding:12px 22px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#fff; transition:color .45s ease, border-color .45s ease;" style-hover="color:#00304f; border-color:#fff;">
+            <span data-liquid-fill="1" style="position:absolute; left:-60%; width:220%; bottom:0; height:240%; border-radius:50% 50% 0 0 / 26% 26% 0 0; background:#fff; transform:translateY(102%); transition:transform 1.5s cubic-bezier(.3,.75,.25,1); pointer-events:none;"></span>
+            <span style="position:relative;">{{ s.label }}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+
+  </footer>
+
+  </div>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { q: 0 };
+  renderVals() {
+    const quotes = [
+      { text: "We have worked with Bricel, they know their craft.", author: "Veronica", org: "KiBO" },
+      { text: "Bricel team are professionals and deliver value.", author: "Lawrence", org: "Magnum Media" }
+    ];
+    const i = this.state.q % quotes.length;
+    const nx = (i + 1) % quotes.length;
+    const clients = ["Strategic Communication","Photography & Filming","Branding & Graphic Design","Digital Marketing/Media","Web Design & Development","Printing & Advertising","Advocacy & Publicity","Training & Consulting"];
+    return {
+      dotsGrid: [1,2,3,4,5,6,7,8,9],
+      footerSocials: [
+        { label: "Twitter", href: "https://twitter.com" },
+        { label: "Instagram", href: "https://instagram.com" },
+        { label: "YouTube", href: "https://youtube.com" }
+      ],
+      heroWords: [1,2,3,4,5,6],
+      quote: quotes[i].text,
+      author: quotes[i].author,
+      org: quotes[i].org,
+      nextQuote: quotes[nx].text,
+      pillsA: [1,2,3,4].map(n => "https://picsum.photos/seed/bricel-pa" + n + "/600/900"),
+      pillsB: [1,2,3,4].map(n => "https://picsum.photos/seed/bricel-pb" + n + "/600/900"),
+      clientLogos: [...Array(2)].flatMap(() => ["KiBO", "Magnum Media", "Client logo", "Client logo", "Client logo", "Client logo", "Client logo"]),
+      reasons: [
+        { title: "We Focus on Results", body: "We don't simply produce content; we create communication solutions that help organizations build trust, inspire action, and achieve their goals." },
+        { title: "We Understand Development and Business", body: "Our experience working with NGOs, businesses, institutions, and entrepreneurs enables us to create content that speaks to diverse audiences." },
+        { title: "We Tell Stories That Matter", body: "From documenting community transformation to building corporate brands, we believe every story deserves to be told with excellence." },
+        { title: "We Partner for Long-Term Success", body: "We work closely with our clients, becoming trusted partners committed to helping them grow and succeed." }
+      ],
+      services: [
+        ["Strategic Communication", "Align your communication efforts to strengthen stakeholder engagement and achieve your organizational goals.", "strategic-communication"],
+        ["Photography & Filming", "Capture authentic stories and create compelling visual content that resonates with audiences and showcases your impact.", "photography-filming"],
+        ["Branding & Graphic Design", "Build a distinctive and professional identity that makes your organization stand out and builds trust and credibility.", "branding-graphic-design"],
+        ["Digital Marketing / Media", "Grow your online presence and connect with the people who matter most to your business.", "digital-marketing-media"],
+        ["Web Design & Development", "Create user-friendly websites that communicate clearly and convert visitors into customers.", "web-design-development"],
+        ["Printing & Advertising", "Bring your brand to life with high-quality print materials and creative advertising solutions.", "printing-advertising"]
+      ].map(([title, body, slug], i) => ({
+        title, body,
+        num: "00" + (i + 1),
+        href: "services/" + slug,
+        img: "https://picsum.photos/seed/bricel-s" + (i + 1) + "/700/440"
+      })),
+      capChips: [...Array(4)].flatMap(() => [
+        ["Strategic Communication","strategic-communication"],["Photography","photography-filming"],["Filming","photography-filming"],
+        ["Branding","branding-graphic-design"],["Graphic Design","branding-graphic-design"],["Digital Media","digital-marketing-media"]
+      ]).map(([label, slug]) => ({ label, href: "services/" + slug })),
+      capChipsAlt: [...Array(4)].flatMap(() => [
+        ["Web Design","web-design-development"],["Development","web-design-development"],["Printing","printing-advertising"],
+        ["Advertising","printing-advertising"],["Advocacy & Publicity","strategic-communication"],["Training","training"],["Consulting","consulting"]
+      ]).map(([label, slug]) => ({ label, href: "services/" + slug })),
+      featured: [
+        { title: "Health programme documentary", tag: "Photography & Filming", href: "work/health-programme-documentary", src: "https://picsum.photos/seed/bricel-f1/1800/1120" },
+        { title: "Annual report & impact story", tag: "Strategic Communication", href: "work/annual-report-impact-story", src: "https://picsum.photos/seed/bricel-f2/1800/1120" },
+        { title: "Brand identity system", tag: "Branding & Graphic Design", href: "work/brand-identity-system", src: "https://picsum.photos/seed/bricel-f3/1800/1120" },
+        { title: "Launch campaign & print", tag: "Printing & Advertising", href: "work/launch-campaign-print", src: "https://picsum.photos/seed/bricel-f4/1800/1120" }
+      ],
+      workGrid: [
+        ["Health programme documentary", "Film"],
+        ["Annual report photography", "Photography"],
+        ["Brand identity system", "Branding"],
+        ["Community impact story", "Film"],
+        ["Corporate portraits", "Photography"],
+        ["Campaign print collateral", "Printing"],
+        ["Launch event coverage", "Events"],
+        ["Digital campaign assets", "Digital media"],
+        ["Website & platform design", "Web"],
+        ["Training documentation", "Training"],
+        ["Advocacy publicity", "Advocacy"],
+        ["Product & studio shoot", "Photography"]
+      ].map(([title, tag], i) => ({
+        title, tag,
+        src: "https://picsum.photos/seed/bricel-w" + (i + 1) + "/900/700"
+      })),
+      socials: ["Twitter", "Instagram", "YouTube"],
+      slides: [
+        { label: "Field documentary" },
+        { label: "Portrait session" },
+        { label: "Brand & print" },
+        { label: "Event coverage" }
+      ],
+      marqueeItems: [...clients, ...clients],
+      capabilities: ["Strategic Communication", "Photography & Filming", "Branding & Design", "Digital Marketing/Media"],
+      proofPoints: [
+        { n: 1, text: "Build a credible and memorable brand." },
+        { n: 2, text: "Tell stories that inspire and influence." },
+        { n: 3, text: "Reach and engage the right audiences." }
+      ],
+      pillars: [
+        { tag: "Communicate", title: "Media", body: "Bringing your ideas to life with influence and reach — film, photography, design and digital." },
+        { tag: "Learn", title: "Training", body: "Practical skills for strategic positioning and innovative solutions." },
+        { tag: "Advise", title: "Consulting", body: "Maximize your opportunities with expert insights and tailored strategies." }
+      ]
+    };
+  }
+  componentDidMount() {
+    const root = this.el || document;
+    const reveals = Array.from(document.querySelectorAll("[data-reveal]"));
+    reveals.forEach(el => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(26px)";
+      el.style.transition = "opacity .8s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)";
+      el.style.transitionDelay = (parseInt(el.getAttribute("data-reveal"), 10) - 1) * 90 + "ms";
+    });
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = "1";
+          e.target.style.transform = "translateY(0)";
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    this._initCarousel();
+    this._initExpandRows();
+    this._initHScroll();
+    const ghost = document.querySelector("[data-ghost-word]");
+    if (ghost) {
+      const gio = new IntersectionObserver(es => es.forEach(e => {
+        ghost.style.transform = e.isIntersecting ? "translateY(0)" : "translateY(100%)";
+      }), { threshold: 0.35 });
+      gio.observe(ghost.parentElement);
+    }
+    this._initQuotes();
+    this._hydrateImages();
+
+    this._px = Array.from(document.querySelectorAll("[data-parallax]"));
+    this._onScroll = () => {
+      const vh = window.innerHeight;
+      this._px.forEach(el => {
+        const r = el.getBoundingClientRect();
+        const mid = r.top + r.height / 2 - vh / 2;
+        el.style.transform = "translate3d(0," + (-mid * parseFloat(el.getAttribute("data-parallax"))).toFixed(1) + "px,0)";
+      });
+    };
+    this._pillCols = Array.from(document.querySelectorAll("[data-pillcol]"));
+    this._onPills = () => {
+      const vh = window.innerHeight;
+      this._pillCols.forEach(col => {
+        const host = col.parentElement;
+        const r = host.getBoundingClientRect();
+        let p = (vh - r.top) / (vh + r.height);
+        p = Math.max(0, Math.min(1, p));
+        const range = 240;
+        const dir = col.getAttribute("data-pillcol") === "up" ? -1 : 1;
+        col.style.transform = "translate3d(0," + (dir * (p - 0.5) * 2 * range).toFixed(1) + "px,0)";
+      });
+    };
+    window.addEventListener("scroll", this._onPills, { passive: true });
+    this._onPills();
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+    this._onScroll();
+  }
+  _initQuotes() {
+    const avatars = ["https://picsum.photos/seed/bricel-av1/200/200", "https://picsum.photos/seed/bricel-av2/200/200"];
+    const paintAvatar = () => {
+      const el = document.querySelector("[data-avatar]");
+      if (el) el.src = avatars[this.state.q % avatars.length];
+    };
+    paintAvatar();
+    this._paintAvatar = paintAvatar;
+    const stages = Array.from(document.querySelectorAll("[data-quote-stage]"));
+    document.querySelectorAll("[data-quote-nav]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (this._rolling) return;
+        this._rolling = true;
+        const dir = btn.getAttribute("data-quote-nav") === "next" ? 1 : -1;
+        stages.forEach(el => {
+          el.style.transition = "transform .42s cubic-bezier(.5,0,.75,0), opacity .42s ease";
+          el.style.transform = "translateY(" + (dir * -70) + "px)";
+          el.style.opacity = "0";
+        });
+        setTimeout(() => {
+          this.setState(s => ({ q: (s.q + dir + 200) % 200 }), () => {
+            paintAvatar();
+            stages.forEach(el => {
+              el.style.transition = "none";
+              el.style.transform = "translateY(" + (dir * 70) + "px)";
+              el.style.opacity = "0";
+              void el.offsetHeight;
+              getComputedStyle(el).transform;
+            });
+            setTimeout(() => {
+              stages.forEach(el => {
+                el.style.transition = "transform .6s cubic-bezier(.16,.84,.24,1), opacity .6s ease";
+                el.style.transform = "translateY(0)";
+                el.style.opacity = "1";
+              });
+              setTimeout(() => { this._rolling = false; }, 620);
+            }, 20);
+          });
+        }, 430);
+      });
+    });
+  }
+  componentDidUpdate() { if (this._paintAvatar) this._paintAvatar(); }
+  _initHScroll() {
+    document.querySelectorAll("[data-hscroll]").forEach(row => {
+      const cards = Array.from(row.querySelectorAll("[data-hcard]"));
+      const fills = Array.from(row.querySelectorAll("[data-hfill]"));
+      const paint = () => {
+        const max = row.scrollWidth - row.clientWidth;
+        const p = max > 0 ? row.scrollLeft / max : 0;
+        fills.forEach((f, i) => {
+          const v = i === 0 ? 1 : Math.max(0, Math.min(1, p * (fills.length - 1) - (i - 1)));
+          f.style.width = (v * 100).toFixed(2) + "%";
+        });
+        cards.forEach(c => { c.style.opacity = "1"; });
+      };
+      row.addEventListener("scroll", paint, { passive: true });
+      row.addEventListener("wheel", e => {
+        const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        const max = row.scrollWidth - row.clientWidth;
+        const next = row.scrollLeft + d;
+        if (next > 0 && next < max) e.preventDefault();
+        row.scrollLeft = next;
+      }, { passive: false });
+      paint();
+      setTimeout(paint, 400);
+    });
+  }
+  _hydrateImages() {
+    const load = () => document.querySelectorAll("img[data-src]").forEach(img => {
+      const src = img.getAttribute("data-src");
+      if (src && src.indexOf("{{") === -1 && img.src !== src) img.src = src;
+    });
+    load();
+    setTimeout(load, 300);
+  }
+  _initExpandRows() {
+    document.querySelectorAll("[data-expand-row]").forEach(row => {
+      const items = Array.from(row.querySelectorAll("[data-expand]"));
+      const reset = () => items.forEach(it => { it.style.flexGrow = "1"; });
+      items.forEach(it => {
+        const badge = it.querySelector("[data-more]");
+        it.addEventListener("mouseenter", () => {
+          items.forEach(o => { o.style.flexGrow = o === it ? "2.4" : "0.55"; });
+        });
+        const zone = it.querySelector("[data-more-zone]") || it;
+        zone.addEventListener("mouseenter", () => {
+          if (badge) { badge.style.opacity = "0.82"; badge.style.transform = "translate(-50%,-50%) scale(1)"; }
+        });
+        zone.addEventListener("mouseleave", () => {
+          if (badge) { badge.style.opacity = "0"; badge.style.transform = "translate(-50%,-50%) scale(.5)"; }
+        });
+        zone.addEventListener("mousemove", e => {
+          if (!badge) return;
+          const r = zone.getBoundingClientRect();
+          badge.style.left = (e.clientX - r.left) + "px";
+          badge.style.top = (e.clientY - r.top) + "px";
+        });
+        it.addEventListener("mouseleave", () => {
+          reset();
+          if (badge) { badge.style.opacity = "0"; badge.style.transform = "translate(-50%,-50%) scale(.5)"; }
+        });
+      });
+      row.addEventListener("mouseleave", reset);
+    });
+    document.querySelectorAll("[data-service-row]").forEach(row => {
+      const photo = row.querySelector("[data-row-photo]");
+      const shifts = Array.from(row.querySelectorAll("[data-row-shift]"));
+      const title = row.querySelector("[data-row-title]");
+      row.addEventListener("mouseenter", () => {
+        if (photo) { photo.style.clipPath = "inset(0 0 0 0)"; photo.style.transform = "translate(20px,-50%)"; }
+        shifts.forEach(el => { el.style.transform = "translateX(202px)"; });
+        if (title) title.style.color = "#D02053";
+      });
+      row.addEventListener("mouseleave", () => {
+        if (photo) { photo.style.clipPath = "inset(0 100% 0 0)"; photo.style.transform = "translate(0,-50%)"; }
+        shifts.forEach(el => { el.style.transform = "translateX(0)"; });
+        if (title) title.style.color = "#00416A";
+      });
+    });
+    document.querySelectorAll("[data-touch]").forEach(el => {
+      const track = el.querySelector("[data-touch-track]");
+      const at = el.querySelector("[data-touch-at]");
+      el.addEventListener("mouseenter", () => {
+        if (track) track.style.transform = "translateY(-140px)";
+        if (at) at.style.transform = "scale(1.12)";
+      });
+      el.addEventListener("mouseleave", () => {
+        if (track) track.style.transform = "translateY(0px)";
+        if (at) at.style.transform = "scale(1)";
+      });
+    });
+    document.querySelectorAll("[data-chip]").forEach(chip => {
+      const strip = chip.parentElement;
+      chip.addEventListener("mouseenter", () => { strip.style.animationPlayState = "paused"; });
+      chip.addEventListener("mouseleave", () => { strip.style.animationPlayState = "running"; });
+    });
+    document.querySelectorAll("[data-liquid]").forEach(btn => {
+      const fill = btn.querySelector("[data-liquid-fill]");
+      if (!fill) return;
+      btn.addEventListener("mouseenter", () => { fill.style.transform = "translateY(0)"; });
+      btn.addEventListener("mouseleave", () => { fill.style.transform = "translateY(102%)"; });
+    });
+  }
+  _initCarousel() {
+    const wrap = document.querySelector("[data-carousel]");
+    if (!wrap) return;
+    const slides = Array.from(wrap.querySelectorAll("[data-slide]"));
+    const dots = Array.from(document.querySelectorAll("[data-dot]"));
+    const counter = document.querySelector("[data-counter]");
+    if (!slides.length) return;
+const photos = [
+      "https://picsum.photos/seed/bricel-field/1600/1000",
+      "https://picsum.photos/seed/bricel-portrait/1600/1000",
+      "https://picsum.photos/seed/bricel-print/1600/1000",
+      "https://picsum.photos/seed/bricel-event/1600/1000"
+    ];
+    slides.forEach((s, i) => {
+      const img = s.querySelector("[data-slide-img]");
+      if (img) {
+        img.style.backgroundImage = "url('" + photos[i % photos.length] + "')";
+        img.style.backgroundSize = "cover";
+        img.style.backgroundPosition = "center";
+      }
+    });
+    let i = 0;
+    const show = n => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        const on = k === i;
+        s.style.opacity = on ? "1" : "0";
+        const img = s.querySelector("[data-slide-img]");
+        if (img) img.style.transform = on ? "scale(1.09)" : "scale(1)";
+      });
+      dots.forEach((d, k) => { d.style.background = k === i ? "#D02053" : "rgba(255,255,255,0.3)"; });
+      if (counter) counter.textContent = "0" + (i + 1) + " / 0" + slides.length;
+    };
+    show(0);
+    let timer = setInterval(() => show(i + 1), 5000);
+    const jump = n => { clearInterval(timer); show(n); timer = setInterval(() => show(i + 1), 5000); };
+    dots.forEach((d, k) => d.addEventListener("click", () => jump(k)));
+    const prev = document.querySelector('[data-nav="prev"]');
+    const next = document.querySelector('[data-nav="next"]');
+    if (prev) prev.addEventListener("click", () => jump(i - 1));
+    if (next) next.addEventListener("click", () => jump(i + 1));
+    this._carouselTimer = () => clearInterval(timer);
+  }
+  componentWillUnmount() {
+    window.removeEventListener("scroll", this._onScroll);
+    window.removeEventListener("scroll", this._onPills);
+    if (this._carouselTimer) this._carouselTimer();
+  }
+}
+
+</script>
+</body>
+</html>
