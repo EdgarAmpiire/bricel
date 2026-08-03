@@ -45,7 +45,10 @@ export default function Hero() {
 
         <div className="flex flex-1 items-center overflow-hidden">
           <Marquee direction="marqueeHero" duration={60} gapClassName="gap-24" className="w-full">
-            <span className="whitespace-nowrap text-hero font-extrabold text-white">
+            <span
+              className="whitespace-nowrap font-extrabold leading-none tracking-[-0.05em] text-white"
+              style={{ fontSize: "166px" }}
+            >
               {heroCopy.marqueeWord}
             </span>
           </Marquee>
@@ -64,7 +67,7 @@ export default function Hero() {
             ))}
           </Reveal>
           <Reveal index={2} className="flex max-w-[520px] flex-col gap-3 justify-self-end text-left">
-            <h2 className="m-0 text-[30px] font-bold leading-[1.2] tracking-[-0.025em] text-white">
+            <h2 className="m-0 text-[26px] font-bold leading-[1.2] tracking-[-0.025em] text-white">
               {heroCopy.headline}
             </h2>
             <p className="m-0 text-xs uppercase tracking-label text-bone/[82%]">{heroCopy.subline}</p>

@@ -1,128 +1,163 @@
 import { useEffect, useRef, useState } from "react";
-import { footer, socialLinks } from "../data/content";
+import { Link } from "react-router-dom";
+import { footerCols, footerFacts, footerCopy, footerBottom, contactPanelSocials } from "../data/shared";
 import ArcFillButton from "./primitives/ArcFillButton";
 import Reveal from "./primitives/Reveal";
+import Mask from "./primitives/Mask";
+import { prefersReducedMotion } from "../lib/reducedMotion";
 
-export default function SiteFooter({
-  strapline = footer.strapline,
-  copyright = footer.copyright,
-  location = footer.location,
-}) {
-  const ghostWrapRef = useRef(null);
+function FootLink({ href, label }) {
+  const internal = href.startsWith("/");
+  const Tag = internal ? Link : "a";
+  const linkProps = internal ? { to: href } : { href };
+  return (
+    <Tag
+      {...linkProps}
+      className="group relative text-[14px] font-medium text-bone/[78%] transition-colors duration-[400ms] hover:text-white"
+    >
+      <span>{label}</span>
+      <span
+        aria-hidden="true"
+        className="absolute -bottom-1 left-0 right-0 h-px origin-left scale-x-0 bg-crimson transition-transform duration-500 ease-glide group-hover:scale-x-100"
+      />
+    </Tag>
+  );
+}
+
+export default function SiteFooter() {
+  const footerRef = useRef(null);
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    const node = ghostWrapRef.current;
-    if (!node) return undefined;
+    const node = footerRef.current;
+    if (!node || prefersReducedMotion()) return undefined;
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
-      threshold: 0.35,
+      threshold: 0.2,
     });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
+  const reduced = prefersReducedMotion();
+  const baselineY = reduced || inView ? "22%" : "48%";
+
   return (
-    <footer className="relative w-full overflow-hidden bg-navy-deep pt-[104px]">
+    <footer ref={footerRef} className="relative w-full overflow-hidden bg-navy-deep">
       <span
-        ref={ghostWrapRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 flex justify-center overflow-hidden"
-        style={{ bottom: "-42px", height: "30vw", maxHeight: "420px" }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center overflow-hidden"
       >
         <span
-          className="block whitespace-nowrap font-extrabold text-white/[.045]"
+          className="block"
           style={{
-            fontSize: "min(40vw, 560px)",
-            lineHeight: 0.74,
-            letterSpacing: "-0.05em",
-            transform: inView ? "translateY(0)" : "translateY(100%)",
-            transition: "transform 1.4s cubic-bezier(.16,.84,.24,1)",
+            width: "min(92vw, 1500px)",
+            transform: `translateY(${baselineY})`,
+            transition: reduced ? "none" : "transform 1.6s cubic-bezier(.16,.84,.24,1)",
           }}
         >
-          bricel
+          <img src="/brand/bricel-wordmark-white.png" alt="" className="block h-auto w-full opacity-[0.07]" />
         </span>
       </span>
 
-      <div className="relative px-16">
-        <Reveal index={0} className="flex items-start gap-14">
-          <a href="/" className="flex items-center gap-[9px]">
-            <span className="text-[30px] font-bold leading-none tracking-[-0.045em] text-white">bricel</span>
-            <span className="mb-3 block h-[9px] w-[9px] rounded-full bg-crimson" aria-hidden="true" />
-          </a>
-          <p className="m-0 max-w-[340px] text-xs font-semibold uppercase leading-[1.9] tracking-label text-bone/[72%]">
-            {strapline}
-          </p>
-        </Reveal>
-
-        <Reveal index={1}>
-          <a
-            href={`mailto:${footer.email}`}
-            className="group relative mt-11 inline-flex items-stretch gap-[26px] text-call font-extrabold text-white"
-          >
-            <span className="block overflow-hidden" style={{ height: "1.06em" }}>
-              <span
-                className="block transition-transform duration-[.85s] ease-glide group-hover:-translate-y-1/2"
-              >
-                <span className="block whitespace-nowrap" style={{ height: "1.06em", lineHeight: "1.06em" }}>
-                  {footer.getInTouch}
-                </span>
-                <span
-                  className="block whitespace-nowrap text-sky"
-                  style={{ height: "1.06em", lineHeight: "1.06em" }}
-                >
-                  {footer.getInTouch}
-                </span>
-              </span>
-            </span>
-            <span
-              className="flex items-center justify-center px-[6px] leading-none text-crimson transition-transform duration-[.9s] ease-glide group-hover:scale-[1.12]"
-              style={{ height: "1.06em" }}
-            >
-              @
-            </span>
-          </a>
-        </Reveal>
-
-        <Reveal index={2} className="mt-[46px] flex flex-wrap items-center justify-between gap-12 pb-16">
-          <div className="flex flex-wrap items-center gap-[74px]">
-            <a
-              href={`mailto:${footer.email}`}
-              className="font-semibold tracking-[-0.03em] text-bone/50 transition-colors duration-300 hover:text-white"
-              style={{ fontSize: "clamp(20px,2.6vw,38px)" }}
-            >
-              {footer.email}
-            </a>
-            <a
-              href={`tel:${footer.phone.replace(/\s/g, "")}`}
-              className="font-semibold tracking-[-0.03em] text-bone/50 transition-colors duration-300 hover:text-white"
-              style={{ fontSize: "clamp(20px,2.6vw,38px)" }}
-            >
-              {footer.phone}
-            </a>
-          </div>
-
-          <div className="flex gap-3">
-            {socialLinks.map((s) => (
-              <ArcFillButton key={s.label} href={s.href} variant="white" size="sm">
-                {s.label}
-              </ArcFillButton>
-            ))}
-          </div>
-        </Reveal>
-      </div>
-
-      <div className="relative flex items-center justify-between gap-8 border-t border-white/[14%] px-16 py-[30px] text-[15px] text-bone/50">
-        <span>{copyright}</span>
-        <span>{location}</span>
-      </div>
-
-      <a
-        href="#top"
-        className="absolute bottom-[112px] right-0 flex items-center gap-3 px-[22px] py-[18px] text-xs font-semibold uppercase tracking-[0.18em] text-crimson transition-colors duration-300 hover:text-white"
-        style={{ writingMode: "vertical-rl" }}
+      <div
+        className="relative grid gap-x-16 gap-y-14 px-16 pb-[72px] pt-24"
+        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))" }}
       >
-        Back to top <span className="text-[15px]">↑</span>
-      </a>
+        <div className="flex flex-col items-start gap-[30px]">
+          <Reveal
+            index={0}
+            as="img"
+            src="/brand/bricel-wordmark-white.png"
+            alt="Bricel"
+            className="block h-10 w-auto"
+          />
+          <Mask index={0} className="max-w-[22ch]" as="h2">
+            <span
+              className="m-0 block font-bold text-white"
+              style={{
+                fontSize: "clamp(22px,2.38vw,34px)",
+                lineHeight: 1.1,
+                letterSpacing: "-0.035em",
+                textWrap: "pretty",
+              }}
+            >
+              {footerCopy.heading}
+            </span>
+          </Mask>
+          <Reveal index={2}>
+            <ArcFillButton
+              href={footerCopy.cta.href}
+              variant="white"
+              padding="22px 40px"
+              fontSize="12px"
+              tracking="0.16em"
+              dotSize={9}
+              gap="14px"
+            >
+              {footerCopy.cta.label}
+            </ArcFillButton>
+          </Reveal>
+        </div>
+
+        <div
+          className="grid gap-x-8 gap-y-9 pt-1.5"
+          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))" }}
+        >
+          {footerCols.map((col) => (
+            <Reveal index={1} key={col.title} className="flex flex-col gap-[18px]">
+              <span className="text-[11px] font-semibold uppercase tracking-eyebrow text-bone/70">{col.title}</span>
+              <div className="flex flex-col items-start gap-3">
+                {col.links.map((l) => (
+                  <FootLink key={l.label} href={l.href} label={l.label} />
+                ))}
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
+      <div className="relative grid grid-cols-2 gap-8 border-t border-white/[14%] px-16 pb-[46px] pt-[34px] sm:grid-cols-4">
+        {footerFacts.map((d) => (
+          <div key={d.label} className="flex flex-col gap-[9px]">
+            <span className="text-[11px] font-semibold uppercase tracking-eyebrow text-bone/70">{d.label}</span>
+            <a
+              href={d.href}
+              className="font-semibold text-white transition-colors duration-300 hover:text-sky"
+              style={{
+                fontSize: "clamp(14px,1.02vw,17px)",
+                letterSpacing: "-0.015em",
+                lineHeight: 1.45,
+                textWrap: "pretty",
+              }}
+            >
+              {d.value}
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <div className="relative flex flex-wrap items-center justify-between gap-8 border-t border-white/[14%] px-16 pb-[5px] pt-[26px]">
+        <div className="flex flex-wrap items-center gap-[26px]">
+          <span className="text-[13px] text-bone/[62%]">{footerBottom.copyright}</span>
+          <span className="text-[13px] text-bone/[62%]">{footerBottom.rights}</span>
+        </div>
+        <div className="flex flex-wrap gap-[10px]">
+          {contactPanelSocials.map((s) => (
+            <ArcFillButton
+              key={s.label}
+              href={s.href}
+              variant="white"
+              showDot={false}
+              padding="12px 22px"
+              fontSize="11px"
+              tracking="0.12em"
+              gap="0px"
+            >
+              {s.label}
+            </ArcFillButton>
+          ))}
+        </div>
+      </div>
     </footer>
   );
 }

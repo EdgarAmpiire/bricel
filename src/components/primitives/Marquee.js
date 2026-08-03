@@ -1,7 +1,10 @@
+import { prefersReducedMotion } from "../../lib/reducedMotion";
+
 /**
  * Infinite horizontal marquee: duplicates its children once so the
  * translateX(-50%) loop is seamless. `paused` lets a parent stop the
- * strip (e.g. while a chip inside it is hovered).
+ * strip (e.g. while a chip inside it is hovered). Always paused under
+ * prefers-reduced-motion.
  */
 const ANIMATION_CLASS = {
   marquee: "animate-marquee",
@@ -24,7 +27,7 @@ export default function Marquee({
         className={`flex w-max ${gapClassName} ${ANIMATION_CLASS[direction]}`}
         style={{
           animationDuration: `${duration}s`,
-          animationPlayState: paused ? "paused" : "running",
+          animationPlayState: paused || prefersReducedMotion() ? "paused" : "running",
         }}
       >
         <div className={`flex w-max ${gapClassName} shrink-0`}>{children}</div>

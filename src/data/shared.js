@@ -6,6 +6,7 @@ export const innerNav = [
   { key: "about-us", label: "About", href: "/about-us" },
   { key: "services", label: "Services", href: "/services" },
   { key: "work", label: "Work", href: "/work" },
+  { key: "team", label: "Team", href: "/team" },
   { key: "contact", label: "Contact", href: "/contact" },
 ];
 
@@ -35,28 +36,59 @@ export const contactPanelCopy = {
 
 export const briefCta = { label: "Send us a brief", href: "/contact" };
 
-export const footerSocials = [
-  { label: "Twitter", href: "https://twitter.com/bricellimited" },
-  { label: "Instagram", href: "https://www.instagram.com/bricellimited" },
-  { label: "YouTube", href: "https://www.youtube.com/@bricellimited" },
-];
-
-export const footerVariants = {
-  home: {
-    strapline: "We communicate with purpose and partner with our clients for the long term",
-    copyright: "Copyright © 2026 Bricel Enterprise Ltd. All Rights Reserved",
-    location: "Ntinda, Kampala · Uganda",
-  },
-  inner: {
-    strapline: "Brands that are simple, attractive and sell — promoted strategically, so they deliver value",
-    copyright: "Copyright © 2026 Bricel Limited. All Rights Reserved",
-    location: "Plot 668 Kayondo Road, P.O. Box 19, Ntinda · Kampala",
-  },
+export const footerCopy = {
+  heading: "Let’s make something worth watching.",
+  cta: { label: "Start a project", href: "/contact" },
 };
 
-export const getInTouch = "GET IN TOUCH";
-export const email = "info@bricellimited.com";
-export const phone = "+256 753 330 288";
+export const footerCols = [
+  {
+    title: "Pages",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "About us", href: "/about-us" },
+      { label: "Our work", href: "/work" },
+      { label: "Our team", href: "/team" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Services",
+    links: [
+      { label: "Strategic communication", href: "/services" },
+      { label: "Photography & filming", href: "/services" },
+      { label: "Branding & graphic design", href: "/services" },
+      { label: "Digital marketing", href: "/services" },
+      { label: "Web & printing", href: "/services" },
+    ],
+  },
+  {
+    title: "Elsewhere",
+    links: [
+      { label: "Instagram", href: "https://www.instagram.com/bricellimited" },
+      { label: "Facebook", href: "https://www.facebook.com/bricellimited" },
+      { label: "Twitter", href: "https://twitter.com/bricellimited" },
+      { label: "YouTube", href: "https://www.youtube.com/@bricellimited" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/bricellimited" },
+    ],
+  },
+];
+
+export const footerFacts = [
+  { label: "Email", value: "info@bricellimited.com", href: "mailto:info@bricellimited.com" },
+  { label: "Phone", value: "+256 753 330 288", href: "tel:+256753330288" },
+  {
+    label: "Studio",
+    value: "Plot 668 Kayondo Road, Ntinda — Kampala",
+    href: "https://www.openstreetmap.org/?mlat=0.3496&mlon=32.6170#map=14/0.3496/32.6170",
+  },
+  { label: "Hours", value: "Mon – Fri, 8am – 5pm EAT", href: "/contact" },
+];
+
+export const footerBottom = {
+  copyright: "© 2026 Bricel Limited",
+  rights: "All rights reserved",
+};
 
 export const picsum = (seed, width, height) =>
   `https://picsum.photos/seed/${seed}/${width}/${height}`;

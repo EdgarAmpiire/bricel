@@ -60,17 +60,20 @@ function ServiceRow({ service, index }) {
             {service.number}
           </span>
           <span
-            className={`text-row font-bold transition-colors duration-[400ms] ${
+            className={`font-bold transition-colors duration-[400ms] ${
               hovered ? "text-crimson" : "text-navy"
             }`}
             style={{
+              fontSize: "clamp(24px,2.29vw,33px)",
+              lineHeight: 1.06,
+              letterSpacing: "-0.035em",
               transform: `translateX(${hovered ? shift : 0}px)`,
               transition: "transform .8s cubic-bezier(.2,.8,.2,1), color .4s ease",
             }}
           >
             {service.title}
           </span>
-          <p className="pl-[26px] text-[17px] leading-[1.65] text-slate">{service.description}</p>
+          <p className="pl-[26px] text-[16px] leading-[1.65] text-slate">{service.description}</p>
         </a>
       </div>
     </Reveal>
@@ -88,7 +91,7 @@ function ChipRow({ chips, direction, hue }) {
           href={chip.href}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className={`shrink-0 whitespace-nowrap rounded-full px-9 py-[19px] text-sm font-semibold uppercase tracking-label transition-colors duration-[350ms] ${
+          className={`shrink-0 whitespace-nowrap rounded-full px-9 py-[19px] text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors duration-[350ms] ${
             hue === "outline"
               ? "border border-navy/35 text-navy hover:border-navy hover:bg-navy hover:text-white"
               : "border border-navy bg-navy text-white hover:border-crimson hover:bg-crimson"
@@ -111,7 +114,12 @@ export default function ServicesList() {
               ({servicesEyebrow})
             </p>
           </Reveal>
-          <Reveal index={1} as="h2" className="m-0 text-section font-bold text-navy">
+          <Reveal
+            index={1}
+            as="h2"
+            className="m-0 font-bold text-navy"
+            style={{ fontSize: "clamp(34px,4.31vw,62px)", lineHeight: 0.98, letterSpacing: "-0.04em" }}
+          >
             {servicesHeading}
           </Reveal>
         </div>

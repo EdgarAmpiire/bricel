@@ -12,7 +12,12 @@ export default function AboutStatement() {
           </p>
         </Reveal>
 
-        <Reveal index={1} as="h2" className="m-0 max-w-[1120px] text-statement font-bold text-navy">
+        <Reveal
+          index={1}
+          as="h2"
+          className="m-0 max-w-[1120px] font-bold text-navy"
+          style={{ fontSize: "clamp(28px,3.13vw,45px)", lineHeight: 1.14, letterSpacing: "-0.035em" }}
+        >
           {aboutStatement.text.map((chunk, i) => (
             <span key={i} className={chunk.bold ? "text-crimson" : undefined}>
               {chunk.text}
@@ -21,7 +26,9 @@ export default function AboutStatement() {
         </Reveal>
 
         <Reveal index={3}>
-          <ArcFillButton href={aboutStatement.cta.href}>{aboutStatement.cta.label}</ArcFillButton>
+          <ArcFillButton href={aboutStatement.cta.href} fontSize="14px">
+            {aboutStatement.cta.label}
+          </ArcFillButton>
         </Reveal>
       </div>
     </section>

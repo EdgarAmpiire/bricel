@@ -53,7 +53,7 @@ function FeaturedCard({ project, flexGrow, onCardEnter, onCardLeave }) {
       </span>
       <span className="pointer-events-none flex min-h-[112px] flex-col justify-start gap-[7px] px-[26px]">
         <span className="text-xs uppercase tracking-[0.16em] text-crimson">{project.tag}</span>
-        <span className="line-clamp-2 text-card font-bold text-navy">{project.title}</span>
+        <span className="line-clamp-2 text-[25px] font-bold leading-[1.15] tracking-[-0.025em] text-navy">{project.title}</span>
       </span>
     </a>
   );

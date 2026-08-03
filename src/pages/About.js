@@ -7,7 +7,7 @@ import Mask from "../components/primitives/Mask";
 import Drift from "../components/primitives/Drift";
 import ArcFillButton from "../components/primitives/ArcFillButton";
 import Marquee from "../components/primitives/Marquee";
-import { unsplash, picsum, footerVariants } from "../data/shared";
+import { unsplash, picsum } from "../data/shared";
 import {
   hero,
   teamPhoto,
@@ -45,10 +45,10 @@ function ValueCard({ value, index }) {
         >
           {value.num}
         </span>
-        <h3 className="m-0 text-[clamp(22px,2.3vw,30px)] font-bold leading-[1.14] tracking-[-0.025em] text-navy">
+        <h3 className="m-0 text-[clamp(19px,1.89vw,26px)] font-bold leading-[1.14] tracking-[-0.025em] text-navy">
           {value.title}
         </h3>
-        <p className="m-0 text-base leading-[1.65] text-slate">{value.body}</p>
+        <p className="m-0 text-[15px] leading-[1.65] text-slate">{value.body}</p>
       </div>
     </Reveal>
   );
@@ -78,8 +78,8 @@ function StepRow({ step, index }) {
           className="flex flex-col gap-2 transition-transform duration-[800ms] ease-glide"
           style={{ transform: hovered ? "translateX(18px)" : "translateX(0)" }}
         >
-          <span className="text-[23px] font-semibold tracking-[-0.02em] text-white">{step.title}</span>
-          <span className="text-base leading-[1.65] text-bone/[68%]">{step.body}</span>
+          <span className="text-[20px] font-semibold tracking-[-0.02em] text-white">{step.title}</span>
+          <span className="text-[15px] leading-[1.65] text-bone/[68%]">{step.body}</span>
         </div>
       </div>
     </Reveal>
@@ -139,7 +139,7 @@ function TeamCard({ member, index }) {
       </span>
       <div className="flex flex-col gap-1.5">
         <span className="text-xs font-semibold uppercase tracking-[0.16em] text-crimson">{member.role}</span>
-        <span className="text-[22px] font-bold tracking-[-0.02em] text-navy">{member.name}</span>
+        <span className="text-[19px] font-bold tracking-[-0.02em] text-navy">{member.name}</span>
       </div>
     </Reveal>
   );
@@ -153,10 +153,17 @@ export default function About() {
       <PageHeader current="about-us" />
 
       <div className="flex flex-col items-center gap-[18px] px-11 pb-32 pt-[118px] text-center">
-        <Mask as="h1" index={0} className="m-0 text-pageTitle font-extrabold uppercase text-navy">
-          {hero.title}
-        </Mask>
-        <Mask as="div" index={1} className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-label text-slate-fog">
+        <Drift k={0.045}>
+          <Mask
+            as="h1"
+            index={0}
+            className="m-0 font-extrabold uppercase text-navy"
+            style={{ fontSize: "clamp(44px,9.02vw,121px)", lineHeight: 0.92, letterSpacing: "-0.05em" }}
+          >
+            {hero.title}
+          </Mask>
+        </Drift>
+        <Mask as="div" index={1} className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-slate-fog">
           <span>
             (<Link to="/" className="text-slate-fog hover:text-crimson">
               {hero.breadcrumb.home}
@@ -189,16 +196,16 @@ export default function About() {
           <Mask index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
             ({statement.eyebrow})
           </Mask>
-          <Mask as="h2" index={1} className="m-0 text-[clamp(34px,4.6vw,72px)] font-bold leading-none tracking-[-0.04em] text-navy">
+          <Mask as="h2" index={1} className="m-0 text-[clamp(29px,3.77vw,56px)] font-bold leading-none tracking-[-0.04em] text-navy">
             {statement.heading}
           </Mask>
         </div>
         <div className="flex flex-col gap-6 pt-2">
-          <Mask as="p" index={1} className="m-0 text-[clamp(21px,2.2vw,27px)] font-semibold leading-[1.45] tracking-[-0.02em] text-navy">
+          <Mask as="p" index={1} className="m-0 text-[clamp(18px,1.8vw,23px)] font-semibold leading-[1.45] tracking-[-0.02em] text-navy">
             {statement.lead}
           </Mask>
           {statement.paragraphs.map((p, i) => (
-            <Reveal key={i} index={i + 2} as="p" className="m-0 text-lg leading-[1.7] text-slate">
+            <Reveal key={i} index={i + 2} as="p" className="m-0 text-[17px] leading-[1.7] text-slate">
               {p}
             </Reveal>
           ))}
@@ -213,29 +220,29 @@ export default function About() {
       <div className="grid grid-cols-1 gap-[2px] bg-navy/[.14] md:grid-cols-2">
         <div className="flex flex-col gap-[22px] bg-navy px-16 py-[88px]">
           <span className="text-xs font-semibold uppercase tracking-eyebrow text-sky">({mission.eyebrow})</span>
-          <p className="m-0 text-[clamp(26px,3vw,40px)] font-bold leading-[1.28] tracking-[-0.03em] text-white">
+          <p className="m-0 text-[clamp(22px,2.46vw,34px)] font-bold leading-[1.28] tracking-[-0.03em] text-white">
             {mission.text}
           </p>
         </div>
         <div className="flex flex-col gap-[22px] bg-navy-deep px-16 py-[88px]">
           <span className="text-xs font-semibold uppercase tracking-eyebrow text-sky">({vision.eyebrow})</span>
-          <p className="m-0 text-[clamp(26px,3vw,40px)] font-bold leading-[1.28] tracking-[-0.03em] text-white">
+          <p className="m-0 text-[clamp(22px,2.46vw,34px)] font-bold leading-[1.28] tracking-[-0.03em] text-white">
             {vision.text}
           </p>
         </div>
       </div>
 
-      <div className="px-16 pb-24 pt-[118px]">
+      <div className="px-16 pb-[104px] pt-[118px]">
         <div className="flex flex-wrap items-end justify-between gap-12 pb-16">
           <div className="flex flex-col gap-5">
             <Reveal index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
               ({valuesSection.eyebrow})
             </Reveal>
-            <Mask as="h2" index={1} className="m-0 text-section font-bold text-navy">
+            <Mask as="h2" index={1} className="m-0 text-[clamp(34px,4.92vw,62px)] font-bold leading-[0.98] text-navy">
               {valuesSection.heading}
             </Mask>
           </div>
-          <Reveal index={1} as="p" className="m-0 max-w-[420px] text-[17px] leading-[1.7] text-slate">
+          <Reveal index={1} as="p" className="m-0 max-w-[420px] text-[16px] leading-[1.7] text-slate">
             {valuesSection.lead}
           </Reveal>
         </div>
@@ -252,7 +259,7 @@ export default function About() {
             <Reveal index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-sky">
               ({processSection.eyebrow})
             </Reveal>
-            <Mask as="h2" index={1} className="m-0 text-[clamp(36px,5vw,68px)] font-bold leading-[1.02] tracking-[-0.04em] text-white">
+            <Mask as="h2" index={1} className="m-0 text-[clamp(31px,4.1vw,53px)] font-bold leading-[1.02] tracking-[-0.04em] text-white">
               {processSection.heading}
             </Mask>
           </div>
@@ -273,13 +280,13 @@ export default function About() {
         </div>
       </div>
 
-      <div className="px-16 pb-24 pt-[118px]">
+      <div className="px-16 pb-[104px] pt-[118px]">
         <div className="flex flex-wrap items-end justify-between gap-12 pb-14">
           <div className="flex flex-col gap-5">
             <Reveal index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
               ({teamSection.eyebrow})
             </Reveal>
-            <Mask as="h2" index={1} className="m-0 text-section font-bold text-navy">
+            <Mask as="h2" index={1} className="m-0 text-[clamp(34px,4.92vw,62px)] font-bold leading-[0.98] text-navy">
               {teamSection.heading}
             </Mask>
           </div>
@@ -305,7 +312,7 @@ export default function About() {
           {logos.map((name, i) => (
             <span
               key={i}
-              className="shrink-0 whitespace-nowrap text-[30px] font-bold tracking-[-0.03em] text-navy/45 transition-colors duration-[400ms] hover:text-navy"
+              className="shrink-0 whitespace-nowrap text-[26px] font-bold tracking-[-0.03em] text-navy/45 transition-colors duration-[400ms] hover:text-navy"
             >
               {name}
             </span>
@@ -313,7 +320,7 @@ export default function About() {
         </Marquee>
       </div>
 
-      <SiteFooter {...footerVariants.inner} />
+      <SiteFooter />
     </div>
   );
 }

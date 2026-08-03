@@ -37,7 +37,12 @@ export default function WhyChooseUs() {
               ({whyChooseUs.eyebrow})
             </p>
           </Reveal>
-          <Reveal index={1} as="h2" className="m-0 text-section font-bold text-navy">
+          <Reveal
+            index={1}
+            as="h2"
+            className="m-0 font-bold text-navy"
+            style={{ fontSize: "clamp(34px,4.31vw,62px)", lineHeight: 0.98, letterSpacing: "-0.04em" }}
+          >
             {whyChooseUs.heading}
           </Reveal>
         </div>
@@ -58,7 +63,7 @@ export default function WhyChooseUs() {
           const fill = Math.min(Math.max(virtual - i, 0), 1) * 100;
           return (
             <div key={card.title} className="flex flex-[0_0_min(500px,78vw)] flex-col gap-[34px] pr-16">
-              <h3 className="m-0 min-h-[118px] text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-navy">
+              <h3 className="m-0 min-h-[118px] text-[29px] font-bold leading-[1.12] tracking-[-0.03em] text-navy">
                 {card.title}
               </h3>
               <span className="relative block h-px w-[calc(100%+4rem)] bg-navy/[.18]">
@@ -67,10 +72,10 @@ export default function WhyChooseUs() {
                   style={{ width: `${fill}%` }}
                 />
               </span>
-              <p className="m-0 min-h-[112px] text-[17px] leading-[1.65] text-slate">{card.body}</p>
+              <p className="m-0 min-h-[112px] text-[16px] leading-[1.65] text-slate">{card.body}</p>
               <a
                 href={whyChooseUs.readMore.href}
-                className="inline-flex items-center gap-[10px] text-xs font-semibold uppercase tracking-label text-crimson transition-colors duration-300 hover:text-navy"
+                className="inline-flex items-center gap-[10px] text-xs font-semibold uppercase tracking-[0.16em] text-crimson transition-colors duration-300 hover:text-navy"
               >
                 {whyChooseUs.readMore.label}
                 <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-crimson" aria-hidden="true" />

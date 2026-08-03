@@ -6,8 +6,8 @@ function ArrowIcon({ rotated }) {
   return (
     <svg
       viewBox="0 0 40 40"
-      width="40"
-      height="40"
+      width="72"
+      height="72"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.6"
@@ -146,10 +146,15 @@ export default function Testimonials() {
           </Reveal>
 
           <div className="flex items-start gap-[26px]" style={creditsStyle}>
-            <span className="text-[86px] font-bold text-crimson" style={{ lineHeight: 0.7 }}>
+            <span className="text-[62px] font-bold text-crimson" style={{ lineHeight: 0.7 }}>
               &ldquo;
             </span>
-            <h2 className="m-0 min-h-[207px] text-quote font-bold text-white">{current.quote}</h2>
+            <h2
+              className="m-0 min-h-[207px] font-bold text-white"
+              style={{ fontSize: "clamp(30px,3.06vw,44px)", lineHeight: 1.23, letterSpacing: "-0.04em" }}
+            >
+              {current.quote}
+            </h2>
           </div>
 
           <div className="flex items-center gap-6" style={creditsStyle}>
@@ -159,7 +164,7 @@ export default function Testimonials() {
               className="h-[84px] w-[84px] rounded-full border border-white/35 object-cover"
             />
             <div className="flex flex-col gap-[10px]">
-              <span className="text-2xl font-bold tracking-[-0.02em] text-white">{current.author}</span>
+              <span className="text-[20px] font-bold tracking-[-0.02em] text-white">{current.author}</span>
               <span className="self-start rounded-full border border-white/45 px-[18px] py-[7px] text-[11px] font-semibold uppercase tracking-label text-white">
                 {current.org}
               </span>
@@ -182,10 +187,10 @@ export default function Testimonials() {
         className="pointer-events-none absolute bottom-0 left-16 right-[44%] flex items-start gap-[26px] opacity-[.28]"
         aria-hidden="true"
       >
-        <span className="text-[86px] font-bold text-crimson" style={{ lineHeight: 0.7 }}>
+        <span className="text-[62px] font-bold text-crimson" style={{ lineHeight: 0.7 }}>
           &ldquo;
         </span>
-        <span className="overflow-hidden whitespace-nowrap text-[64px] font-bold leading-[1.08] tracking-[-0.04em] text-white">
+        <span className="overflow-hidden whitespace-nowrap text-[50px] font-bold leading-[1.08] tracking-[-0.04em] text-white">
           {next.quote}
         </span>
       </div>

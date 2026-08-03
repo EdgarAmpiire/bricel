@@ -4,9 +4,10 @@ import PageHeader from "../components/PageHeader";
 import SiteFooter from "../components/SiteFooter";
 import Reveal from "../components/primitives/Reveal";
 import Mask from "../components/primitives/Mask";
+import Drift from "../components/primitives/Drift";
 import ArcFillButton from "../components/primitives/ArcFillButton";
 import Marquee from "../components/primitives/Marquee";
-import { picsum, footerVariants } from "../data/shared";
+import { picsum } from "../data/shared";
 import {
   hero,
   statement,
@@ -31,11 +32,17 @@ function AccordionRow({ service, isOpen, onToggle }) {
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         aria-expanded={isOpen}
+        aria-controls={`service-${service.num}-panel`}
         className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-7 py-[30px] text-left"
       >
-        <span className="text-xs font-semibold tracking-[0.12em] text-crimson">{service.num}</span>
+        <span
+          className="text-xs font-semibold tracking-[0.12em] text-crimson transition-transform duration-[700ms] ease-glide"
+          style={{ transform: active ? "translateX(14px)" : "translateX(0)" }}
+        >
+          {service.num}
+        </span>
         <h3
-          className="m-0 text-[clamp(21px,2.5vw,35px)] font-extrabold uppercase leading-[1.06] tracking-[-0.035em] transition-[transform,color] duration-[700ms] ease-glide"
+          className="m-0 text-[clamp(18px,2.05vw,30px)] font-extrabold uppercase leading-[1.06] tracking-[-0.035em] transition-[transform,color] duration-[700ms] ease-glide"
           style={{ color: active ? "#D02053" : "#00416A", transform: active ? "translateX(14px)" : "translateX(0)" }}
         >
           {service.title}
@@ -52,17 +59,18 @@ function AccordionRow({ service, isOpen, onToggle }) {
       </button>
 
       <div
+        id={`service-${service.num}-panel`}
         className="grid overflow-hidden transition-[grid-template-rows] duration-1000 ease-glide"
         style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
       >
         <div className="min-h-0">
           <div className="grid grid-cols-1 gap-11 pb-[52px] pt-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,0.5fr)]">
-            <p className="m-0 text-[17px] leading-[1.7] text-slate">{service.body}</p>
+            <p className="m-0 text-[16px] leading-[1.7] text-slate">{service.body}</p>
             <div className="flex flex-col gap-3">
-              <span className="text-[11px] font-semibold uppercase tracking-label text-slate-fog">{service.listLabel}</span>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-fog">{service.listLabel}</span>
               <div className="grid grid-cols-2 gap-x-6 gap-y-2">
                 {service.items.map((item) => (
-                  <span key={item} className="grid grid-cols-[5px_minmax(0,1fr)] items-start gap-3 text-base leading-[1.5] text-slate">
+                  <span key={item} className="grid grid-cols-[5px_minmax(0,1fr)] items-start gap-3 text-[15px] leading-[1.5] text-[#3f5a70]">
                     <span className="mt-[0.55em] h-[5px] w-[5px] rounded-full bg-sky" />
                     <span>{item}</span>
                   </span>
@@ -96,13 +104,13 @@ function TeaserRow({ teaser, index, hoveredIndex, onEnter, onLeave }) {
         style={{ transform: isHovered ? "scaleX(1)" : "scaleX(0)" }}
       />
       <span
-        className="text-[11px] font-semibold uppercase tracking-label text-sky transition-transform duration-[800ms] ease-glide"
+        className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sky transition-transform duration-[800ms] ease-glide"
         style={{ transform: isHovered ? "translateX(16px)" : "translateX(0)" }}
       >
         {teaser.tag}
       </span>
       <span
-        className="text-[clamp(21px,2.5vw,35px)] font-extrabold uppercase leading-[1.06] tracking-[-0.035em] transition-[transform,color] duration-[800ms] ease-glide"
+        className="text-[clamp(18px,2.05vw,30px)] font-extrabold uppercase leading-[1.06] tracking-[-0.035em] transition-[transform,color] duration-[800ms] ease-glide"
         style={{
           transform: isHovered ? "translateX(16px)" : "translateX(0)",
           color: dimmed ? "rgba(255,255,255,.42)" : "#fff",
@@ -134,10 +142,17 @@ export default function Services() {
       <PageHeader current="services" />
 
       <div className="flex flex-col items-center gap-[18px] px-11 pb-[108px] pt-28 text-center">
-        <Mask as="h1" index={0} className="m-0 text-pageTitle font-extrabold uppercase text-navy">
-          {hero.title}
-        </Mask>
-        <Mask as="div" index={1} className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-label text-slate-fog">
+        <Drift k={0.045}>
+          <Mask
+            as="h1"
+            index={0}
+            className="m-0 font-extrabold uppercase text-navy"
+            style={{ fontSize: "clamp(44px,9.02vw,121px)", lineHeight: 0.92, letterSpacing: "-0.05em" }}
+          >
+            {hero.title}
+          </Mask>
+        </Drift>
+        <Mask as="div" index={1} className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-slate-fog">
           <span>
             (<Link to="/" className="text-slate-fog hover:text-crimson">
               {hero.breadcrumb.home}
@@ -157,22 +172,22 @@ export default function Services() {
           <Mask index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
             ({statement.eyebrow})
           </Mask>
-          <Mask as="h2" index={1} className="m-0 text-[clamp(28px,3.4vw,52px)] font-bold leading-[1.06] tracking-[-0.035em] text-navy">
+          <Mask as="h2" index={1} className="m-0 text-[clamp(24px,2.79vw,41px)] font-bold leading-[1.06] tracking-[-0.035em] text-navy">
             {statement.heading}
           </Mask>
         </div>
         <div className="flex flex-col gap-6 pt-2">
-          <Mask as="p" index={1} className="m-0 text-[clamp(20px,2.1vw,26px)] font-semibold leading-[1.5] tracking-[-0.02em] text-navy">
+          <Mask as="p" index={1} className="m-0 text-[clamp(18px,1.72vw,22px)] font-semibold leading-[1.5] tracking-[-0.02em] text-navy">
             {statement.lead}
           </Mask>
-          <Reveal index={2} as="p" className="m-0 text-lg leading-[1.7] text-slate">
+          <Reveal index={2} as="p" className="m-0 text-[17px] leading-[1.7] text-slate">
             At Bricel Enterprise Ltd, we provide integrated solutions tailored to your unique goals and challenges. Our approach is{" "}
             <strong className="font-semibold text-navy">{statement.emphasis}</strong> — ensuring every project delivers measurable
             results and an outstanding client experience.
           </Reveal>
           <Reveal index={3} className="mt-2 flex flex-wrap gap-[10px]">
             {approach.map((a) => (
-              <span key={a} className="rounded-full border border-navy/30 px-6 py-[13px] text-xs font-semibold uppercase tracking-label text-navy">
+              <span key={a} className="rounded-full border border-navy/30 px-6 py-[13px] text-xs font-semibold uppercase tracking-[0.12em] text-navy">
                 {a}
               </span>
             ))}
@@ -186,7 +201,7 @@ export default function Services() {
             <Mask index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
               ({capabilitiesSection.eyebrow})
             </Mask>
-            <Mask as="h2" index={1} className="m-0 text-[clamp(28px,3.4vw,52px)] font-bold leading-[1.06] tracking-[-0.035em] text-navy">
+            <Mask as="h2" index={1} className="m-0 text-[clamp(24px,2.79vw,41px)] font-bold leading-[1.06] tracking-[-0.035em] text-navy">
               {capabilitiesSection.heading}
             </Mask>
           </div>
@@ -228,7 +243,7 @@ export default function Services() {
         />
 
         <div className="relative flex flex-wrap items-start justify-between gap-14 px-16 pt-[104px]">
-          <Mask as="h2" index={1} className="m-0 max-w-[620px] text-[clamp(28px,3.4vw,52px)] font-bold leading-[1.06] tracking-[-0.035em] text-white">
+          <Mask as="h2" index={1} className="m-0 max-w-[620px] text-[clamp(24px,2.79vw,41px)] font-bold leading-[1.06] tracking-[-0.035em] text-white">
             {showcaseHeading}
           </Mask>
           <ArcFillButton href={showcaseCta.href} variant="white" size="md">
@@ -259,7 +274,7 @@ export default function Services() {
           {logos.map((name, i) => (
             <span
               key={i}
-              className="shrink-0 whitespace-nowrap text-[30px] font-bold tracking-[-0.03em] text-navy/45 transition-colors duration-[400ms] hover:text-navy"
+              className="shrink-0 whitespace-nowrap text-[26px] font-bold tracking-[-0.03em] text-navy/45 transition-colors duration-[400ms] hover:text-navy"
             >
               {name}
             </span>
@@ -267,7 +282,7 @@ export default function Services() {
         </Marquee>
       </div>
 
-      <SiteFooter {...footerVariants.inner} />
+      <SiteFooter />
     </div>
   );
 }

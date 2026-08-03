@@ -32,7 +32,7 @@ export const mapBand = {
 };
 
 export const brief = {
-  heading: "Let's Bring Your Vision Into Reality",
+  heading: "Let’s Bring Your Vision Into Reality",
   note: "Your email address will not be published. Required fields are marked *",
   cta: "Send the brief",
 };

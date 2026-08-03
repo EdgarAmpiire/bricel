@@ -4,8 +4,8 @@ import PageHeader from "../components/PageHeader";
 import SiteFooter from "../components/SiteFooter";
 import Reveal from "../components/primitives/Reveal";
 import Mask from "../components/primitives/Mask";
+import Drift from "../components/primitives/Drift";
 import ArcFillButton from "../components/primitives/ArcFillButton";
-import { footerVariants } from "../data/shared";
 import { hero, intro, details, socials, wordmarkEmail, mapBand, brief } from "../data/contact";
 
 function EmailWordmark() {
@@ -19,7 +19,7 @@ function EmailWordmark() {
     >
       <span
         className="relative block whitespace-nowrap font-extrabold uppercase leading-none tracking-[-0.05em] text-navy/[.16]"
-        style={{ fontSize: "min(6.3vw, 112px)" }}
+        style={{ fontSize: "min(5.17vw, 81px)" }}
       >
         {wordmarkEmail}
         <span
@@ -68,7 +68,7 @@ function BriefForm() {
   }
 
   const fieldClass =
-    "w-full border-0 border-b bg-transparent py-4 text-base text-navy transition-colors duration-[400ms] placeholder:text-[#8496a3] focus:outline-none";
+    "w-full border-0 border-b bg-transparent py-4 text-[15px] text-navy transition-colors duration-[400ms] placeholder:text-[#8496a3] focus:outline-none";
 
   return (
     <>
@@ -117,7 +117,7 @@ function BriefForm() {
         </div>
       </form>
 
-      <ArcFillButton size="md" type="submit" className="mt-11" onClick={onSubmit}>
+      <ArcFillButton type="submit" className="mt-11" onClick={onSubmit} padding="24px 46px" fontSize="13px" tracking="0.16em" dotSize={10}>
         {status === "sending" ? "Sending…" : brief.cta}
       </ArcFillButton>
     </>
@@ -130,10 +130,17 @@ export default function Contact() {
       <PageHeader current="contact" />
 
       <div className="flex flex-col items-center gap-[18px] px-11 pb-[108px] pt-28 text-center">
-        <Mask as="h1" index={0} className="m-0 text-pageTitle font-extrabold uppercase text-navy">
-          {hero.title}
-        </Mask>
-        <Mask as="div" index={1} className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-label text-slate-fog">
+        <Drift k={0.045}>
+          <Mask
+            as="h1"
+            index={0}
+            className="m-0 font-extrabold uppercase text-navy"
+            style={{ fontSize: "clamp(44px,9.02vw,121px)", lineHeight: 0.92, letterSpacing: "-0.05em" }}
+          >
+            {hero.title}
+          </Mask>
+        </Drift>
+        <Mask as="div" index={1} className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-slate-fog">
           <span>
             (<Link to="/" className="text-slate-fog hover:text-crimson">
               {hero.breadcrumb.home}
@@ -153,7 +160,7 @@ export default function Contact() {
           <Mask index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
             ({intro.eyebrow})
           </Mask>
-          <Mask as="h2" index={1} className="m-0 text-[clamp(38px,5.4vw,86px)] font-extrabold leading-[1.02] tracking-[-0.045em] text-navy">
+          <Mask as="h2" index={1} className="m-0 text-[clamp(32px,4.43vw,62px)] font-extrabold leading-[1.02] tracking-[-0.045em] text-navy">
             Get in Touch
             <br />
             with Us
@@ -164,16 +171,16 @@ export default function Contact() {
           {details.map((d) => (
             <Reveal
               key={d.label}
-              index={2}
+              index={1}
               className="grid grid-cols-[minmax(0,0.5fr)_minmax(0,1fr)] items-start gap-8 border-b border-navy/[.16] py-[22px]"
             >
-              <span className="text-right text-[15px] text-[#8496a3]">{d.label}</span>
-              <span className="text-[clamp(17px,1.5vw,21px)] font-semibold leading-[1.45] tracking-[-0.02em] text-navy">
+              <span className="text-right text-[14px] text-[#8496a3]">{d.label}</span>
+              <span className="text-[clamp(16px,1.23vw,18px)] font-semibold leading-[1.45] tracking-[-0.02em] text-navy">
                 {d.value}
               </span>
             </Reveal>
           ))}
-          <Reveal index={3} className="flex flex-wrap justify-end gap-[10px] pt-[26px]">
+          <Reveal index={2} className="flex flex-wrap justify-end gap-[10px] pt-[26px]">
             {socials.map((s) => (
               <a
                 key={s.label}
@@ -189,7 +196,11 @@ export default function Contact() {
 
       <EmailWordmark />
 
-      <div className="relative w-full overflow-hidden bg-placeholder" style={{ height: "clamp(320px,42vw,520px)" }}>
+      <Reveal
+        index={0}
+        className="relative w-full overflow-hidden bg-placeholder"
+        style={{ height: "clamp(320px,42vw,520px)" }}
+      >
         <iframe
           title={mapBand.title}
           src={mapBand.embed}
@@ -201,21 +212,21 @@ export default function Contact() {
         >
           {mapBand.cta}
         </a>
-      </div>
+      </Reveal>
 
       <div id="brief" className="flex flex-col items-center gap-3.5 px-16 pb-[120px] pt-[110px]" style={{ scrollMarginTop: "80px" }}>
-        <Mask as="h2" index={0} className="m-0 max-w-[900px] text-center text-[clamp(34px,5vw,78px)] font-extrabold leading-[1.04] tracking-[-0.045em] text-navy">
+        <Mask as="h2" index={0} className="m-0 max-w-[900px] text-center text-[clamp(29px,4.1vw,61px)] font-extrabold leading-[1.04] tracking-[-0.045em] text-navy">
           {brief.heading}
         </Mask>
-        <Reveal index={2} as="p" className="mb-[34px] mt-2 text-center text-[15px] text-slate-fog">
+        <Reveal index={1} as="p" className="mb-[34px] mt-2 text-center text-[14px] text-slate-fog">
           {brief.note}
         </Reveal>
-        <Reveal index={3} className="flex w-full flex-col items-center">
+        <Reveal index={2} className="flex w-full flex-col items-center">
           <BriefForm />
         </Reveal>
       </div>
 
-      <SiteFooter {...footerVariants.inner} />
+      <SiteFooter />
     </div>
   );
 }

@@ -21,22 +21,34 @@ export default function ArcFillButton({
   showDot = size !== "sm",
   className = "",
   type,
+  padding,
+  fontSize,
+  tracking,
+  dotSize,
+  gap,
 }) {
   const isWhite = variant === "white";
   const Tag = href ? "a" : "button";
-  const { padding, fontSize, tracking, dot: dotSize, gap } = SIZES[size];
+  const preset = SIZES[size];
 
   return (
     <Tag
       href={href}
       onClick={onClick}
       type={Tag === "button" ? type || "button" : undefined}
-      className={`group relative inline-flex items-center overflow-hidden rounded-full border transition-[color,border-color] duration-[450ms] ease-out ${
+      className={`group relative inline-flex items-center overflow-hidden rounded-full border transition-[color,border-color] duration-[450ms] ease-[ease] ${
         isWhite
           ? "border-white/45 text-white hover:border-white hover:text-navy-deep"
           : "border-navy/35 text-navy hover:border-navy hover:text-white"
       } ${className}`}
-      style={{ padding, fontSize, letterSpacing: tracking, gap, fontWeight: 600, textTransform: "uppercase" }}
+      style={{
+        padding: padding ?? preset.padding,
+        fontSize: fontSize ?? preset.fontSize,
+        letterSpacing: tracking ?? preset.tracking,
+        gap: gap ?? preset.gap,
+        fontWeight: 600,
+        textTransform: "uppercase",
+      }}
     >
       <span
         aria-hidden="true"
@@ -50,7 +62,7 @@ export default function ArcFillButton({
         <span
           aria-hidden="true"
           className="relative shrink-0 rounded-full bg-crimson"
-          style={{ width: dotSize, height: dotSize }}
+          style={{ width: dotSize ?? preset.dot, height: dotSize ?? preset.dot }}
         />
       )}
     </Tag>

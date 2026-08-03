@@ -1,15 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
 import SiteFooter from "../components/SiteFooter";
 import Reveal from "../components/primitives/Reveal";
 import Mask from "../components/primitives/Mask";
+import Drift from "../components/primitives/Drift";
 import Marquee from "../components/primitives/Marquee";
-import { picsum, footerVariants } from "../data/shared";
+import CursorFollow from "../components/primitives/CursorFollow";
+import { picsum } from "../data/shared";
+import { subscribeScrollTick } from "../hooks/useScrollTick";
 import { hero, stats, KINDS, sections, orderedWorks, logos } from "../data/work";
 
 const ARROW = (
-  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
+  <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
     <path d="M7.5 16.5 L16 8" />
     <path d="M8.4 8 L16 8 L16 15.6" />
   </svg>
@@ -17,9 +20,27 @@ const ARROW = (
 
 function WorkCard({ work, onOpen, onHover }) {
   const [hovered, setHovered] = useState(false);
+  const mediaRef = useRef(null);
+  const imgRef = useRef(null);
+
+  useEffect(() => {
+    const tick = () => {
+      const media = mediaRef.current;
+      const img = imgRef.current;
+      if (!media || !img) return;
+      const rect = media.getBoundingClientRect();
+      const mid = rect.top + rect.height / 2 - window.innerHeight / 2;
+      const pan = (mid * 0.035).toFixed(1);
+      img.style.transform = `scale(${hovered ? 1.2 : 1.14}) translate3d(0,${pan}px,0)`;
+    };
+    tick();
+    return subscribeScrollTick(tick);
+  }, [hovered]);
+
   return (
     <div
       className="flex cursor-pointer flex-col gap-3.5"
+      style={{ gridColumn: `span ${work.span}` }}
       onClick={onOpen}
       onMouseEnter={() => {
         setHovered(true);
@@ -30,15 +51,13 @@ function WorkCard({ work, onOpen, onHover }) {
         onHover(false);
       }}
     >
-      <span className="relative block overflow-hidden bg-placeholder" style={{ aspectRatio: "4 / 3" }}>
+      <span ref={mediaRef} className="relative block overflow-hidden bg-placeholder" style={{ aspectRatio: work.ratio }}>
         <img
+          ref={imgRef}
           src={picsum(work.seed, 1200, 1200)}
           alt={work.title}
           className="absolute inset-0 h-full w-full object-cover"
-          style={{
-            transform: `scale(${hovered ? 1.2 : 1.14})`,
-            transition: "transform .35s ease-out, filter .6s ease",
-          }}
+          style={{ transition: "transform .35s ease-out, filter .6s ease" }}
         />
         <span
           className="pointer-events-none absolute inset-0"
@@ -70,7 +89,7 @@ function WorkCard({ work, onOpen, onHover }) {
                 <path d="M8 5.5 L19 12 L8 18.5 Z" />
               </svg>
             </span>
-            <span className="absolute right-[14px] top-[14px] rounded-full bg-navy-deep/[72%] px-3.5 py-2 text-[10px] font-semibold tracking-label text-white backdrop-blur-[6px]">
+            <span className="absolute right-[14px] top-[14px] rounded-full bg-navy-deep/[72%] px-3.5 py-2 text-[11px] font-semibold tracking-label text-white backdrop-blur-[6px]">
               {work.meta}
             </span>
           </>
@@ -78,10 +97,10 @@ function WorkCard({ work, onOpen, onHover }) {
 
         <span className="pointer-events-none absolute inset-x-0 bottom-0 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3.5 p-[22px]">
           <span className="flex min-w-0 flex-col gap-[7px]">
-            <span className="text-[11px] font-semibold uppercase tracking-label text-sky">{work.client}</span>
-            <span className="block text-xl font-bold leading-[1.2] tracking-[-0.025em] text-white">{work.title}</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sky">{work.client}</span>
+            <span className="block text-[18px] font-bold leading-[1.2] tracking-[-0.025em] text-white">{work.title}</span>
             <span
-              className="block overflow-hidden text-sm leading-[1.55] text-bone/[78%]"
+              className="block overflow-hidden text-[13px] leading-[1.55] text-bone/[78%]"
               style={{
                 maxHeight: hovered ? "160px" : "0px",
                 opacity: hovered ? 1 : 0,
@@ -119,10 +138,11 @@ function WorkSection({ section, isOpen, onToggle, onOpenLightbox, onCardHover })
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
+        aria-controls={`${section.id}-panel`}
         className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-8 py-[30px] text-left"
       >
         <span
-          className="text-[11px] font-semibold uppercase tracking-label text-slate-fog transition-transform duration-[700ms] ease-glide"
+          className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-fog transition-transform duration-[700ms] ease-glide"
           style={{ transform: active ? "translateX(16px)" : "translateX(0)" }}
         >
           {section.num}
@@ -132,7 +152,7 @@ function WorkSection({ section, isOpen, onToggle, onOpenLightbox, onCardHover })
           style={{ transform: active ? "translateX(16px)" : "translateX(0)" }}
         >
           <span
-            className="text-[clamp(26px,3.6vw,54px)] font-extrabold uppercase leading-[1.04] tracking-[-0.04em] transition-colors duration-500"
+            className="text-[clamp(22px,2.95vw,42px)] font-extrabold uppercase leading-[1.04] tracking-[-0.04em] transition-colors duration-500"
             style={{ color: active ? "#D02053" : "#00416A" }}
           >
             {section.label}
@@ -147,13 +167,14 @@ function WorkSection({ section, isOpen, onToggle, onOpenLightbox, onCardHover })
       </button>
 
       <div
+        id={`${section.id}-panel`}
         className="grid overflow-hidden transition-[grid-template-rows] duration-1000 ease-glide"
         style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
       >
         <div className="min-h-0">
           <div className="pb-[90px] pt-1.5">
-            <p className="m-0 mb-[34px] max-w-[620px] text-base leading-[1.7] text-slate">{section.blurb}</p>
-            <div className="grid grid-cols-3 items-start gap-2">
+            <p className="m-0 mb-[34px] max-w-[620px] text-[15px] leading-[1.7] text-slate">{section.blurb}</p>
+            <div className="grid items-start gap-2" style={{ gridAutoFlow: "dense", gridTemplateColumns: "repeat(6, minmax(0, 1fr))" }}>
               {section.items.map((work) => (
                 <WorkCard
                   key={work.id}
@@ -172,6 +193,9 @@ function WorkSection({ section, isOpen, onToggle, onOpenLightbox, onCardHover })
 
 function Lightbox({ index, list, onClose, onPrev, onNext }) {
   const open = index >= 0 && index < list.length;
+  const closeRef = useRef(null);
+  const prevRef = useRef(null);
+  const nextRef = useRef(null);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -181,11 +205,23 @@ function Lightbox({ index, list, onClose, onPrev, onNext }) {
   }, [open]);
 
   useEffect(() => {
+    if (open) closeRef.current?.focus();
+  }, [open]);
+
+  useEffect(() => {
     const onKey = (e) => {
       if (!open) return;
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") onNext();
       if (e.key === "ArrowLeft") onPrev();
+      if (e.key === "Tab") {
+        const focusable = [closeRef.current, prevRef.current, nextRef.current].filter(Boolean);
+        const current = focusable.indexOf(document.activeElement);
+        e.preventDefault();
+        const dir = e.shiftKey ? -1 : 1;
+        const nextIndex = (current + dir + focusable.length) % focusable.length;
+        focusable[nextIndex]?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -196,18 +232,22 @@ function Lightbox({ index, list, onClose, onPrev, onNext }) {
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-navy-deep/[94%] p-11 backdrop-blur-[10px]"
+      className="fixed inset-0 z-[90] flex items-center justify-center p-11 backdrop-blur-[10px]"
+      style={{ background: "rgba(0,32,53,0.94)" }}
       role="dialog"
       aria-modal="true"
+      aria-label={w.title}
     >
       <button
+        ref={closeRef}
         type="button"
         onClick={onClose}
-        className="absolute right-[34px] top-[30px] flex items-center gap-3 rounded-full border border-white/40 px-6 py-3.5 text-[11px] font-semibold uppercase tracking-label text-white transition-colors duration-[400ms] hover:bg-white/[14%]"
+        className="absolute right-[34px] top-[30px] flex items-center gap-3 rounded-full border border-white/40 px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors duration-[400ms] hover:bg-white/[14%]"
       >
         Close (Esc)
       </button>
       <button
+        ref={prevRef}
         type="button"
         onClick={onPrev}
         aria-label="Previous"
@@ -218,6 +258,7 @@ function Lightbox({ index, list, onClose, onPrev, onNext }) {
         </svg>
       </button>
       <button
+        ref={nextRef}
         type="button"
         onClick={onNext}
         aria-label="Next"
@@ -246,13 +287,13 @@ function Lightbox({ index, list, onClose, onPrev, onNext }) {
               {KINDS[w.cat].label}
               {w.meta ? ` · ${w.meta}` : ""}
             </span>
-            <h3 className="m-0 text-[clamp(24px,3vw,38px)] font-extrabold uppercase leading-[1.1] tracking-[-0.035em] text-white">
+            <h3 className="m-0 text-[clamp(20px,2.46vw,32px)] font-extrabold uppercase leading-[1.1] tracking-[-0.035em] text-white">
               {w.title}
             </h3>
-            <span className="text-[15px] text-bone/60">{w.client}</span>
-            <span className="max-w-[640px] text-[15px] leading-[1.6] text-bone/[72%]">{w.desc}</span>
+            <span className="text-[14px] text-bone/60">{w.client}</span>
+            <span className="max-w-[640px] text-[14px] leading-[1.6] text-bone/[72%]">{w.desc}</span>
           </div>
-          <span className="text-xs font-semibold tracking-label text-bone/55">
+          <span className="text-xs font-semibold tracking-[0.16em] text-bone/55">
             {String(index + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")}
           </span>
         </div>
@@ -264,15 +305,9 @@ function Lightbox({ index, list, onClose, onPrev, onNext }) {
 export default function Work() {
   const [openSection, setOpenSection] = useState(Object.keys(KINDS)[0]);
   const [lightboxIndex, setLightboxIndex] = useState(-1);
-  const [cursor, setCursor] = useState({ x: 0, y: 0, visible: false });
+  const [cursorVisible, setCursorVisible] = useState(false);
   const [logosPaused, setLogosPaused] = useState(false);
   const order = orderedWorks();
-
-  useEffect(() => {
-    const onMove = (e) => setCursor((c) => ({ ...c, x: e.clientX, y: e.clientY }));
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
 
   const openLightbox = (work) => setLightboxIndex(order.findIndex((w) => w.id === work.id));
 
@@ -281,10 +316,17 @@ export default function Work() {
       <PageHeader current="work" />
 
       <div className="flex flex-col items-center gap-[18px] px-11 pb-[108px] pt-28 text-center">
-        <Mask as="h1" index={0} className="m-0 text-pageTitle font-extrabold uppercase text-navy">
-          {hero.title}
-        </Mask>
-        <Mask as="div" index={1} className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-label text-slate-fog">
+        <Drift k={0.045}>
+          <Mask
+            as="h1"
+            index={0}
+            className="m-0 font-extrabold uppercase text-navy"
+            style={{ fontSize: "clamp(44px,9.02vw,121px)", lineHeight: 0.92, letterSpacing: "-0.05em" }}
+          >
+            {hero.title}
+          </Mask>
+        </Drift>
+        <Mask as="div" index={1} className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-slate-fog">
           <span>
             (<Link to="/" className="text-slate-fog hover:text-crimson">
               {hero.breadcrumb.home}
@@ -304,21 +346,21 @@ export default function Work() {
           <Mask index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
             ({hero.eyebrow})
           </Mask>
-          <Mask as="h2" index={1} className="m-0 text-[clamp(28px,3.4vw,52px)] font-bold leading-[1.06] tracking-[-0.035em] text-navy">
+          <Mask as="h2" index={1} className="m-0 text-[clamp(24px,2.79vw,41px)] font-bold leading-[1.06] tracking-[-0.035em] text-navy">
             {hero.heading}
           </Mask>
         </div>
         <div className="flex flex-col gap-[22px] pt-2">
-          <Reveal index={2} as="p" className="m-0 text-lg leading-[1.7] text-slate">
+          <Reveal index={1} as="p" className="m-0 text-[17px] leading-[1.7] text-slate">
             This is <strong className="font-semibold text-navy">{hero.introEmphasis}</strong> — documentaries, event coverage,
             portraiture, annual reports and identity systems produced across Uganda for NGOs, government programmes and growing
             businesses. Browse by section below, or open any piece to view it full frame.
           </Reveal>
-          <Reveal index={3} className="grid grid-cols-3 gap-6 border-t border-navy/[.18] pt-1.5">
+          <Reveal index={2} className="grid grid-cols-3 gap-6 border-t border-navy/[.18] pt-1.5">
             {stats.map((s) => (
               <div key={s.k} className="flex flex-col gap-1.5 pt-[22px]">
-                <span className="text-[clamp(30px,3.4vw,46px)] font-extrabold leading-none tracking-[-0.04em] text-navy">{s.n}</span>
-                <span className="text-[11px] font-semibold uppercase tracking-label text-slate-fog">{s.k}</span>
+                <span className="text-[clamp(26px,2.79vw,36px)] font-extrabold leading-none tracking-[-0.04em] text-navy">{s.n}</span>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-fog">{s.k}</span>
               </div>
             ))}
           </Reveal>
@@ -327,14 +369,14 @@ export default function Work() {
 
       <div className="sticky top-0 z-40 border-y border-navy/[.14] bg-mist/[86%] backdrop-blur-[14px]">
         <div className="flex flex-wrap items-center justify-between gap-8 px-16 py-4">
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center gap-[26px]">
             <span className="text-[11px] font-semibold uppercase tracking-eyebrow text-slate-fog">Jump to</span>
             {sections.map((s) => (
               <a
                 key={s.id}
                 href={`#${s.id}`}
                 onClick={() => setOpenSection(s.id)}
-                className="text-xs font-semibold uppercase tracking-label text-[#54718A] transition-colors duration-[400ms] hover:text-crimson"
+                className="text-xs font-semibold uppercase tracking-[0.12em] text-[#54718A] transition-colors duration-[400ms] hover:text-crimson"
               >
                 {s.label}
               </a>
@@ -344,21 +386,14 @@ export default function Work() {
       </div>
 
       <div className="relative px-16 pb-[120px] pt-11">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none fixed z-[60] flex h-[104px] w-[104px] items-center justify-center rounded-full border border-white/40 bg-navy/[42%] text-xs font-semibold uppercase tracking-label text-white backdrop-blur-[9px]"
-          style={{
-            left: cursor.x,
-            top: cursor.y,
-            marginLeft: "-52px",
-            marginTop: "-52px",
-            opacity: cursor.visible && lightboxIndex < 0 ? 1 : 0,
-            transform: `scale(${cursor.visible && lightboxIndex < 0 ? 1 : 0.4})`,
-            transition: "opacity .35s ease, transform .45s cubic-bezier(.16,.84,.24,1)",
-          }}
+        <CursorFollow
+          visible={cursorVisible && lightboxIndex < 0}
+          width={104}
+          className="flex items-center justify-center rounded-full border border-white/40 bg-navy/[42%] text-[11px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-[9px]"
+          style={{ zIndex: 60, transition: "opacity .35s ease, transform .45s cubic-bezier(.16,.84,.24,1)" }}
         >
           View
-        </span>
+        </CursorFollow>
 
         {sections.map((section) => (
           <WorkSection
@@ -367,7 +402,7 @@ export default function Work() {
             isOpen={openSection === section.id}
             onToggle={() => setOpenSection((cur) => (cur === section.id ? null : section.id))}
             onOpenLightbox={openLightbox}
-            onCardHover={(hovering) => setCursor((c) => ({ ...c, visible: hovering }))}
+            onCardHover={setCursorVisible}
           />
         ))}
         <span className="block h-px bg-navy/[.22]" />
@@ -390,7 +425,7 @@ export default function Work() {
           {logos.map((name, i) => (
             <span
               key={i}
-              className="shrink-0 whitespace-nowrap text-[30px] font-bold tracking-[-0.03em] text-navy/45 transition-colors duration-[400ms] hover:text-navy"
+              className="shrink-0 whitespace-nowrap text-[26px] font-bold tracking-[-0.03em] text-navy/45 transition-colors duration-[400ms] hover:text-navy"
             >
               {name}
             </span>
@@ -398,7 +433,7 @@ export default function Work() {
         </Marquee>
       </div>
 
-      <SiteFooter {...footerVariants.inner} />
+      <SiteFooter />
     </div>
   );
 }

@@ -15,16 +15,6 @@ module.exports = {
         haze: "#A8B6C0",
       },
       fontFamily: { sans: ["'Plus Jakarta Sans'", "Helvetica", "sans-serif"] },
-      fontSize: {
-        hero: ["clamp(90px,16vw,230px)", { lineHeight: "1", letterSpacing: "-0.05em" }],
-        call: ["clamp(48px,8.6vw,132px)", { lineHeight: "1.06", letterSpacing: "-0.05em" }],
-        section: ["clamp(40px,6vw,86px)", { lineHeight: "0.98", letterSpacing: "-0.04em" }],
-        statement: ["clamp(30px,4vw,58px)", { lineHeight: "1.14", letterSpacing: "-0.035em" }],
-        quote: ["clamp(28px,3.9vw,56px)", { lineHeight: "1.23", letterSpacing: "-0.04em" }],
-        row: ["clamp(24px,3vw,42px)", { lineHeight: "1.06", letterSpacing: "-0.035em" }],
-        card: ["clamp(19px,2.1vw,29px)", { lineHeight: "1.15", letterSpacing: "-0.025em" }],
-        pageTitle: ["clamp(56px,11vw,168px)", { lineHeight: "0.92", letterSpacing: "-0.05em" }],
-      },
       letterSpacing: { label: "0.14em", eyebrow: "0.18em" },
       transitionTimingFunction: {
         reveal: "cubic-bezier(.2,.7,.2,1)",
@@ -36,14 +26,12 @@ module.exports = {
       keyframes: {
         marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
         marqueeBack: { from: { transform: "translateX(-50%)" }, to: { transform: "translateX(0)" } },
-        rollUp: { from: { transform: "translateY(100%)" }, to: { transform: "translateY(0)" } },
       },
       animation: {
         marquee: "marquee 46s linear infinite",
         marqueeBack: "marqueeBack 46s linear infinite",
         marqueeHero: "marquee 120s linear infinite",
         marqueeLogos: "marquee 52s linear infinite",
-        rollUp: "rollUp 1.4s cubic-bezier(.16,.84,.24,1) forwards",
       },
     },
   },

@@ -1,35 +1,27 @@
-import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { innerNav, briefCta } from "../data/shared";
 import ArcFillButton from "./primitives/ArcFillButton";
 import ContactPanel from "./ContactPanel";
+import usePanelHover from "../hooks/usePanelHover";
 
 export default function PageHeader({ current }) {
-  const [panelOpen, setPanelOpen] = useState(false);
-  const closeTimer = useRef(null);
-
-  const show = () => {
-    clearTimeout(closeTimer.current);
-    setPanelOpen(true);
-  };
-  const hide = () => {
-    closeTimer.current = setTimeout(() => setPanelOpen(false), 260);
-  };
+  const { open, show, hide } = usePanelHover();
 
   return (
     <header className="relative z-50 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-6 gap-y-[18px] bg-mist px-11 py-[26px]">
       <Link to="/" className="flex items-center gap-[9px]">
-        <span className="text-[30px] font-bold leading-none tracking-[-0.045em] text-navy">bricel</span>
-        <span className="mb-3 block h-[9px] w-[9px] rounded-full bg-crimson" aria-hidden="true" />
+        <img src="/brand/bricel-wordmark.png" alt="Bricel" className="block h-9 w-auto" />
       </Link>
 
-      <nav className="col-start-2 flex flex-wrap items-center justify-center gap-1 rounded-full border border-navy/[.22] p-[7px]" aria-label="Primary">
+      <nav className="col-start-2 flex flex-wrap items-center justify-center justify-self-center gap-1 rounded-full border border-navy/[.22] p-[7px]" aria-label="Primary">
         {innerNav.map((item) => (
           <Link
             key={item.key}
             to={item.href}
             onMouseEnter={item.key === "contact" ? show : undefined}
             onMouseLeave={item.key === "contact" ? hide : undefined}
+            onFocus={item.key === "contact" ? show : undefined}
+            onBlur={item.key === "contact" ? hide : undefined}
             className={`rounded-full text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ${
               item.key === current
                 ? "bg-navy px-6 py-[13px] text-white"
@@ -45,7 +37,7 @@ export default function PageHeader({ current }) {
         {briefCta.label}
       </ArcFillButton>
 
-      <ContactPanel visible={panelOpen} onMouseEnter={show} onMouseLeave={hide} />
+      <ContactPanel visible={open} onMouseEnter={show} onMouseLeave={hide} />
     </header>
   );
 }
