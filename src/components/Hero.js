@@ -47,14 +47,14 @@ export default function Hero() {
           <Marquee direction="marqueeHero" duration={60} gapClassName="gap-24" className="w-full">
             <span
               className="whitespace-nowrap font-extrabold leading-none tracking-[-0.05em] text-white"
-              style={{ fontSize: "166px" }}
+              style={{ fontSize: "clamp(56px,11.53vw,166px)" }}
             >
               {heroCopy.marqueeWord}
             </span>
           </Marquee>
         </div>
 
-        <div className="grid grid-cols-1 items-end gap-8 px-11 pb-12 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-end gap-8 px-6 pb-12 sm:px-8 md:grid-cols-2 lg:px-11">
           <Reveal index={1} className="flex flex-wrap gap-3">
             {socialLinks.map((s) => (
               <a

@@ -8,6 +8,7 @@ import Drift from "../components/primitives/Drift";
 import ArcFillButton from "../components/primitives/ArcFillButton";
 import Marquee from "../components/primitives/Marquee";
 import { unsplash, picsum } from "../data/shared";
+import { isTouchDevice } from "../lib/isTouchDevice";
 import {
   hero,
   teamPhoto,
@@ -127,11 +128,11 @@ function TeamCard({ member, index }) {
         }}
       >
         <img
-          src={picsum(member.seed, 800, 1000)}
+          src={member.src || picsum(member.seed, 800, 1000)}
           alt={member.role}
           className="absolute inset-0 h-full w-full object-cover"
           style={{
-            filter: hovered ? "grayscale(0)" : "grayscale(1)",
+            filter: hovered || isTouchDevice() ? "grayscale(0)" : "grayscale(1)",
             transform: hovered ? "scale(1.05)" : "scale(1)",
             transition: "filter .6s ease, transform 1.1s cubic-bezier(.2,.7,.2,1)",
           }}
@@ -152,7 +153,7 @@ export default function About() {
     <div id="top" className="bg-mist">
       <PageHeader current="about-us" />
 
-      <div className="flex flex-col items-center gap-[18px] px-11 pb-32 pt-[118px] text-center">
+      <div className="flex flex-col items-center gap-[18px] px-6 pb-32 pt-[118px] text-center sm:px-8 lg:px-11">
         <Drift k={0.045}>
           <Mask
             as="h1"
@@ -174,7 +175,7 @@ export default function About() {
         </Mask>
       </div>
 
-      <div className="relative h-[640px] overflow-hidden bg-navy-tint">
+      <div className="relative h-[380px] overflow-hidden bg-navy-tint sm:h-[460px] md:h-[560px] lg:h-[640px]">
         <Drift k={0.05} className="absolute inset-x-0" style={{ inset: "-8% 0", width: "100%", height: "116%" }}>
           <img
             src={unsplash(teamPhoto.photoId, 1900, 1100)}
@@ -191,8 +192,8 @@ export default function About() {
         />
       </div>
 
-      <div className="relative z-[1] mt-[-24px] grid grid-cols-1 items-start gap-20 px-16 pb-[118px] md:grid-cols-2">
-        <div className="sticky top-28 flex flex-col gap-[26px]">
+      <div className="relative z-[1] mt-[-24px] grid grid-cols-1 items-start gap-20 px-6 pb-[118px] sm:px-8 md:grid-cols-2 md:px-12 lg:px-16">
+        <div className="flex flex-col gap-[26px] md:sticky md:top-28">
           <Mask index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
             ({statement.eyebrow})
           </Mask>
@@ -218,13 +219,13 @@ export default function About() {
       </div>
 
       <div className="grid grid-cols-1 gap-[2px] bg-navy/[.14] md:grid-cols-2">
-        <div className="flex flex-col gap-[22px] bg-navy px-16 py-[88px]">
+        <div className="flex flex-col gap-[22px] bg-navy px-6 py-[88px] sm:px-8 md:px-12 lg:px-16">
           <span className="text-xs font-semibold uppercase tracking-eyebrow text-sky">({mission.eyebrow})</span>
           <p className="m-0 text-[clamp(22px,2.46vw,34px)] font-bold leading-[1.28] tracking-[-0.03em] text-white">
             {mission.text}
           </p>
         </div>
-        <div className="flex flex-col gap-[22px] bg-navy-deep px-16 py-[88px]">
+        <div className="flex flex-col gap-[22px] bg-navy-deep px-6 py-[88px] sm:px-8 md:px-12 lg:px-16">
           <span className="text-xs font-semibold uppercase tracking-eyebrow text-sky">({vision.eyebrow})</span>
           <p className="m-0 text-[clamp(22px,2.46vw,34px)] font-bold leading-[1.28] tracking-[-0.03em] text-white">
             {vision.text}
@@ -232,7 +233,7 @@ export default function About() {
         </div>
       </div>
 
-      <div className="px-16 pb-[104px] pt-[118px]">
+      <div className="px-6 pb-[104px] pt-[118px] sm:px-8 md:px-12 lg:px-16">
         <div className="flex flex-wrap items-end justify-between gap-12 pb-16">
           <div className="flex flex-col gap-5">
             <Reveal index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
@@ -254,7 +255,7 @@ export default function About() {
       </div>
 
       <div className="grid grid-cols-1 bg-navy-deep md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
-        <div className="flex flex-col gap-11 px-16 py-[104px]">
+        <div className="flex flex-col gap-11 px-6 py-[104px] sm:px-8 md:px-12 lg:px-16">
           <div className="flex flex-col gap-5">
             <Reveal index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-sky">
               ({processSection.eyebrow})
@@ -269,7 +270,7 @@ export default function About() {
             ))}
           </div>
         </div>
-        <div className="relative min-h-[640px] overflow-hidden">
+        <div className="relative min-h-[320px] overflow-hidden sm:min-h-[400px] md:min-h-[480px] lg:min-h-[640px]">
           <Drift k={-0.04} style={{ position: "absolute", inset: "-8% 0", width: "100%", height: "116%" }}>
             <img
               src={picsum(processSection.photoSeed, 1100, 1500)}
@@ -280,7 +281,7 @@ export default function About() {
         </div>
       </div>
 
-      <div className="px-16 pb-[104px] pt-[118px]">
+      <div className="px-6 pb-[104px] pt-[118px] sm:px-8 md:px-12 lg:px-16">
         <div className="flex flex-wrap items-end justify-between gap-12 pb-14">
           <div className="flex flex-col gap-5">
             <Reveal index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
@@ -296,7 +297,7 @@ export default function About() {
             </ArcFillButton>
           </Reveal>
         </div>
-        <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {team.map((member, i) => (
             <TeamCard key={member.role} member={member} index={i} />
           ))}

@@ -3,13 +3,13 @@ import Reveal from "./primitives/Reveal";
 
 export default function WorkGrid() {
   return (
-    <section className="grid h-[900px] grid-cols-4 grid-rows-3 gap-[2px] bg-navy-deep">
+    <section className="grid grid-cols-2 gap-[2px] bg-navy-deep lg:h-[900px] lg:grid-cols-4 lg:grid-rows-3">
       {workGrid.map((item) => (
         <Reveal
           key={item.id}
           as="a"
           href={item.href}
-          className="group relative block overflow-hidden bg-navy-tint"
+          className="group relative block aspect-square overflow-hidden bg-navy-tint lg:aspect-auto"
         >
           <img
             src={picsum(item.seed, 900, 700)}

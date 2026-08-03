@@ -5,7 +5,7 @@ import ArcFillButton from "./primitives/ArcFillButton";
 export default function AboutStatement() {
   return (
     <section className="bg-mist pt-[118px]">
-      <div className="flex flex-col items-center gap-[38px] px-24 pb-[104px] text-center">
+      <div className="flex flex-col items-center gap-[38px] px-6 pb-[104px] text-center sm:px-10 md:px-16 lg:px-24">
         <Reveal index={0}>
           <p className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
             ({aboutStatement.eyebrow})

@@ -14,7 +14,7 @@ function FeaturedCard({ project, flexGrow, onCardEnter, onCardLeave }) {
       onMouseLeave={onCardLeave}
     >
       <span
-        className="relative block h-[520px] overflow-hidden bg-[#dbe6ee]"
+        className="relative block aspect-[4/5] overflow-hidden bg-[#dbe6ee] sm:aspect-[3/4] lg:aspect-auto lg:h-[520px]"
         style={{ cursor: "none" }}
         onMouseEnter={() => setZoneHover(true)}
         onMouseLeave={() => setZoneHover(false)}
@@ -63,7 +63,10 @@ export default function FeaturedProjects() {
   const [hovered, setHovered] = useState(null);
 
   return (
-    <div className="flex gap-[3px] overflow-hidden bg-mist pb-[78px]" onMouseLeave={() => setHovered(null)}>
+    <div
+      className="grid grid-cols-1 gap-6 bg-mist px-6 pb-[78px] sm:grid-cols-2 sm:px-8 lg:flex lg:gap-[3px] lg:overflow-hidden lg:px-0"
+      onMouseLeave={() => setHovered(null)}
+    >
       {featuredProjects.map((project, i) => (
         <FeaturedCard
           key={project.id}

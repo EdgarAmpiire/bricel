@@ -30,7 +30,7 @@ export default function WhyChooseUs() {
 
   return (
     <section className="bg-mist pb-[120px] pt-[112px]">
-      <div className="flex items-end justify-between gap-12 px-16 pb-16">
+      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 px-6 pb-16 sm:px-8 md:px-12 lg:px-16">
         <div className="flex flex-col gap-5">
           <Reveal index={0}>
             <p className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
@@ -57,7 +57,7 @@ export default function WhyChooseUs() {
         ref={rowRef}
         onScroll={handleScroll}
         onWheel={handleWheel}
-        className="scrollbar-hide flex overflow-x-auto px-16"
+        className="scrollbar-hide flex overflow-x-auto px-6 sm:px-8 md:px-12 lg:px-16"
       >
         {whyChooseUs.cards.map((card, i) => {
           const fill = Math.min(Math.max(virtual - i, 0), 1) * 100;

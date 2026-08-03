@@ -125,7 +125,7 @@ export default function Testimonials() {
   }
 
   return (
-    <section ref={panelRef} className="relative h-[760px] overflow-hidden bg-navy-deep">
+    <section ref={panelRef} className="relative overflow-hidden bg-navy-deep lg:h-[760px]">
       <img
         src={picsum("bricel-testimonial", 1900, 1000)}
         alt=""
@@ -139,8 +139,8 @@ export default function Testimonials() {
         }}
       />
 
-      <div className="relative grid grid-cols-[minmax(0,1fr)_104px_minmax(300px,38%)]">
-        <div className="flex flex-col gap-10 pl-16 pr-12 pt-24">
+      <div className="relative grid grid-cols-1 gap-10 px-6 py-16 sm:px-8 md:px-12 lg:grid-cols-[minmax(0,1fr)_104px_minmax(300px,38%)] lg:gap-0 lg:px-0 lg:py-0">
+        <div className="flex flex-col gap-10 lg:pl-16 lg:pr-12 lg:pt-24">
           <Reveal index={0}>
             <p className="text-xs font-semibold uppercase tracking-eyebrow text-bone/55">({testimonialsEyebrow})</p>
           </Reveal>
@@ -172,19 +172,19 @@ export default function Testimonials() {
           </div>
         </div>
 
-        <div className="flex flex-col items-start pt-[151px]">
+        <div className="flex flex-row items-center gap-4 lg:flex-col lg:items-start lg:gap-0 lg:pt-[151px]">
           <Arrow direction="back" onClick={() => goTo("back")} disabled={isRolling} />
           <Arrow direction="next" onClick={() => goTo("next")} disabled={isRolling} />
         </div>
 
-        <div className="relative grid grid-cols-2 gap-[15px]">
+        <div className="relative hidden lg:grid lg:grid-cols-2 lg:gap-[15px]">
           <PhotoColumn seeds={testimonialPhotos.up} align="end" baseOffset={-90} parallax={-parallax} />
           <PhotoColumn seeds={testimonialPhotos.down} align="start" baseOffset={-330} parallax={parallax} />
         </div>
       </div>
 
       <div
-        className="pointer-events-none absolute bottom-0 left-16 right-[44%] flex items-start gap-[26px] opacity-[.28]"
+        className="pointer-events-none absolute bottom-0 left-16 right-[44%] hidden items-start gap-[26px] opacity-[.28] lg:flex"
         aria-hidden="true"
       >
         <span className="text-[62px] font-bold text-crimson" style={{ lineHeight: 0.7 }}>

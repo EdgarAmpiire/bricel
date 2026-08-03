@@ -48,7 +48,7 @@ function ServiceRow({ service, index }) {
 
         <a
           href={service.href}
-          className="grid grid-cols-[62px_minmax(0,1fr)_minmax(240px,32%)] items-center gap-1.5"
+          className="grid grid-cols-1 gap-2 md:grid-cols-[62px_minmax(0,1fr)_minmax(200px,32%)] md:items-center md:gap-1.5"
         >
           <span
             className="flex h-[38px] w-[62px] items-center justify-center rounded-full border border-navy/40 text-xs tracking-[0.08em] text-navy"
@@ -73,7 +73,7 @@ function ServiceRow({ service, index }) {
           >
             {service.title}
           </span>
-          <p className="pl-[26px] text-[16px] leading-[1.65] text-slate">{service.description}</p>
+          <p className="pl-0 text-[16px] leading-[1.65] text-slate md:pl-[26px]">{service.description}</p>
         </a>
       </div>
     </Reveal>
@@ -107,7 +107,7 @@ function ChipRow({ chips, direction, hue }) {
 export default function ServicesList() {
   return (
     <section className="bg-mist pt-[112px]">
-      <div className="flex items-end justify-between gap-12 px-16 pb-11">
+      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 px-6 pb-11 sm:px-8 md:px-12 lg:px-16">
         <div className="flex flex-col gap-5">
           <Reveal index={0}>
             <p className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
@@ -130,7 +130,7 @@ export default function ServicesList() {
         </Reveal>
       </div>
 
-      <div className="flex flex-col px-16 pb-24">
+      <div className="flex flex-col px-6 pb-24 sm:px-8 md:px-12 lg:px-16">
         {services.map((service) => (
           <ServiceRow key={service.number} service={service} />
         ))}

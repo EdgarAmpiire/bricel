@@ -62,10 +62,10 @@ export const teamSection = {
 };
 
 export const team = [
-  { name: "Team member", role: "Founder & Lead", seed: "bricel-t1" },
-  { name: "Team member", role: "Creative Director", seed: "bricel-t2" },
-  { name: "Team member", role: "Head of Production", seed: "bricel-t3" },
-  { name: "Team member", role: "Communications Lead", seed: "bricel-t4" },
+  { name: "Victor Job", role: "Director & Lead", seed: "bricel-t1" },
+  { name: "Solomon Tumusiime", role: "Production Manager", seed: "bricel-t2" },
+  { name: "Edgar Ampiire", role: "Operations Manager", src: "/team/edgar-ampiire.jpg" },
+  { name: "Derrick Mubiru", role: "Head of Photography", seed: "bricel-t4" },
 ];
 
 export const logos = Array.from({ length: 2 }).flatMap(() => [

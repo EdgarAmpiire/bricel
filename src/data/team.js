@@ -16,18 +16,17 @@ export const stats = [
 ];
 
 const roster = [
-  { role: "Founder & Lead", seed: "bricel-t1" },
-  { role: "Creative Director", seed: "bricel-t2" },
-  { role: "Head of Production", seed: "bricel-t3" },
-  { role: "Communications Lead", seed: "bricel-t4" },
-  { role: "Photographer / Editor", seed: "bricel-t5" },
-  { role: "Designer", seed: "bricel-t6" },
-  { role: "Print & Advertising", seed: "bricel-t7" },
+  { name: "Team member", role: "Director & Lead", seed: "bricel-t1" },
+  { name: "Team member", role: "Production Manager", seed: "bricel-t2" },
+  { name: "Edgar Ampiire", role: "Operations Manager", src: "/team/edgar-ampiire.jpg" },
+  { name: "Team member", role: "Director of Photography", seed: "bricel-t4" },
+  { name: "Team member", role: "Head of Editing", seed: "bricel-t5" },
+  { name: "Team member", role: "Head of Design", seed: "bricel-t6" },
+  { name: "Team member", role: "Editor", seed: "bricel-t7" },
 ];
 
 export const team = roster.map((t, i) => ({
   ...t,
-  name: "Team member",
   num: String(i + 1).padStart(2, "0"),
 }));
 

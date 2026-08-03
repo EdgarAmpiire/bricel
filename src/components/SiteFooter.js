@@ -59,10 +59,7 @@ export default function SiteFooter() {
         </span>
       </span>
 
-      <div
-        className="relative grid gap-x-16 gap-y-14 px-16 pb-[72px] pt-24"
-        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))" }}
-      >
+      <div className="relative grid grid-cols-1 gap-x-16 gap-y-14 px-6 pb-[72px] pt-24 sm:px-8 md:grid-cols-2 md:px-12 lg:px-16">
         <div className="flex flex-col items-start gap-[30px]">
           <Reveal
             index={0}
@@ -116,7 +113,7 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      <div className="relative grid grid-cols-2 gap-8 border-t border-white/[14%] px-16 pb-[46px] pt-[34px] sm:grid-cols-4">
+      <div className="relative grid grid-cols-2 gap-8 border-t border-white/[14%] px-6 pb-[46px] pt-[34px] sm:grid-cols-4 sm:px-8 md:px-12 lg:px-16">
         {footerFacts.map((d) => (
           <div key={d.label} className="flex flex-col gap-[9px]">
             <span className="text-[11px] font-semibold uppercase tracking-eyebrow text-bone/70">{d.label}</span>
@@ -136,7 +133,7 @@ export default function SiteFooter() {
         ))}
       </div>
 
-      <div className="relative flex flex-wrap items-center justify-between gap-8 border-t border-white/[14%] px-16 pb-[5px] pt-[26px]">
+      <div className="relative flex flex-wrap items-center justify-between gap-8 border-t border-white/[14%] px-6 pb-[5px] pt-[26px] sm:px-8 md:px-12 lg:px-16">
         <div className="flex flex-wrap items-center gap-[26px]">
           <span className="text-[13px] text-bone/[62%]">{footerBottom.copyright}</span>
           <span className="text-[13px] text-bone/[62%]">{footerBottom.rights}</span>

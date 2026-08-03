@@ -68,7 +68,7 @@ function AccordionRow({ service, isOpen, onToggle }) {
             <p className="m-0 text-[16px] leading-[1.7] text-slate">{service.body}</p>
             <div className="flex flex-col gap-3">
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-fog">{service.listLabel}</span>
-              <div className="grid grid-cols-2 gap-x-6 gap-y-2">
+              <div className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
                 {service.items.map((item) => (
                   <span key={item} className="grid grid-cols-[5px_minmax(0,1fr)] items-start gap-3 text-[15px] leading-[1.5] text-[#3f5a70]">
                     <span className="mt-[0.55em] h-[5px] w-[5px] rounded-full bg-sky" />
@@ -141,7 +141,7 @@ export default function Services() {
     <div id="top" className="bg-mist">
       <PageHeader current="services" />
 
-      <div className="flex flex-col items-center gap-[18px] px-11 pb-[108px] pt-28 text-center">
+      <div className="flex flex-col items-center gap-[18px] px-6 pb-[108px] pt-28 text-center sm:px-8 lg:px-11">
         <Drift k={0.045}>
           <Mask
             as="h1"
@@ -163,12 +163,12 @@ export default function Services() {
         </Mask>
       </div>
 
-      <div className="px-16">
+      <div className="px-6 sm:px-8 md:px-12 lg:px-16">
         <span className="block h-px bg-navy/20" />
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-20 px-16 pb-28 pt-[104px] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-        <div className="sticky top-28 flex flex-col gap-6">
+      <div className="grid grid-cols-1 items-start gap-20 px-6 pb-28 pt-[104px] sm:px-8 md:px-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:px-16">
+        <div className="flex flex-col gap-6 lg:sticky lg:top-28">
           <Mask index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
             ({statement.eyebrow})
           </Mask>
@@ -195,7 +195,7 @@ export default function Services() {
         </div>
       </div>
 
-      <div className="px-16 pb-[120px]">
+      <div className="px-6 pb-[120px] sm:px-8 md:px-12 lg:px-16">
         <div className="flex flex-wrap items-end justify-between gap-12 pb-14">
           <div className="flex flex-col gap-5">
             <Mask index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
@@ -223,7 +223,7 @@ export default function Services() {
         </div>
       </div>
 
-      <div className="relative flex min-h-[760px] flex-col justify-between overflow-hidden bg-navy-deep">
+      <div className="relative flex min-h-[500px] flex-col justify-between overflow-hidden bg-navy-deep sm:min-h-[600px] lg:min-h-[760px]">
         {teasers.map((t, i) => (
           <img
             key={t.seed}
@@ -242,7 +242,7 @@ export default function Services() {
           style={{ background: "linear-gradient(115deg, rgba(0,48,79,.94) 0%, rgba(0,48,79,.7) 46%, rgba(0,48,79,.42) 100%)" }}
         />
 
-        <div className="relative flex flex-wrap items-start justify-between gap-14 px-16 pt-[104px]">
+        <div className="relative flex flex-wrap items-start justify-between gap-14 px-6 pt-[104px] sm:px-8 md:px-12 lg:px-16">
           <Mask as="h2" index={1} className="m-0 max-w-[620px] text-[clamp(24px,2.79vw,41px)] font-bold leading-[1.06] tracking-[-0.035em] text-white">
             {showcaseHeading}
           </Mask>
@@ -251,7 +251,7 @@ export default function Services() {
           </ArcFillButton>
         </div>
 
-        <div className="relative flex flex-col px-16 pb-10">
+        <div className="relative flex flex-col px-6 pb-10 sm:px-8 md:px-12 lg:px-16">
           {teasers.map((t, i) => (
             <TeaserRow
               key={t.seed}

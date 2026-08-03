@@ -6,6 +6,7 @@ import Reveal from "../components/primitives/Reveal";
 import Mask from "../components/primitives/Mask";
 import Drift from "../components/primitives/Drift";
 import ArcFillButton from "../components/primitives/ArcFillButton";
+import { isTouchDevice } from "../lib/isTouchDevice";
 import { hero, intro, details, socials, wordmarkEmail, mapBand, brief } from "../data/contact";
 
 function EmailWordmark() {
@@ -15,7 +16,7 @@ function EmailWordmark() {
       href={`mailto:${wordmarkEmail}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative block overflow-hidden px-16 pb-24 pt-10"
+      className="relative block overflow-hidden px-6 pb-24 pt-10 sm:px-8 md:px-12 lg:px-16"
     >
       <span
         className="relative block whitespace-nowrap font-extrabold uppercase leading-none tracking-[-0.05em] text-navy/[.16]"
@@ -32,9 +33,6 @@ function EmailWordmark() {
     </a>
   );
 }
-
-const isTouchDevice = () =>
-  typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
 
 // Wheel-scrolling over the map zooms it by default, which hijacks the page
 // scroll. Gate map zoom behind Ctrl/Cmd (desktop only — touch panning isn't
@@ -187,7 +185,7 @@ export default function Contact() {
     <div id="top" className="bg-mist">
       <PageHeader current="contact" />
 
-      <div className="flex flex-col items-center gap-[18px] px-11 pb-[108px] pt-28 text-center">
+      <div className="flex flex-col items-center gap-[18px] px-6 pb-[108px] pt-28 text-center sm:px-8 lg:px-11">
         <Drift k={0.045}>
           <Mask
             as="h1"
@@ -209,11 +207,11 @@ export default function Contact() {
         </Mask>
       </div>
 
-      <div className="px-16">
+      <div className="px-6 sm:px-8 md:px-12 lg:px-16">
         <span className="block h-px bg-navy/20" />
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-[72px] px-16 pb-[90px] pt-[110px] lg:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-[72px] px-6 pb-[90px] pt-[110px] sm:px-8 md:px-12 lg:grid-cols-2 lg:px-16">
         <div className="flex flex-col gap-[22px]">
           <Mask index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
             ({intro.eyebrow})
@@ -262,13 +260,13 @@ export default function Contact() {
         <GuardedMapFrame title={mapBand.title} src={mapBand.embed} className="absolute inset-0 h-full w-full" />
         <a
           href={mapBand.link}
-          className="absolute left-16 top-[34px] inline-flex items-center gap-[10px] rounded-full bg-bone/[94%] px-6 py-3.5 text-[11px] font-semibold uppercase tracking-label text-navy"
+          className="absolute left-6 top-[34px] inline-flex items-center gap-[10px] rounded-full bg-bone/[94%] px-6 py-3.5 text-[11px] font-semibold uppercase tracking-label text-navy sm:left-8 md:left-12 lg:left-16"
         >
           {mapBand.cta}
         </a>
       </Reveal>
 
-      <div id="brief" className="flex flex-col items-center gap-3.5 px-16 pb-[120px] pt-[110px]" style={{ scrollMarginTop: "80px" }}>
+      <div id="brief" className="flex flex-col items-center gap-3.5 px-6 pb-[120px] pt-[110px] sm:px-8 md:px-12 lg:px-16" style={{ scrollMarginTop: "80px" }}>
         <Mask as="h2" index={0} className="m-0 max-w-[900px] text-center text-[clamp(29px,4.1vw,61px)] font-extrabold leading-[1.04] tracking-[-0.045em] text-navy">
           {brief.heading}
         </Mask>

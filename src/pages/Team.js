@@ -27,12 +27,13 @@ const ARROW_34 = (
 
 function PersonRow({ person, onHover }) {
   const [hovered, setHovered] = useState(false);
+  const roleStyle = { color: hovered ? "#00416A" : "#7d8f9c" };
   return (
     <div
-      className="grid cursor-pointer grid-cols-[auto_minmax(0,1fr)_minmax(0,0.85fr)_auto] items-center gap-9 border-t border-navy/[.22] py-[30px]"
+      className="grid cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-t border-navy/[.22] py-[30px] md:grid-cols-[auto_minmax(0,1fr)_minmax(0,0.85fr)_auto] md:gap-9"
       onMouseEnter={() => {
         setHovered(true);
-        onHover(person.seed);
+        onHover(person);
       }}
       onMouseLeave={() => {
         setHovered(false);
@@ -45,15 +46,20 @@ function PersonRow({ person, onHover }) {
       >
         {person.num}
       </span>
-      <span
-        className="text-[clamp(20px,2.62vw,37px)] font-extrabold uppercase leading-[1.04] tracking-[-0.04em] transition-[transform,color] duration-[700ms] ease-glide"
-        style={{ color: hovered ? "#D02053" : "#00416A", transform: hovered ? "translateX(16px)" : "translateX(0)" }}
-      >
-        {person.name}
+      <span className="flex min-w-0 flex-col gap-1">
+        <span
+          className="text-[clamp(20px,2.62vw,37px)] font-extrabold uppercase leading-[1.04] tracking-[-0.04em] transition-[transform,color] duration-[700ms] ease-glide"
+          style={{ color: hovered ? "#D02053" : "#00416A", transform: hovered ? "translateX(16px)" : "translateX(0)" }}
+        >
+          {person.name}
+        </span>
+        <span className="text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-500 md:hidden" style={roleStyle}>
+          {person.role}
+        </span>
       </span>
       <span
-        className="text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-500"
-        style={{ color: hovered ? "#00416A" : "#7d8f9c" }}
+        className="hidden text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-500 md:block"
+        style={roleStyle}
       >
         {person.role}
       </span>
@@ -97,13 +103,13 @@ function RoleRow({ role }) {
 }
 
 export default function Team() {
-  const [hoveredSeed, setHoveredSeed] = useState(null);
+  const [hoveredPerson, setHoveredPerson] = useState(null);
 
   return (
     <div id="top" className="bg-mist">
       <PageHeader current="team" />
 
-      <div className="flex flex-col items-center gap-[18px] px-11 pb-[108px] pt-28 text-center">
+      <div className="flex flex-col items-center gap-[18px] px-6 pb-[108px] pt-28 text-center sm:px-8 lg:px-11">
         <Drift k={0.045}>
           <Mask
             as="h1"
@@ -125,11 +131,11 @@ export default function Team() {
         </Mask>
       </div>
 
-      <div className="px-16">
+      <div className="px-6 sm:px-8 md:px-12 lg:px-16">
         <span className="block h-px bg-navy/20" />
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-20 px-16 pb-[84px] pt-24 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+      <div className="grid grid-cols-1 items-start gap-20 px-6 pb-[84px] pt-24 sm:px-8 md:px-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:px-16">
         <div className="flex flex-col gap-6">
           <Mask index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
             ({intro.eyebrow})
@@ -153,21 +159,25 @@ export default function Team() {
         </div>
       </div>
 
-      <div className="relative px-16 pb-[110px] pt-5">
+      <div className="relative px-6 pb-[110px] pt-5 sm:px-8 md:px-12 lg:px-16">
         <CursorFollow
-          visible={Boolean(hoveredSeed)}
+          visible={Boolean(hoveredPerson)}
           width={240}
           height={300}
           scaleFrom={0.86}
           className="bg-placeholder"
         >
-          {hoveredSeed && (
-            <img src={picsum(hoveredSeed, 800, 1000)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          {hoveredPerson && (
+            <img
+              src={hoveredPerson.src || picsum(hoveredPerson.seed, 800, 1000)}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+            />
           )}
         </CursorFollow>
 
         {team.map((person) => (
-          <PersonRow key={person.num} person={person} onHover={setHoveredSeed} />
+          <PersonRow key={person.num} person={person} onHover={setHoveredPerson} />
         ))}
         <span className="block h-px bg-navy/[.22]" />
       </div>
@@ -185,7 +195,7 @@ export default function Team() {
         </Marquee>
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-[72px] px-16 pb-10 pt-[110px] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      <div className="grid grid-cols-1 items-start gap-[72px] px-6 pb-10 pt-[110px] sm:px-8 md:px-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:px-16">
         <div className="flex flex-col gap-[22px] lg:sticky lg:top-10">
           <Mask index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
             ({openRolesSection.eyebrow})

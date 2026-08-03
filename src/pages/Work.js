@@ -18,6 +18,16 @@ const ARROW = (
   </svg>
 );
 
+// The 6-column dense grid only makes sense at laptop+; below that the grid
+// itself has fewer columns (2 on phone, 3 on tablet) and each tile's span is
+// remapped to roughly the same relative width it has at the full 6-column
+// width, rather than staying a literal fraction of a much narrower track.
+const SPAN_CLASSES = {
+  2: "col-span-1 md:col-span-1 lg:col-span-2",
+  3: "col-span-1 md:col-span-2 lg:col-span-3",
+  4: "col-span-2 md:col-span-3 lg:col-span-4",
+};
+
 function WorkCard({ work, onOpen, onHover }) {
   const [hovered, setHovered] = useState(false);
   const mediaRef = useRef(null);
@@ -39,8 +49,7 @@ function WorkCard({ work, onOpen, onHover }) {
 
   return (
     <div
-      className="flex cursor-pointer flex-col gap-3.5"
-      style={{ gridColumn: `span ${work.span}` }}
+      className={`flex cursor-pointer flex-col gap-3.5 ${SPAN_CLASSES[work.span]}`}
       onClick={onOpen}
       onMouseEnter={() => {
         setHovered(true);
@@ -174,7 +183,7 @@ function WorkSection({ section, isOpen, onToggle, onOpenLightbox, onCardHover })
         <div className="min-h-0">
           <div className="pb-[90px] pt-1.5">
             <p className="m-0 mb-[34px] max-w-[620px] text-[15px] leading-[1.7] text-slate">{section.blurb}</p>
-            <div className="grid items-start gap-2" style={{ gridAutoFlow: "dense", gridTemplateColumns: "repeat(6, minmax(0, 1fr))" }}>
+            <div className="grid grid-cols-2 grid-flow-row-dense items-start gap-2 md:grid-cols-3 lg:grid-cols-6">
               {section.items.map((work) => (
                 <WorkCard
                   key={work.id}
@@ -232,7 +241,7 @@ function Lightbox({ index, list, onClose, onPrev, onNext }) {
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center p-11 backdrop-blur-[10px]"
+      className="fixed inset-0 z-[90] flex items-center justify-center p-4 backdrop-blur-[10px] sm:p-11"
       style={{ background: "rgba(0,32,53,0.94)" }}
       role="dialog"
       aria-modal="true"
@@ -242,7 +251,7 @@ function Lightbox({ index, list, onClose, onPrev, onNext }) {
         ref={closeRef}
         type="button"
         onClick={onClose}
-        className="absolute right-[34px] top-[30px] flex items-center gap-3 rounded-full border border-white/40 px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors duration-[400ms] hover:bg-white/[14%]"
+        className="absolute right-2 top-2 flex items-center gap-2 rounded-full border border-white/40 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors duration-[400ms] hover:bg-white/[14%] sm:right-[34px] sm:top-[30px] sm:gap-3 sm:px-6 sm:py-3.5"
       >
         Close (Esc)
       </button>
@@ -251,7 +260,7 @@ function Lightbox({ index, list, onClose, onPrev, onNext }) {
         type="button"
         onClick={onPrev}
         aria-label="Previous"
-        className="absolute left-[26px] top-1/2 flex h-[58px] w-[58px] -translate-y-1/2 items-center justify-center rounded-full border border-white/35 text-white transition-colors duration-[400ms] hover:bg-white/[14%]"
+        className="absolute left-1 top-1/2 flex h-[44px] w-[44px] -translate-y-1/2 items-center justify-center rounded-full border border-white/35 text-white transition-colors duration-[400ms] hover:bg-white/[14%] sm:left-[26px] sm:h-[58px] sm:w-[58px]"
       >
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6">
           <path d="M14 5 L7 12 L14 19" />
@@ -262,7 +271,7 @@ function Lightbox({ index, list, onClose, onPrev, onNext }) {
         type="button"
         onClick={onNext}
         aria-label="Next"
-        className="absolute right-[26px] top-1/2 flex h-[58px] w-[58px] -translate-y-1/2 items-center justify-center rounded-full border border-white/35 text-white transition-colors duration-[400ms] hover:bg-white/[14%]"
+        className="absolute right-1 top-1/2 flex h-[44px] w-[44px] -translate-y-1/2 items-center justify-center rounded-full border border-white/35 text-white transition-colors duration-[400ms] hover:bg-white/[14%] sm:right-[26px] sm:h-[58px] sm:w-[58px]"
       >
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6">
           <path d="M10 5 L17 12 L10 19" />
@@ -315,7 +324,7 @@ export default function Work() {
     <div id="top" className="bg-mist">
       <PageHeader current="work" />
 
-      <div className="flex flex-col items-center gap-[18px] px-11 pb-[108px] pt-28 text-center">
+      <div className="flex flex-col items-center gap-[18px] px-6 pb-[108px] pt-28 text-center sm:px-8 lg:px-11">
         <Drift k={0.045}>
           <Mask
             as="h1"
@@ -337,11 +346,11 @@ export default function Work() {
         </Mask>
       </div>
 
-      <div className="px-16">
+      <div className="px-6 sm:px-8 md:px-12 lg:px-16">
         <span className="block h-px bg-navy/20" />
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-20 px-16 pb-[84px] pt-24 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+      <div className="grid grid-cols-1 items-start gap-20 px-6 pb-[84px] pt-24 sm:px-8 md:px-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:px-16">
         <div className="flex flex-col gap-6">
           <Mask index={0} className="text-xs font-semibold uppercase tracking-eyebrow text-slate-fog">
             ({hero.eyebrow})
@@ -368,7 +377,7 @@ export default function Work() {
       </div>
 
       <div className="sticky top-0 z-40 border-y border-navy/[.14] bg-mist/[86%] backdrop-blur-[14px]">
-        <div className="flex flex-wrap items-center justify-between gap-8 px-16 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-8 px-6 py-4 sm:px-8 md:px-12 lg:px-16">
           <div className="flex flex-wrap items-center gap-[26px]">
             <span className="text-[11px] font-semibold uppercase tracking-eyebrow text-slate-fog">Jump to</span>
             {sections.map((s) => (
@@ -385,7 +394,7 @@ export default function Work() {
         </div>
       </div>
 
-      <div className="relative px-16 pb-[120px] pt-11">
+      <div className="relative px-6 pb-[120px] pt-11 sm:px-8 md:px-12 lg:px-16">
         <CursorFollow
           visible={cursorVisible && lightboxIndex < 0}
           width={104}
